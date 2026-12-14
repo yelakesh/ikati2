@@ -1,0 +1,10 @@
+ARREGLAR
+Validar Inputs de Formularios en servicio
+Validar Formularios en servicio
+Desplegable y servicios en administracion, cupon
+confirmar contraseña de usuario al registrar
+
+HACER
+Perfil de usuario
+Carrito
+Pasarela de compra y PDF

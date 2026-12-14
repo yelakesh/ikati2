@@ -1,0 +1,86 @@
+<div class="container d-flex justify-content-center align-items-center mt-4 mb-4">
+
+    <form class=" table-responsive w-100 rounded shadow bg-white p-4" style="max-width: 400px;" #miFormulario="ngForm">
+
+        <h3 class="text-center text-primary mb-1">Servicio</h3>
+        <p class="text-center " *ngIf="modo === 'registrar'">Añade un servicio:</p>
+        <p class="text-center" *ngIf="modo === 'modificar'">Modifica un servicio:</p>
+        <p class="text-center" *ngIf="modo === 'eliminar'">Elimina un servicio:</p>
+
+        <table class="table table-bordered align-middle">
+            <tr>
+                <td>
+                    <label class="form-label" for="codigo">Nombre</label>
+                </td>
+                <td>
+                    <input class="form-control" type="text" name="codigo" [(ngModel)]="servicio.nombre" required>
+
+                </td>
+                <td>
+                    <button class="btn btn-danger btn-pressed "  (click)="completarDatosServicio()" *ngIf="modo !== 'registrar'">Buscar</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label class="form-label" for="tipo">Tipo</label>
+                </td>
+                <td colspan="2">
+                    <select class="form-control" name="tipo" [(ngModel)]="servicio.tipo" required>
+                        <option value="" disabled selected>Selecciona un tipo</option>
+                        <option *ngFor="let tipo of listaTipos" [value]="tipo.id">{{ tipo.nombre }}</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label class="form-label" for="latitud">Latitud</label>
+                </td>
+                <td colspan="2">
+                    <input class="form-control" type="number" name="latitud" [(ngModel)]="servicio.latitud" required>
+
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label class="form-label" for="longitud">Longitud</label>
+                </td>
+                <td colspan="2">
+                    <input class="form-control" type="number" name="longitud" [(ngModel)]="servicio.longitud" required>
+
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label class="form-label" for="direccion">Dirección</label>
+                </td>
+                <td colspan="2">
+                    <input class="form-control" type="text" name="direccion" [(ngModel)]="servicio.direccion" required>
+
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label class="form-label" for="web">Web</label>
+                </td>
+                <td colspan="2">
+                    <input class="form-control" type="text" name="web" [(ngModel)]="servicio.web" required>
+
+                </td>
+            </tr>
+
+
+
+        </table>
+
+        <button type="button" class="grow-on-hover btn btn-danger mt-3 w-100 text-light" *ngIf="modo === 'registrar'"
+            (click)="nuevoServicio()">Nuevo Servicio</button>
+        <button type="button" class="btn btn-danger mt-3 w-100 text-light" *ngIf="modo === 'modificar'"
+            (click)="modificarServicio()">Modificar</button>
+        <button type="button" class="btn btn-danger mt-3 w-100 text-light" *ngIf="modo === 'eliminar'"
+            (click)="eliminarPorNombre()">Eliminar</button>    
+        
+
+    </form>
+
+</div>

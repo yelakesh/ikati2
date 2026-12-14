@@ -1,0 +1,339 @@
+// 1. Incluye funciones de Bootstrap primero
+@import "../../node_modules/bootstrap/scss/functions";
+
+
+$primary: #2C6E7F; // Azul petróleo
+$secondary: #BFD9DB; // Gris azulado claro
+$success: #28a745; // Verde
+$info: #F4B860; // Mostaza suave (usada como info)
+$warning: #F4B860; // Mostaza suave
+$danger: #F28482; // Coral rosado (Botones)
+$light: #F6F1EB; // Beige claro (fondo)
+$dark: #2C6E7F; // Azul petróleo (también como dark)
+
+//TITULOS
+$font-family-heading: 'Poppins', Arial, sans-serif; // Fuente para títulos
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-family-heading;
+}
+
+//FUENTE PARA TODA LA WEB
+$font-family-base: 'Nunito', Arial, sans-serif; //Fuente de Ikati
+
+//ANIMACIONES BOTONES
+.grow-on-hover {
+  transition: transform 0.2s ease-in-out;
+  /* Opcional: para suavizar el cambio de tamaño */
+}
+
+.grow-on-hover:hover {
+  transform: scale(1.02);
+
+  /* Ajusta el valor para el tamaño deseado */
+}
+
+.btn-pressed:active {
+  transform: scale(0.96);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12) inset;
+}
+
+
+
+//ESTILOS DROPDOWN DEL MENU NAVEGACION
+.dropdown-menu .dropdown-item:hover,
+.dropdown-menu .dropdown-item:focus {
+ background-color: var(--bs-info-bg-subtle) !important;
+  color: $primary !important;
+
+  /*background-color: $info !important;
+  color: #F6F1EB !important;*/
+}
+//Aparece desplegable sin tener que clickar
+@media (min-width: 992px) { /* Solo en escritorio */
+  .dropdown:hover .dropdown-menu {
+    display: block;
+    margin-top: 0; /* Corrige el salto visual */
+  }
+  .dropdown-toggle::after {
+    display: none;
+  }
+}
+
+/* Efecto hover sutil para los botones del menú de navegación */
+.nav .nav-link,
+.navbar-nav .nav-link {
+  transition: background-color 0.2s, color 0.2s;
+  border-radius: 0.2rem;
+  
+}
+
+/* Cambia el color de fondo y/o texto al pasar el ratón */
+.bg-primary .nav-link:hover,
+.bg-primary .nav-link:focus {
+  background-color: rgba(255,255,255,0.12); /* Fondo blanco semitransparente */
+  color: #F4B860 !important; /* Amarillo suave, puedes cambiarlo */
+  text-decoration: none;
+}
+
+// estilos para las TABS ede Materials
+
+.modern-tabs {
+  background: #fff;
+  border-radius: 1.5rem;
+  
+ 
+  margin-top: 2rem;
+  max-width: 500px;
+}
+
+::ng-deep .modern-tabs .mat-tab-label {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #5a5a5a;
+  letter-spacing: 0.5px;
+  transition: background 0.3s, color 0.3s;
+  border-radius: 1rem 1rem 0 0;
+  margin-right: 0.5rem;
+}
+
+::ng-deep .modern-tabs .mat-tab-label.mat-tab-label-active {
+  background: linear-gradient(90deg, #7f53ac 0%, #647dee 100%);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(100, 125, 222, 0.15);
+}
+
+::ng-deep .modern-tabs .mat-ink-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7f53ac 0%, #647dee 100%);
+}
+
+
+
+
+
+//ESTILOS PARA EL BREADCRUMB
+nav[aria-label="breadcrumb"] {
+  margin: 10px 0;
+  padding: 0 15px;
+}
+
+.breadcrumb {
+  background-color: #f8f9fa;
+  padding: 8px 15px;
+  border-radius: 4px;
+}
+.subrayadobien a, button {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+
+.sticky-below {
+  position: sticky;
+  top: 8rem; /* Ajusta este valor al alto real de la navbar superior */
+  z-index: 1030; /* Asegúrate de que esté por encima del contenido */
+}
+
+.carousel-item img {
+  object-fit: contain;
+  height: 300px;
+  width: 300%;
+}
+
+
+//ESTILOS PARA EL "AUTOCOMPLETE" DE MATERIAL
+.custom-autocomplete {
+  width: 600px; /* Ajusta el ancho a lo que prefieras */
+  font-size: 0.98rem;
+}
+
+.custom-autocomplete .mat-form-field-wrapper {
+  padding-bottom: 0.3em !important;
+}
+
+.custom-autocomplete .mat-form-field-flex {
+  min-height: 1px !important; /* Menos alto */
+  border-radius: 6px;
+}
+
+.custom-autocomplete .mat-input-element {
+  padding: 0.4em 0.8em !important;
+}
+
+.custom-autocomplete .mat-form-field-outline {
+  border-radius: 6px;
+  border-width: 1.5px;
+}
+
+.custom-autocomplete .mat-form-field-appearance-outline .mat-form-field-outline {
+  color: #1976d2;
+}
+
+.custom-autocomplete .mat-form-field-label {
+  color: #555 !important;
+  font-weight: 400;
+}
+
+.mat-autocomplete-panel {
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  font-size: 0.98rem;
+}
+
+.mat-option {
+  padding: 0.5em 1.2em;
+}
+
+.mat-option:hover, .mat-option.mat-active {
+  background: #e3f2fd !important;
+  color: #1976d2 !important;
+}
+
+// ESTILOS PARA LAS CARDS DE PRODUCTO
+.custom-card {
+  transition: box-shadow 0.2s, transform 0.4s;
+ 
+}
+
+.custom-card:hover {
+  box-shadow: 0 8px 24px rgba(33, 150, 243, 0.15), 0 1.5px 4px rgba(0,0,0,0.10);
+  transform: translateY(-2px) scale(1.03);
+  border-color: #f7dce4;
+}
+
+//ESTILO PARA QUE MUESTRE SOLO UN POCO DE TEXTO EN LA DESCRIPCIÓN
+.descripcion-corta {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;      /* Número de líneas a mostrar */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+//IMAGEN CARRUSEL
+.imagen-carrusel {
+ max-width: 75%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  max-height: 200px; 
+}
+
+
+@media (min-width: 768px) {
+  .imagen-carrusel {
+    max-height: 300px;
+  }
+}
+@media (min-width: 1200px) {
+  .imagen-carrusel {
+    max-height: 400px;
+  }
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(74%) sepia(44%) saturate(500%) hue-rotate(340deg) brightness(95%) contrast(90%);}
+
+
+
+  .img-crop {
+  width: 150px;    /* Ajusta el tamaño cuadrado aquí */
+  height: 150px;
+  position: relative;
+  
+}
+
+.img-crop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* Hace que la imagen llene el contenedor */
+  object-position: top;       /* Muestra la parte superior, recorta por abajo */
+  display: block;
+}
+
+
+//ESTILOS PARA EL CARRITO
+
+.carrito-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1040;
+}
+
+.carrito-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 30vw; /* o el ancho que prefieras */
+  height: 100vh;
+  background: #fff;
+  z-index: 1050;
+  box-shadow: -2px 0 8px rgba(0,0,0,0.2);
+  padding: 0rem 1rem 1rem 1rem;
+  overflow-y: auto;
+  /* No pongas aquí transform ni opacity, lo maneja la animación */
+}
+
+@media (max-width: 768px) {
+  .carrito-panel {
+    width: 100vw;
+    min-width: unset;
+    max-width: unset;
+    left: 0;
+    border-radius: 0;
+    padding: 0.5rem 0.5rem 1rem 0.5rem;
+  }
+}
+
+// .carrito-overlay {
+//   position: fixed;
+//   top: 0; left: 0; right: 0; bottom: 0;
+//   background: rgba(0,0,0,0.3);
+//   z-index: 1040;
+// }
+
+// .carrito-panel {
+//   position: fixed;
+//   top: 0; right: 0;
+//   width: 30vw;
+//   height: 100vh;
+//   background: #fff;
+//   box-shadow: -4px 0 8px rgba(0,0,0,0.1);
+//   z-index: 1050;
+//   padding: 2rem 1rem 1rem 1rem;
+//   overflow-y: auto;
+//   transition: right 0.3s;
+// }
+
+
+#grid-productos {
+  scroll-margin-top: 150px; /* Ajusta según altura de tu header */
+}
+
+
+.grid-productos-centrado {
+  max-width: 1320px; /* 4 columnas * 330px aprox. (ajusta según tus cards/gap) */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+
+
+
+@import "../../node_modules/bootstrap/scss/variables";
+@import "../../node_modules/bootstrap/scss/bootstrap";
