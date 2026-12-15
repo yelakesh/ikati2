@@ -350,17 +350,16 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
 
 // --- Selector de animal ---
 .ik-animales { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 3rem; }
-.ik-animal { position: relative; display: block; aspect-ratio: 4 / 4.6; border-radius: 1.6rem; overflow: hidden; background: $tinta; color: $tinta; text-decoration: none; isolation: isolate; box-shadow: 0 16px 26px -18px rgba(11, 16, 51, 0.55); transition: transform 0.5s var(--ik-ease), box-shadow 0.5s var(--ik-ease); }
+.ik-animal { position: relative; display: block; aspect-ratio: 3 / 2; border-radius: 1.4rem; overflow: hidden; background: $tinta; color: $tinta; text-decoration: none; isolation: isolate; box-shadow: 0 16px 26px -18px rgba(11, 16, 51, 0.55); transition: transform 0.5s var(--ik-ease), box-shadow 0.5s var(--ik-ease); }
 .ik-animal img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform 0.9s var(--ik-ease); }
-.ik-animal::before { content: ''; position: absolute; top: 0.85rem; left: 50%; width: 1.3rem; height: 1.3rem; border-radius: 50%; transform: translateX(-50%); background: $cobalto; box-shadow: inset 0 0 0 4px $laton; z-index: 2; }
-.ik-animal-nombre { position: absolute; left: 0.8rem; bottom: 0.8rem; display: inline-flex; align-items: center; gap: 0.6rem; background: #fff; color: $tinta; font-weight: 800; font-size: 1.05rem; line-height: 1.1; padding: 0.35rem 0.4rem 0.35rem 1rem; border-radius: 100px; max-width: calc(100% - 1.6rem); box-shadow: 0 8px 16px -8px rgba(11, 16, 51, 0.4); }
+.ik-animal-nombre { position: absolute; left: 0.65rem; bottom: 0.65rem; display: inline-flex; align-items: center; gap: 0.6rem; background: #fff; color: $tinta; font-weight: 800; font-size: 1.05rem; line-height: 1.1; padding: 0.35rem 0.4rem 0.35rem 1rem; border-radius: 100px; max-width: calc(100% - 1.6rem); box-shadow: 0 8px 16px -8px rgba(11, 16, 51, 0.4); }
 .ik-animal-nombre::after { content: '→'; display: inline-grid; place-items: center; flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: $cobalto; color: #fff; font-size: 1rem; transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ik-ease); }
 .ik-animal-ir { display: none; }
 .ik-animal:hover, .ik-animal:focus-visible { transform: translateY(-4px); box-shadow: 0 22px 30px -16px rgba(11, 16, 51, 0.6); }
 .ik-animal:hover img, .ik-animal:focus-visible img { transform: scale(1.05); }
 .ik-animal:hover .ik-animal-nombre::after, .ik-animal:focus-visible .ik-animal-nombre::after { background: $lima; color: $tinta; transform: translateX(2px); }
 @media (max-width: 991.98px) { .ik-animales { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 575.98px) { .ik-animales { gap: 0.7rem; } .ik-animal-nombre { font-size: 0.9rem; } }
+@media (max-width: 575.98px) { .ik-animales { gap: 0.7rem; } .ik-animal { aspect-ratio: 4 / 3; } .ik-animal-nombre { font-size: 0.9rem; } }
 
 // --- Rótulo de sección ---
 .ik-titulo-seccion { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
@@ -536,3 +535,7 @@ hr { border: 0; border-top: 2px dashed rgba(11, 16, 51, 0.25); opacity: 1; margi
 .ik-acceso-foto figcaption { position: absolute; left: 1rem; bottom: 1rem; right: 1rem; background: $lima; color: $tinta; font-weight: 800; font-size: 1.05rem; padding: 0.6rem 1rem; border-radius: 1rem; }
 .ik-acceso:has(#register.active) .ik-acceso-foto { display: none; }
 @media (max-width: 1099.98px) { .ik-acceso-foto { display: none; } }
+
+@media (max-width: 575.98px) {
+  .ik-colgante .ik-grabado { font-size: 0.7rem; letter-spacing: 0.03em; padding: 0 0.5rem; }
+}

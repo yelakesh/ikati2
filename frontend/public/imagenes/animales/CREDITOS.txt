@@ -1,7 +1,7 @@
 Fotos de Pexels (licencia Pexels, uso libre). IDs de foto:
 - animales/perro.jpg: 31317436
-- animales/gato.jpg: 4587953
-- animales/conejo.jpg: 4588070
+- animales/gato.jpg: 38986941
+- animales/conejo.jpg: 583676
 - animales/loro.jpg: 1436495
 - fotos/ofertas.jpg: 20834066
 - fotos/acceso.jpg: 6568493
