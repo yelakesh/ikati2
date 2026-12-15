@@ -5,17 +5,8 @@ const multer = require("multer");
 const path = require("path");
 const productoController = require("../controllers/productos.controller");
 
-const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    cb(null, "imagenesProductos");
-  },
-  filename: function (req, file, cb) {
-    const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
-    const extension = path.extname(file.originalname);
-    cb(null, file.fieldname + "-" + uniqueSuffix + extension);
-  },
-});
-const upload = multer({ storage: storage });
+// Las imágenes se guardan en Supabase Storage (ver utils/storage.js)
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 } });
 
 router.post(
   "/obtenerProductoPorId",

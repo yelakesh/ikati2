@@ -1,3 +1,4 @@
+import { urlImagen } from '../../utils/imagen-url';
 import { Component, Input } from '@angular/core';
 import { HeaderComponent } from '../../components/header/header.component';
 import { BreadcrumbComponent } from '../../shared/breadcrumb/breadcrumb.component';
@@ -22,6 +23,7 @@ import { environment } from '../../../environments/environment';
 })
 export class PaginaProductoComponent {
   imagenesBase = environment.imagenesBase;
+  urlImagen = urlImagen;
 
 
 

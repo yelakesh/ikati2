@@ -4,17 +4,8 @@ const router = express.Router();
 const multer = require("multer");
 const path = require("path");
 const marcaController = require("../controllers/marca.controller");
-const storage = multer.diskStorage({
-  destination: function (cb) {
-    cb(null, "imagenesMarcas");
-  },
-  filename: function (file, cb) {
-    const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
-    const extension = path.extname(file.originalname);
-    cb(null, file.fieldname + "-" + uniqueSuffix + extension);
-  },
-});
-const upload = multer({ storage: storage });
+// Las imágenes se guardan en Supabase Storage (ver utils/storage.js)
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 } });
 
 router.post("/obtenerPorId", marcaController.obtenerPorIdController);
 router.post(

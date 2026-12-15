@@ -1,3 +1,4 @@
+import { urlImagen } from '../../../utils/imagen-url';
 import { Component, Input, SimpleChanges } from '@angular/core';
 import { UsuarioService } from '../../../services/usuario.service';
 import { CommonModule } from '@angular/common';
@@ -11,6 +12,7 @@ import { environment } from '../../../../environments/environment';
 })
 export class PedidosAnterioresCardComponent {
   imagenesBase = environment.imagenesBase;
+  urlImagen = urlImagen;
   constructor(private usuarioService: UsuarioService) {}
 
   @Input() usuario: any;

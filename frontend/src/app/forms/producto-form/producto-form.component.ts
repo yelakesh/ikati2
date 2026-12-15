@@ -1,3 +1,5 @@
+import { redimensionarImagen } from '../../utils/redimensionar-imagen';
+import { urlImagen } from '../../utils/imagen-url';
 import { CommonModule } from '@angular/common';
 import { Component, Input, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -207,7 +209,7 @@ export class ProductoFormComponent {
               
               if (imagen.nombre) {
                 fetch(
-                  environment.imagenesBase + '/imagenesProductos/' + imagen.nombre
+                  urlImagen(environment.imagenesBase, 'imagenesProductos', imagen.nombre)
                 )
                   .then((response) => response.blob())
                   .then(async (blob) => {
@@ -359,7 +361,7 @@ export class ProductoFormComponent {
   }
 
   async guardarImagen(event: any, i: number) {
-    let img = event.target.files[0];
+    let img = await redimensionarImagen(event.target.files[0]);
     await this.aBase64(img, i);
     this.imagenes[i].file = img;
   }

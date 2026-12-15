@@ -1,3 +1,4 @@
+import { urlImagen } from '../../../../../utils/imagen-url';
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -11,6 +12,7 @@ import { environment } from '../../../../../../environments/environment';
 })
 export class CardProductoComponent {
   imagenesBase = environment.imagenesBase;
+  urlImagen = urlImagen;
   @Input() producto: any;
   precioMin: number = 0;
   precioMax: number = 0;

@@ -1,3 +1,4 @@
+import { urlImagen } from '../../../../utils/imagen-url';
 import {
   Component,
   EventEmitter,
@@ -32,6 +33,7 @@ import { environment } from '../../../../../environments/environment';
 })
 export class MarcaInputComponent {
     imagenesBase = environment.imagenesBase;
+    urlImagen = urlImagen;
 
   constructor(private marcaService: MarcaService) {}
 

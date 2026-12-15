@@ -1,5 +1,6 @@
 const { campoDuplicado } = require('../errores');
 const MarcaModel = require("../models/marca.model");
+const { subirImagen } = require("../utils/storage");
 
 async function obtenerPorIdController(req, res) {
   const id = req.body.id;
@@ -71,8 +72,11 @@ async function obtenerFiltroPorAnimalController(req, res) {
 }
 
 async function registrarController(req, res) {
-  const objmarca = req.body;
+  const objmarca = { ...req.body };
   try {
+    if (req.files && req.files[0]) {
+      objmarca.imagen = await subirImagen(req.files[0], "marcas");
+    }
     await MarcaModel.registrar(objmarca);
 
     res.json({

@@ -21,7 +21,7 @@
 
       <ul class="ik-pedido-productos" *ngIf="item.compra.productos?.length">
         <li *ngFor="let producto of item.compra.productos">
-          <img [src]="imagenesBase + '/imagenesProductos/' + producto.producto.imagenes[0]?.nombre"
+          <img [src]="urlImagen(imagenesBase, 'imagenesProductos', producto.producto.imagenes[0]?.nombre)"
             alt="" loading="lazy" />
           <div class="ik-pedido-info">
             <span class="ik-pedido-nombre">{{ producto.producto.producto.nombre }}</span>

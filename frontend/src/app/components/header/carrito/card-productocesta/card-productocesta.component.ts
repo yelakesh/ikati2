@@ -1,3 +1,4 @@
+import { urlImagen } from '../../../../utils/imagen-url';
 import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from "@angular/common";
 import { CarroService } from '../../../../services/carro.service';
@@ -13,6 +14,7 @@ import { environment } from '../../../../../environments/environment';
 })
 export class CardProductocestaComponent implements OnInit {
   imagenesBase = environment.imagenesBase;
+  urlImagen = urlImagen;
 
   constructor(private CarroService: CarroService, private snackBar: MatSnackBar) { }
 

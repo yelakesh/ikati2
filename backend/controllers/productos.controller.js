@@ -10,6 +10,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { dirname } from "path";
 import { log } from "console";
+import { subirImagen, borrarImagen } from "../utils/storage.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -173,7 +174,8 @@ async function registrarProductoCompletoController(req, res) {
 
     try {
       for (const file of req.files) {
-        await ImagenModel.registrarImagen(id_producto, file.filename);
+        const url = await subirImagen(file, "productos");
+        await ImagenModel.registrarImagen(id_producto, url);
       }
     } catch (err) {
       console.error("Error en el registro de la imagen:", err);
@@ -219,7 +221,10 @@ async function modificarProductoController(req, res) {
         let filtros = JSON.parse(objProducto.filtros);
         await ProductoModel.eliminarFiltros(id_producto);
         for (const filtro of filtros) {
-          await ProductoModel.registrarFiltro(id_producto, filtro);
+          // El formulario envía un filtro vacío (id 0) cuando no hay ninguno
+          if (filtro.id_filtro != 0) {
+            await ProductoModel.registrarFiltro(id_producto, filtro);
+          }
         }
       } catch (err) {
         console.error("Error en la modificacion del filtro:", err);
@@ -240,7 +245,7 @@ async function modificarProductoController(req, res) {
           } else if (variante.id === 0) {
             await ProductoModel.registrarVariante(
               id_producto,
-              variante.id_variacion,
+              objProducto.id_tipo_variante,
               variante
             );
           } else if (variante.id > 0) {
@@ -256,9 +261,14 @@ async function modificarProductoController(req, res) {
       }
 
       try {
-        await eliminarImagenes(id_producto);
+        // Primero se suben las nuevas; así un fallo no deja el producto sin fotos
+        const urls = [];
         for (const file of req.files) {
-          await ImagenModel.registrarImagen(id_producto, file.filename);
+          urls.push(await subirImagen(file, "productos"));
+        }
+        await eliminarImagenes(id_producto);
+        for (const url of urls) {
+          await ImagenModel.registrarImagen(id_producto, url);
         }
       } catch (err) {
         console.error("Error en la modificacion de las imagenes:", err);
@@ -288,14 +298,20 @@ async function modificarProductoController(req, res) {
 async function eliminarImagenes(id_producto) {
   const imagenes = await ImagenModel.obtenerImagenesPorIdProducto(id_producto);
 
-  imagenes.forEach((imagen) => {
-    const ruta = path.join(__dirname, "..", "imagenesProductos", imagen.nombre);
-    fs.unlink(ruta, (err) => {
-      if (err) {
-        console.error("Error al eliminar archivo:", err);
-      }
-    });
-  });
+  for (const imagen of imagenes) {
+    if (imagen.nombre && imagen.nombre.startsWith("http")) {
+      // Imagen en Supabase Storage
+      await borrarImagen(imagen.nombre).catch((err) =>
+        console.error("Error al eliminar imagen de Storage:", err)
+      );
+    } else if (imagen.nombre) {
+      // Imagen antigua guardada en disco
+      const ruta = path.join(__dirname, "..", "imagenesProductos", imagen.nombre);
+      fs.unlink(ruta, (err) => {
+        if (err) console.error("Error al eliminar archivo:", err);
+      });
+    }
+  }
   await ImagenModel.eliminarImagenes(id_producto);
 }
 
