@@ -30,11 +30,8 @@
 
             <div class="mt-4">
                 <div class="ik-valoracion mb-3">
-                    <span class="ik-huellas ik-huellas-grandes" aria-hidden="true">
-                        <span class="ik-huellas-base"></span>
-                        <span class="ik-huellas-activas" [style.clip-path]="'inset(0 '+valoracion+'% 0 0)'"></span>
-                    </span>
-                    <span class="fw-bold">Valoración ({{producto?.valoracion}})</span>
+                    <span class="ik-estrellas ik-estrellas-grandes" aria-hidden="true" [style.--v]="((producto?.valoracion || 0) / 5 * 100) + '%'">★★★★★</span>
+                    <span class="ik-nota">{{producto?.valoracion}}<small>/5</small></span>
                 </div>
 
                 <p class="descripcion-corta" [innerHTML]="producto?.descripcion">{{producto?.descripcion}}</p>

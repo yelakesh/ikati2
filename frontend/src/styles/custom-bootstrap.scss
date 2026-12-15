@@ -162,16 +162,15 @@ body {
 :focus-visible { outline: 3px solid $lima; outline-offset: 2px; box-shadow: 0 0 0 5px $tinta; }
 a { text-underline-offset: 4px; }
 h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
-h1, .h1 { font-size: clamp(3rem, 7vw, 5.5rem); }
-h2, .h2 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); }
-h3, .h3 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); }
-h4, .h4 { font-size: 1.7rem; }
-h5, .h5 { font-size: 1.35rem; letter-spacing: 0.03em; }
-h6, .h6 { font-size: 1.1rem; letter-spacing: 0.06em; }
+h1, .h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+h2, .h2 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); }
+h3, .h3 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+h4, .h4 { font-size: 1.4rem; }
+h5, .h5 { font-size: 1.15rem; }
+h6, .h6 { font-size: 1rem; }
 p { text-wrap: pretty; max-width: 75ch; }
 ::-webkit-scrollbar { width: 12px; height: 12px; }
 ::-webkit-scrollbar-track { background: $acero; }
@@ -314,7 +313,7 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
 .ik-barra-marca .ik-wrap { display: flex; align-items: center; gap: 1.25rem; min-height: 4.25rem; }
 .ik-logo { display: block; height: 4.25rem; width: 4.25rem; flex: none; overflow: hidden; }
 .ik-logo img { height: 100%; width: 100%; object-fit: cover; mix-blend-mode: screen; transform: scale(1.1); object-position: 50% 50%; }
-.ik-wordmark { font-family: $font-family-heading; font-weight: 900; font-size: 2.3rem; letter-spacing: 0.04em; color: $lima; line-height: 1; text-transform: uppercase; }
+.ik-wordmark { font-family: $font-family-heading; font-weight: 900; font-size: 1.9rem; letter-spacing: 0.04em; color: $lima; line-height: 1; text-transform: uppercase; }
 .ik-barra-nav { background: $cobalto; color: #fff; box-shadow: 0 10px 24px -14px rgba(11, 16, 51, 0.7); }
 .ik-barra-nav .nav-link { font-family: $font-family-heading; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 1.02rem; white-space: nowrap; color: #fff !important; border-radius: 100px; padding: 0.45rem 1.05rem; transition: background-color 0.25s, color 0.25s; }
 .ik-barra-nav .nav-link:hover, .ik-barra-nav .nav-link:focus { background: $tinta; color: $lima !important; }
@@ -341,7 +340,7 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
   background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 14px);
 }
 .ik-hero .ik-wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2rem; align-items: center; min-height: min(44rem, calc(100vh - 9rem)); padding-block: 3rem 4.5rem; }
-.ik-hero h1 { color: $acero; font-size: clamp(3.2rem, 7vw, 6.2rem); line-height: 0.92; letter-spacing: -0.01em; margin: 0 0 1.4rem; font-weight: 900; }
+.ik-hero h1 { color: $acero; text-transform: uppercase; font-size: clamp(2.6rem, 5.2vw, 4.4rem); line-height: 0.98; letter-spacing: -0.01em; margin: 0 0 1.4rem; font-weight: 900; }
 .ik-hero h1 em { font-style: normal; color: $lima; }
 .ik-hero .ik-lema { font-size: 1.3rem; font-weight: 500; max-width: 30ch; color: #dfe5ff; margin: 0 0 2rem; }
 .ik-hero .ik-acciones { display: flex; flex-wrap: wrap; gap: 0.85rem; }
@@ -362,7 +361,7 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
 .ik-colgante small { display: block; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
 .ik-grabado { display: inline-block; white-space: nowrap; font-family: $font-family-heading; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.08em; line-height: 1.7; text-transform: uppercase; background: $tinta; color: $lima; padding: 0 0.8rem; border-radius: 100px; }
 .ik-colgante b { display: block; font-weight: 600; font-size: 0.95rem; line-height: 1.25; margin: 0.15rem 0 0.4rem; min-height: 2.4em; }
-.ik-colgante .ik-precio { font-family: $font-family-heading; font-weight: 900; font-size: 2.6rem; line-height: 1; }
+.ik-colgante .ik-precio { font-family: $font-family-heading; font-weight: 900; font-size: 2rem; line-height: 1; }
 @keyframes ik-balanceo { 0%, 100% { transform: rotate(calc(var(--ik-g) * -1)); } 50% { transform: rotate(var(--ik-g)); } }
 @keyframes ik-entra { from { opacity: 0; transform: translateY(2rem); } to { opacity: 1; transform: none; } }
 .ik-hero h1, .ik-hero .ik-lema, .ik-hero .ik-acciones { animation: ik-entra 0.9s var(--ik-ease) both; }
@@ -401,7 +400,7 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
 .ik-franja .ik-oferta { background: $lima; color: $tinta; transition: transform 0.5s var(--ik-ease); }
 .ik-franja .ik-oferta:hover { transform: translateY(-5px); }
 .ik-franja .ik-cupon { background: $tinta; color: $acero; position: relative; border: 3px dashed rgba(215, 255, 58, 0.6); }
-.ik-franja h3 { font-size: clamp(2.6rem, 5vw, 4.4rem); margin: 0; line-height: 0.9; }
+.ik-franja h3 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin: 0; line-height: 0.9; }
 .ik-franja .ik-cupon h3 { color: $lima; }
 .ik-franja .ik-codigo { display: inline-block; font-family: $font-family-heading; font-weight: 900; font-size: 1.8rem; letter-spacing: 0.1em; background: $lima; color: $tinta; padding: 0.15rem 1rem; border-radius: 0.6rem; align-self: flex-start; }
 @media (max-width: 767.98px) { .ik-franja { grid-template-columns: 1fr; } }
@@ -415,8 +414,8 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
 .ik-producto .ik-cuerpo { padding: 0.9rem 1.15rem 1.15rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
 .ik-producto .ik-marca { align-self: flex-start; }
 .ik-producto .ik-nombre { font-weight: 600; font-size: 0.98rem; line-height: 1.3; margin: 0.2rem 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.ik-producto .ik-precio { font-family: $font-family-heading; font-weight: 900; font-size: 2.1rem; line-height: 1; margin-top: auto; padding-top: 0.5rem; color: $tinta; }
-.ik-producto .ik-rango { font-size: 1.6rem; }
+.ik-producto .ik-precio { font-family: $font-family-heading; font-weight: 900; font-size: 1.7rem; line-height: 1; margin-top: auto; padding-top: 0.5rem; color: $tinta; }
+.ik-producto .ik-rango { font-size: 1.3rem; white-space: nowrap; }
 .ik-producto .ik-foto::before { content: ''; position: absolute; inset: 0; background: url('/imagenes/recursos/huellaPerroNegra.png') center / 38% no-repeat; opacity: 0.07; }
 .ik-producto .ik-foto img { position: relative; }
 .ik-producto .ik-opciones { font-size: 0.82rem; font-weight: 700; color: $success; }
@@ -449,13 +448,13 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
 
 // --- Ficha de producto ---
 .ik-ficha { padding-block: 2.5rem 3rem; }
-.ik-ficha-titulo { font-size: clamp(2.2rem, 4.2vw, 3.6rem); margin-bottom: 1.5rem; }
+.ik-ficha-titulo { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; font-weight: 700; margin-bottom: 1.25rem; }
 .ik-visor { background: #fff; border-radius: 1.75rem; padding: 1.5rem 0; box-shadow: 0 14px 24px -14px rgba(11, 16, 51, 0.35); }
 .ik-visor .carousel-control-prev { left: 0.75rem; width: auto; opacity: 1; }
 .ik-visor .carousel-control-next { right: 0.75rem; width: auto; opacity: 1; }
 .ik-huellas-grandes { width: 7.5rem; height: 1.5rem; }
 .ik-panel-compra { padding: 3.6rem 1.75rem 1.75rem; }
-.ik-precio-grande { font-family: $font-family-heading; font-weight: 900; font-size: 4rem; line-height: 1; color: $tinta; }
+.ik-precio-grande { font-family: $font-family-heading; font-weight: 900; font-size: 2.8rem; line-height: 1; color: $tinta; }
 .ik-precio-oferta { color: $coral; }
 .ik-sello-quieto { position: static; transform: rotate(-4deg); display: inline-block; }
 .ik-stock { font-weight: 700; margin: 0 0 1rem; }
@@ -489,7 +488,7 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
 
 // --- Varios ---
 hr { border: 0; border-top: 2px dashed rgba(11, 16, 51, 0.25); opacity: 1; margin: 1rem 0; }
-.ik-titulo-pagina { font-size: clamp(3rem, 7vw, 5rem); color: $cobalto; }
+.ik-titulo-pagina { font-size: clamp(2.2rem, 4.5vw, 3.2rem); color: $cobalto; }
 .ik-cerrar { position: absolute; top: 0.9rem; right: 0.9rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0; background: $tinta; color: $lima; display: grid; place-items: center; z-index: 2; transition: transform 0.35s var(--ik-ease), background-color 0.2s; }
 .ik-cerrar:hover { background: $coral; color: #fff; transform: rotate(90deg); }
 .ik-cesta-titulo { background: $tinta; color: $lima; margin: 0 -1.25rem 1.5rem; padding: 1.4rem 4rem 1rem 1.25rem; border-radius: 1.75rem 0 0 0; font-size: 2.4rem; }
@@ -532,3 +531,4 @@ hr { border: 0; border-top: 2px dashed rgba(11, 16, 51, 0.25); opacity: 1; margi
 }
 .ik-nota { font-family: $font-family-heading; font-weight: 800; font-size: 1.05rem; color: $tinta; }
 .ik-nota small { font-size: 0.7em; color: #5f6788; font-weight: 700; margin-left: 0.1em; }
+.ik-estrellas-grandes { font-size: 1.6rem; }
