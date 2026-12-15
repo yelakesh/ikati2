@@ -20,7 +20,7 @@
   margin: 0 auto 0.75rem;
   padding: 0 1rem;
   color: #e9ecef;
-  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
   text-align: left;
 }
 
@@ -110,3 +110,18 @@
     height: 22rem;
   }
 }
+
+.cabecera-foto {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 55%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+}
+.cabecera h1, .cabecera p { z-index: 1; }
+@media (max-width: 767.98px) { .cabecera-foto { width: 100%; opacity: 0.25; } }
+@media (min-width: 768px) { .cabecera p { padding-right: 40%; } .cabecera-foto { width: 45%; } }

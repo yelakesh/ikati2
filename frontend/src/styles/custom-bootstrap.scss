@@ -349,24 +349,18 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
 .ik-pie-datos strong { color: $lima; font-family: $font-family-heading; letter-spacing: 0.08em; text-transform: uppercase; font-size: 1.05rem; margin-right: 0.35rem; }
 
 // --- Selector de animal ---
-.ik-animales { display: flex; gap: 0.75rem; height: 22rem; padding-block: 0; margin-bottom: 3rem; }
-.ik-animal { position: relative; flex: 1 1 0; min-width: 0; border-radius: 1.6rem; overflow: hidden; background: $tinta; color: #fff; text-decoration: none; isolation: isolate; box-shadow: 0 18px 28px -16px rgba(11, 16, 51, 0.6); transition: flex-grow 0.7s var(--ik-ease); }
-.ik-animal img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 0.9s var(--ik-ease); z-index: -2; }
-.ik-animal::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(11, 16, 51, 0.82) 0%, rgba(11, 16, 51, 0) 55%); }
-.ik-animal::before { content: ''; position: absolute; top: 0.9rem; left: 50%; width: 1.4rem; height: 1.4rem; border-radius: 50%; transform: translateX(-50%); background: $cobalto; box-shadow: inset 0 0 0 4px $laton; z-index: 2; }
-.ik-animal-nombre { position: absolute; left: 0.9rem; right: 0.9rem; bottom: 0.9rem; width: fit-content; max-width: calc(100% - 1.8rem); background: $lima; color: $tinta; font-weight: 800; font-size: 1.05rem; line-height: 1.15; padding: 0.4rem 0.95rem; border-radius: 1.1rem; transition: background-color 0.3s, transform 0.5s var(--ik-ease); }
-.ik-animal-ir { position: absolute; right: 1.1rem; bottom: 1.2rem; font-weight: 700; font-size: 0.95rem; white-space: nowrap; opacity: 0; transform: translateX(10px); transition: opacity 0.4s, transform 0.5s var(--ik-ease); }
-.ik-animal:hover, .ik-animal:focus-visible { flex-grow: 3; }
-.ik-animales:has(.ik-animal:hover) .ik-animal:not(:hover) { flex-grow: 0.8; }
-.ik-animal:hover img, .ik-animal:focus-visible img { transform: scale(1.1); }
-.ik-animal:hover .ik-animal-nombre { background: #fff; }
-.ik-animal:hover .ik-animal-ir, .ik-animal:focus-visible .ik-animal-ir { opacity: 1; transform: none; }
-@media (max-width: 767.98px) {
-  .ik-animales { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; height: auto; }
-  .ik-animal { aspect-ratio: 1 / 1.1; }
-  .ik-animal-ir { display: none; }
-  .ik-animal-nombre { font-size: 0.95rem; }
-}
+.ik-animales { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 3rem; }
+.ik-animal { position: relative; display: block; aspect-ratio: 4 / 4.6; border-radius: 1.6rem; overflow: hidden; background: $tinta; color: $tinta; text-decoration: none; isolation: isolate; box-shadow: 0 16px 26px -18px rgba(11, 16, 51, 0.55); transition: transform 0.5s var(--ik-ease), box-shadow 0.5s var(--ik-ease); }
+.ik-animal img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform 0.9s var(--ik-ease); }
+.ik-animal::before { content: ''; position: absolute; top: 0.85rem; left: 50%; width: 1.3rem; height: 1.3rem; border-radius: 50%; transform: translateX(-50%); background: $cobalto; box-shadow: inset 0 0 0 4px $laton; z-index: 2; }
+.ik-animal-nombre { position: absolute; left: 0.8rem; bottom: 0.8rem; display: inline-flex; align-items: center; gap: 0.6rem; background: #fff; color: $tinta; font-weight: 800; font-size: 1.05rem; line-height: 1.1; padding: 0.35rem 0.4rem 0.35rem 1rem; border-radius: 100px; max-width: calc(100% - 1.6rem); box-shadow: 0 8px 16px -8px rgba(11, 16, 51, 0.4); }
+.ik-animal-nombre::after { content: '→'; display: inline-grid; place-items: center; flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: $cobalto; color: #fff; font-size: 1rem; transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ik-ease); }
+.ik-animal-ir { display: none; }
+.ik-animal:hover, .ik-animal:focus-visible { transform: translateY(-4px); box-shadow: 0 22px 30px -16px rgba(11, 16, 51, 0.6); }
+.ik-animal:hover img, .ik-animal:focus-visible img { transform: scale(1.05); }
+.ik-animal:hover .ik-animal-nombre::after, .ik-animal:focus-visible .ik-animal-nombre::after { background: $lima; color: $tinta; transform: translateX(2px); }
+@media (max-width: 991.98px) { .ik-animales { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 575.98px) { .ik-animales { gap: 0.7rem; } .ik-animal-nombre { font-size: 0.9rem; } }
 
 // --- Rótulo de sección ---
 .ik-titulo-seccion { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
@@ -375,7 +369,10 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
 // --- Franja de ofertas ---
 .ik-franja { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.25rem; margin-block: 3rem; }
 .ik-franja > a, .ik-franja > div { border-radius: 1.75rem; padding: 2rem 2.25rem; text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; min-height: 15rem; }
-.ik-franja .ik-oferta { background: $lima; color: $tinta; transition: transform 0.5s var(--ik-ease); }
+.ik-franja .ik-oferta { background: $lima; color: $tinta; transition: transform 0.5s var(--ik-ease); position: relative; overflow: hidden; }
+.ik-franja .ik-oferta > * { position: relative; z-index: 1; }
+.ik-oferta-foto { position: absolute !important; z-index: 0 !important; top: 0; right: 0; bottom: 0; width: 46%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 0 !important; transition: transform 0.8s var(--ik-ease); }
+.ik-franja .ik-oferta:hover .ik-oferta-foto { transform: scale(1.05); }
 .ik-franja .ik-oferta:hover { transform: translateY(-5px); }
 .ik-franja .ik-cupon { background: $tinta; color: $acero; position: relative; border: 3px dashed rgba(215, 255, 58, 0.6); }
 .ik-franja h3 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin: 0; line-height: 0.9; }
@@ -420,7 +417,7 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
 .ik-pie .ik-social a:hover { transform: translateY(-4px) rotate(-6deg); background: $lima; color: $tinta; }
 
 // --- Página de acceso ---
-.ik-acceso { min-height: calc(100vh - 14rem); display: grid; place-items: center; padding-block: 3rem; background: $cobalto; position: relative; }
+.ik-acceso { min-height: calc(100vh - 14rem); display: flex; align-items: center; justify-content: center; gap: 2.5rem; padding: 3rem 1rem; background: $cobalto; position: relative; }
 .ik-acceso::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 14px); }
 .ik-acceso .ik-chapa { width: min(30rem, 92vw); padding: 4.2rem 2.2rem 2.2rem; position: relative; }
 
@@ -460,7 +457,7 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
 .ik-chapa-acceso { width: min(34rem, 94vw); padding: 4.4rem 2rem 2rem; }
 .ik-pestanas-acceso { display: flex; gap: 0.5rem; border-bottom: 2px dashed rgba(11, 16, 51, 0.2); padding-bottom: 1rem; margin-bottom: 1.5rem; }
 .ik-pestanas-acceso .nav-item { flex: 1; }
-.ik-pestanas-acceso .nav-link { width: 100%; border: 0; border-radius: 100px; font-family: $font-family-heading; font-weight: 800; font-size: 1.2rem; letter-spacing: 0.06em; text-transform: uppercase; background: transparent; color: $tinta; }
+.ik-pestanas-acceso .nav-link { white-space: nowrap; width: 100%; border: 0; border-radius: 100px; font-family: $font-family-heading; font-weight: 800; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; background: transparent; color: $tinta; }
 .ik-pestanas-acceso .nav-link:hover { background: rgba(11, 16, 51, 0.08); }
 .ik-pestanas-acceso .nav-link.active { background: $tinta; color: $lima; }
 
@@ -532,3 +529,10 @@ hr { border: 0; border-top: 2px dashed rgba(11, 16, 51, 0.25); opacity: 1; margi
   .ik-pestanas-acceso .nav-link { font-size: 0.82rem; letter-spacing: 0.02em; padding: 0.65rem 0.4rem; }
   .ik-form-registro .ik-btn-cesta { font-size: 1.05rem; padding-inline: 1rem; max-width: none; }
 }
+
+// ---------- Fotos: acceso y servicios ----------
+.ik-acceso-foto { position: relative; z-index: 1; margin: 0; width: 22rem; flex: none; align-self: stretch; max-height: 40rem; border-radius: 1.75rem; overflow: hidden; box-shadow: 0 24px 40px -20px rgba(11, 16, 51, 0.7); }
+.ik-acceso-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.ik-acceso-foto figcaption { position: absolute; left: 1rem; bottom: 1rem; right: 1rem; background: $lima; color: $tinta; font-weight: 800; font-size: 1.05rem; padding: 0.6rem 1rem; border-radius: 1rem; }
+.ik-acceso:has(#register.active) .ik-acceso-foto { display: none; }
+@media (max-width: 1099.98px) { .ik-acceso-foto { display: none; } }
