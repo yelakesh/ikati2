@@ -16,8 +16,8 @@
           <div class="dropdown" (mouseenter)="open=true" (mouseleave)="open=false">
             <button type="button" class="ik-cuenta" [class.show]="open" [attr.aria-expanded]="open">
               <span class="ik-avatar"><img src="imagenes/cabeceraweb/iniciarsesion.png" alt=""></span>
-              <span *ngIf="usuario.rol=='admin';else botonUser">Hola {{ usuario.usuario }} <span class="text-warning">({{usuario.rol}})</span></span>
-              <ng-template #botonUser><span>Hola {{ usuario.nombre }}</span></ng-template>
+              <span class="ik-cuenta-texto" *ngIf="usuario.rol=='admin';else botonUser">Hola {{ usuario.usuario }} <span class="text-warning ik-cuenta-rol">({{usuario.rol}})</span></span>
+              <ng-template #botonUser><span class="ik-cuenta-texto">Hola {{ usuario.nombre }}</span></ng-template>
             </button>
             <div class="dropdown-menu dropdown-menu-end" [class.show]="open">
               <a *ngIf="usuario.rol=='admin'" class="dropdown-item" routerLink="/administracion">Ir a Panel Admin</a>

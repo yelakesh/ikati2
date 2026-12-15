@@ -2,25 +2,28 @@
 <app-header/>
 
 <div class="container py-3">
-    <app-breadcrumb></app-breadcrumb>
+  <app-breadcrumb></app-breadcrumb>
 </div>
 
-<div class="container d-flex flex-wrap align-items-baseline gap-3 mt-2">
-<h1 class="ik-titulo-pagina mb-0">Mi cuenta</h1>
-<p class="mb-0 fw-bold fs-5">Hola {{usuario.nombre}}</p>
-</div>
-<div class="container mt-4 mb-5">
-    <div class="row">
-      <!-- Columna izquierda: 3 cards -->
-      <div class="col-md-6">
+<div class="container ik-perfil">
+  <header class="ik-perfil-cabecera">
+    <span class="ik-perfil-avatar" aria-hidden="true">{{ (usuario.nombre || '?').charAt(0) }}</span>
+    <div>
+      <h1 class="ik-perfil-titulo">Mi cuenta</h1>
+      <p class="ik-perfil-hola">Hola, {{usuario.nombre}}. Aquí tienes tus datos y tus pedidos.</p>
+    </div>
+  </header>
+
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="ik-perfil-col">
         <app-datos-personales-card [usuario]="usuario"></app-datos-personales-card>
+        <app-direccion-envio-card [usuario]="usuario"></app-direccion-envio-card>
         <app-contrasena-card [usuario]="usuario"></app-contrasena-card>
-       <app-direccion-envio-card [usuario]="usuario"></app-direccion-envio-card>
-      </div>
-      <!-- Columna derecha: pedidos anteriores -->
-      <div class="col-md-6">
-        <app-pedidos-anteriores-card [usuario]="usuario"></app-pedidos-anteriores-card>
       </div>
     </div>
+    <div class="col-lg-7">
+      <app-pedidos-anteriores-card [usuario]="usuario"></app-pedidos-anteriores-card>
+    </div>
   </div>
-  
+</div>

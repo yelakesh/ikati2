@@ -1,162 +1,69 @@
-<div
-  class="container d-flex justify-content-center align-items-center mt-4 mb-4"
->
-  <form
-    class="w-100 rounded shadow bg-white p-4"
-    style="max-width: 400px"
-    #miFormulario="ngForm"
-  >
-    <h3 class="text-center text-primary mb-1">Cupón</h3>
-    <p class="text-center" *ngIf="modo === 'registrar'">Añade un cupón:</p>
-    <p class="text-center" *ngIf="modo === 'modificar'">Modifica un cupón:</p>
-    <p class="text-center" *ngIf="modo === 'eliminar'">Elimina un cupón:</p>
+<div class="ik-af ik-af-medio">
+  <form #miFormulario="ngForm">
+    <p class="ik-af-ayuda" *ngIf="modo === 'registrar'">Crea un código de descuento para la tienda.</p>
+    <p class="ik-af-ayuda" *ngIf="modo !== 'registrar'">Busca el cupón por su código y elígelo en la lista.</p>
 
-    <table>
-      <tr *ngIf="modo == 'registrar'">
-        <td>
-          <label class="form-label" for="codigo">Código</label>
-        </td>
-        <td>
-          <input
-            class="form-control"
-            type="text"
-            name="codigo"
-            [(ngModel)]="cupon.codigo"
-            required
-          />
-        </td>
-      </tr>
-      <tr *ngIf="modo != 'registrar'">
-        <td>Codigo</td>
-        <td colspan="4">
-          <mat-form-field class="w-100 form-control">
-            <input
-              name="nombre"
-              type="text"
-              placeholder="Selecciona cupón"
-              matInput
-              [matAutocomplete]="auto"
-              [(ngModel)]="cupon.codigo"
-              (ngModelChange)="filtrarCupones()"
-            />
-            <mat-autocomplete #auto="matAutocomplete" class="bg-white" >
-              @for (cupon of cuponesFiltrados; track cupon) {
-              <mat-option (click)="completarDatos()" [value]="cupon.codigo">{{ cupon.codigo }}</mat-option>
-              }
-            </mat-autocomplete>
-          </mat-form-field>
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <label class="form-label">¿Activado?</label>
-        </td>
-        <td>
-          <div class="form-check form-check-inline">
-            <input
-              [disabled]="modo == 'eliminar'"
-              class="form-check-input"
-              type="radio"
-              name="activo"
-              id="activoSi"
-              [value]="1"
-              [(ngModel)]="cupon.activo"
-              required
-            />
-            <label class="form-check-label" for="activoSi">Sí</label>
-          </div>
-          <div class="form-check form-check-inline">
-            <input
-              [disabled]="modo == 'eliminar'"
-              class="form-check-input"
-              type="radio"
-              name="activo"
-              id="activoNo"
-              [value]="0"
-              [(ngModel)]="cupon.activo"
-              required
-            />
-            <label class="form-check-label" for="activoNo">No</label>
-          </div>
-        </td>
-      </tr>
+    <div class="row g-3">
+      <div class="col-12" *ngIf="modo == 'registrar'">
+        <label class="form-label" for="cf-codigo">Código</label>
+        <input id="cf-codigo" class="form-control ik-af-codigo" type="text" name="codigo"
+          placeholder="Ej. VERANO10" [(ngModel)]="cupon.codigo" required />
+      </div>
+      <div class="col-12" *ngIf="modo != 'registrar'">
+        <label class="form-label" for="cf-buscar">Código</label>
+        <mat-form-field class="ik-campo-mat">
+          <input id="cf-buscar" name="nombre" type="text" placeholder="Selecciona cupón" matInput
+            [matAutocomplete]="auto" [(ngModel)]="cupon.codigo" (ngModelChange)="filtrarCupones()" />
+          <mat-autocomplete #auto="matAutocomplete">
+            @for (cupon of cuponesFiltrados; track cupon) {
+            <mat-option (click)="completarDatos()" [value]="cupon.codigo">{{ cupon.codigo }}</mat-option>
+            }
+          </mat-autocomplete>
+        </mat-form-field>
+      </div>
 
-      <tr>
-        <td>
-          <label class="form-label" for="descuento">Descuento</label>
-        </td>
-        <td>
-          <input
-            [disabled]="modo == 'eliminar'"
-            class="form-control"
-            type="number"
-            name="descuento"
-            [(ngModel)]="cupon.descuento"
-            (keydown)="validarInput($event,'2')"
-            required
-          />
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <label class="form-label" for="tipoDto">Tipo de descuento</label>
-        </td>
-        <td>
-          <select
-            id=selectDTO
-            [disabled]="modo == 'eliminar'"
-            name="tipoDto"
-            class="form-control"
-            [(ngModel)]="cupon.tipo_descuento"
-            required
-          >
-            <option [ngValue]="''" disabled selected>Selecciona opción</option>
-            <option *ngFor="let tipo of tiposDescuento" [ngValue]="tipo.valor">
-              {{ tipo.texto }}
-            </option>
-          </select>
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <label class="form-label" for="fechaFin">Fecha Fin</label>
-        </td>
-        <td>
-          <input
-            id="fechaFin"
-            [disabled]="modo == 'eliminar'"
-            class="form-control"
-            type="date"
-            name="fechaFin"
-            [(ngModel)]="cupon.fecha_expiracion"
-          />
-        </td>
-      </tr>
-    </table>
+      <div class="col-sm-6">
+        <label class="form-label" for="cf-descuento">Descuento</label>
+        <input id="cf-descuento" [disabled]="modo == 'eliminar'" class="form-control" type="number"
+          name="descuento" [(ngModel)]="cupon.descuento" (keydown)="validarInput($event,'2')" required />
+      </div>
+      <div class="col-sm-6">
+        <label class="form-label" for="selectDTO">Tipo de descuento</label>
+        <select id=selectDTO [disabled]="modo == 'eliminar'" name="tipoDto" class="form-select"
+          [(ngModel)]="cupon.tipo_descuento" required>
+          <option [ngValue]="''" disabled selected>Selecciona opción</option>
+          <option *ngFor="let tipo of tiposDescuento" [ngValue]="tipo.valor">{{ tipo.texto }}</option>
+        </select>
+      </div>
 
-    <button
-      type="button"
-      class="grow-on-hover btn btn-danger mt-3 w-100 text-light"
-      *ngIf="modo === 'registrar'"
-      (click)="nuevoCupon()"
-    >
-      Nuevo Cupón
-    </button>
-    <button
-      type="button"
-      class="grow-on-hover btn btn-danger mt-3 w-100 text-light"
-      *ngIf="modo === 'modificar'"
-      (click)="modificar()"
-    >
-      Modificar
-    </button>
-    <button
-      type="button"
-      class="grow-on-hover btn btn-danger mt-3 w-100 text-light"
-      *ngIf="modo === 'eliminar'"
-      (click)="eliminar()"
-    >
-      Eliminar
-    </button>
+      <div class="col-sm-6">
+        <label class="form-label" for="fechaFin">Fecha de fin</label>
+        <input id="fechaFin" [disabled]="modo == 'eliminar'" class="form-control" type="date"
+          name="fechaFin" [(ngModel)]="cupon.fecha_expiracion" />
+      </div>
+      <div class="col-sm-6">
+        <span class="form-label d-block" id="cf-activo">Estado</span>
+        <div class="ik-af-interruptor" role="radiogroup" aria-labelledby="cf-activo">
+          <input [disabled]="modo == 'eliminar'" type="radio" name="activo" id="activoSi" [value]="1"
+            [(ngModel)]="cupon.activo" required />
+          <label for="activoSi">Activo</label>
+          <input [disabled]="modo == 'eliminar'" type="radio" name="activo" id="activoNo" [value]="0"
+            [(ngModel)]="cupon.activo" required />
+          <label for="activoNo">Inactivo</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="ik-af-pie">
+      <button type="button" class="btn btn-primary" *ngIf="modo === 'registrar'" (click)="nuevoCupon()">
+        <i class="bi bi-plus-lg" aria-hidden="true"></i> Crear cupón
+      </button>
+      <button type="button" class="btn btn-primary" *ngIf="modo === 'modificar'" (click)="modificar()">
+        <i class="bi bi-check-lg" aria-hidden="true"></i> Guardar cambios
+      </button>
+      <button type="button" class="btn btn-danger" *ngIf="modo === 'eliminar'" (click)="eliminar()">
+        <i class="bi bi-trash3" aria-hidden="true"></i> Eliminar cupón
+      </button>
+    </div>
   </form>
 </div>

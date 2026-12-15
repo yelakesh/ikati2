@@ -1,15 +1,13 @@
 <div class="ik-form-usuario" [class.ik-form-registro]="origen=='registro'" [class.ik-form-admin]="origen!='registro'">
   <form #miFormulario="ngForm">
-    <div *ngIf="origen=='admin'" class="mb-3">
-      <h3 class="text-primary mb-1">Usuario</h3>
-      <p class="mb-0" *ngIf="modo === 'registrar'">Añade un usuario:</p>
-      <p class="mb-0" *ngIf="modo === 'modificar'">Modifica un usuario:</p>
-      <p class="mb-0" *ngIf="modo === 'eliminar'">Elimina un usuario:</p>
-    </div>
+    <p *ngIf="origen=='admin'" class="ik-af-ayuda">
+      <ng-container *ngIf="modo === 'registrar'">Da de alta una cuenta de cliente.</ng-container>
+      <ng-container *ngIf="modo !== 'registrar'">Busca al usuario para cargar sus datos.</ng-container>
+    </p>
 
     <!-- 1. Cuenta -->
     <section class="ik-form-seccion">
-      <h4 class="ik-form-titulo"><span class="ik-form-num">1</span>Tu cuenta</h4>
+      <h4 class="ik-form-titulo"><span class="ik-form-num">1</span>{{ origen=='registro' ? 'Tu cuenta' : 'Cuenta' }}</h4>
       <div class="row g-3">
         <div class="col-md-6" *ngIf="modo == 'registrar'">
           <label class="form-label" for="uf-usuario">Usuario</label>
@@ -17,9 +15,9 @@
             placeholder="Cómo quieres que te llamemos" autocomplete="username" required>
         </div>
         <div class="col-md-6" *ngIf="modo != 'registrar'">
-          <label class="form-label" for="uf-usuario">Usuario</label>
-          <mat-form-field class="w-100">
-            <input name="usuario" type="text" placeholder="Selecciona usuario" matInput [matAutocomplete]="auto"
+          <label class="form-label" for="uf-usuario-buscar">Usuario</label>
+          <mat-form-field class="ik-campo-mat">
+            <input id="uf-usuario-buscar" name="usuario" type="text" placeholder="Selecciona usuario" matInput [matAutocomplete]="auto"
               [(ngModel)]="usuario.usuario" (ngModelChange)="filtrarUsuarios()" />
             <mat-autocomplete #auto="matAutocomplete">
               @for (usuario of usuariosFiltrados; track usuario) {
@@ -39,7 +37,7 @@
 
     <!-- 2. Datos personales -->
     <section class="ik-form-seccion">
-      <h4 class="ik-form-titulo"><span class="ik-form-num">2</span>Sobre ti</h4>
+      <h4 class="ik-form-titulo"><span class="ik-form-num">2</span>{{ origen=='registro' ? 'Sobre ti' : 'Datos personales' }}</h4>
       <div class="row g-3">
         <div class="col-md-4">
           <label class="form-label" for="uf-nombre">Nombre</label>
@@ -71,7 +69,7 @@
 
     <!-- 3. Dirección -->
     <section class="ik-form-seccion">
-      <h4 class="ik-form-titulo"><span class="ik-form-num">3</span>Dónde vives</h4>
+      <h4 class="ik-form-titulo"><span class="ik-form-num">3</span>{{ origen=='registro' ? 'Dónde vives' : 'Dirección' }}</h4>
       <div class="row g-3">
         <div class="col-md-8">
           <label class="form-label" for="uf-direccion">Dirección</label>
@@ -90,12 +88,12 @@
     <div class="ik-form-acciones">
       <button *ngIf="modo === 'registrar' && origen=='registro'" type="button" class="ik-btn-lima ik-btn-cesta"
         (click)="registrar()">Crear mi cuenta</button>
-      <button *ngIf="modo === 'registrar' && origen!='registro'" type="button" class="btn btn-danger text-light shadow w-100"
-        (click)="registrar()">Registrar</button>
-      <button *ngIf="modo === 'modificar'" type="button" class="btn btn-danger text-light shadow w-100"
-        (click)="modificar()">Modificar</button>
-      <button *ngIf="modo === 'eliminar'" type="button" class="btn btn-danger text-light shadow w-100"
-        (click)="eliminar()">Eliminar</button>
+      <button *ngIf="modo === 'registrar' && origen!='registro'" type="button" class="btn btn-primary"
+        (click)="registrar()"><i class="bi bi-plus-lg" aria-hidden="true"></i> Crear usuario</button>
+      <button *ngIf="modo === 'modificar'" type="button" class="btn btn-primary"
+        (click)="modificar()"><i class="bi bi-check-lg" aria-hidden="true"></i> Guardar cambios</button>
+      <button *ngIf="modo === 'eliminar'" type="button" class="btn btn-danger"
+        (click)="eliminar()"><i class="bi bi-trash3" aria-hidden="true"></i> Eliminar usuario</button>
     </div>
   </form>
 </div>

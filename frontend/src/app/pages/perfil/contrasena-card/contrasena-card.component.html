@@ -1,17 +1,9 @@
-<div class="mb-3">
-    <div class="card shadow">
-        <div class="card-body">
-            <div class=" d-flex justify-content-between">
-            <h4 class="card-title mb-4">Contraseña</h4>
-            <button class="btn btn-link" routerLink="/editpassword">Editar</button>
-        </div>
-            <hr>
-            
-            <div class="d-flex align-items-baseline mt-4 mb-4">
-                <p class="card-text fw-bold me-3">Contraseña: </p>
-                <p class="card-text">*********</p>
-            </div>
-            
-        </div>
-    </div>
-</div>
+<section class="ik-panel">
+  <div class="ik-panel-cabecera">
+    <h2 class="ik-panel-titulo"><i class="bi bi-lock" aria-hidden="true"></i>Contraseña</h2>
+    <a class="ik-panel-editar" routerLink="/editpassword"><i class="bi bi-pencil" aria-hidden="true"></i>Cambiar</a>
+  </div>
+  <dl class="ik-datos">
+    <div><dt>Contraseña</dt><dd aria-label="Oculta">••••••••</dd></div>
+  </dl>
+</section>

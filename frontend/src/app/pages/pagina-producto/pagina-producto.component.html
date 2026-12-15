@@ -81,13 +81,13 @@
 
                         <div class="ik-cantidad">
                             <button type="button" class="ik-paso" (click)="restarUno()" aria-label="Quitar una unidad">
-                                <img src="imagenes/recursos/signoMenos2.png" draggable="false" alt="menos">
+                                <i class="bi bi-dash-lg" aria-hidden="true"></i>
                             </button>
                             <input type="number" class="form-control input-cantidad text-center" id="cantidad"
                                 name="cantidad" [(ngModel)]="unidades" readonly aria-label="Cantidad">
                             <button type="button" class="ik-paso" (click)="sumarUno()" aria-label="Añadir una unidad"
                                 [style.visibility]="unidades == stock ? 'hidden' : 'visible'">
-                                <img src="imagenes/recursos/signoMas2.png" draggable="false" alt="mas">
+                                <i class="bi bi-plus-lg" aria-hidden="true"></i>
                             </button>
                         </div>
                         <button type="submit" class="ik-btn-lima ik-btn-cesta mt-4" (click)="aLaCesta()"

@@ -1,4 +1,4 @@
-<mat-form-field class="custom-autocomplete">
+<mat-form-field class="ik-campo-mat">
     <input
       required
       [disabled]="modo == 'eliminar'"
@@ -11,7 +11,7 @@
       [(ngModel)]="nombreMarca"
       (ngModelChange)="filtrar()"
     />
-    <mat-autocomplete #autoMarca="matAutocomplete" class="bg-white">
+    <mat-autocomplete #autoMarca="matAutocomplete">
       @for (marca of marcasFiltrados; track marca) {
       <mat-option (click)="cambiarIdMarca(marca.id_marca)" [value]="marca.nombre">
         <span><img [src]="'http://localhost:3000/imagenesMarcas/'+marca.imagen" [alt]="'Marca-'+marca.nombre" width="45px"></span><span>{{marca.nombre}}</span>

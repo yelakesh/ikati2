@@ -21,7 +21,7 @@
         <div class="ik-titulo-seccion"><h2>Productos recomendados</h2></div>
       </div>
      <div class="w-100">
-  <div id="grid-productos" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3 grid-productos-centrado">
+  <div id="grid-productos" class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-2 g-sm-3 grid-productos-centrado">
     <div class="col d-flex" *ngFor="let producto of productosFiltrados">
       <app-card-producto class="w-100 h-100" [producto]="producto"></app-card-producto>
     </div>
