@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T00:00:00Z",
+  "title": "Design System: Ikati",
+  "extensions": {
+    "colorMeta": {
+      "cobalto": { "role": "primary", "displayName": "Cobalto de collar", "canonical": "#1d3fe0" },
+      "lima": { "role": "accent", "displayName": "Lima fluorescente", "canonical": "#d7ff3a" },
+      "tinta": { "role": "neutral", "displayName": "Tinta marino", "canonical": "#0b1033" },
+      "acero": { "role": "neutral", "displayName": "Acero", "canonical": "#e9ecef" },
+      "coral": { "role": "alert", "displayName": "Coral", "canonical": "#ff4a3d" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Titular de portada." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de sección y de página." },
+      "price": { "displayName": "Price", "purpose": "Precios grabados en chapas." }
+    },
+    "shadows": [
+      { "name": "chapa", "value": "0 18px 28px -10px rgba(11,16,51,0.4)", "purpose": "Chapas de producto y paneles." },
+      { "name": "tarjeta", "value": "0 14px 24px -14px rgba(11,16,51,0.35)", "purpose": "Tarjetas y filtros." }
+    ],
+    "motion": [
+      { "name": "ik-ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Elevaciones y giros de botones y chapas." },
+      { "name": "balanceo", "value": "6s ease-in-out infinite", "purpose": "Chapas colgantes de la portada." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "992px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón lima",
+      "kind": "button",
+      "refersTo": "button-lima",
+      "description": "Acción principal sobre cobalto.",
+      "html": "<a class=\"ds-lima\">VER LA COLECCIÓN</a>",
+      "css": ".ds-lima{display:inline-block;background:#d7ff3a;color:#0b1033;font:900 1.5rem 'Big Shoulders Display','Arial Narrow',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:.8rem 2.2rem;border-radius:100px;box-shadow:0 14px 24px -10px rgba(11,16,51,.6);transition:transform .35s,background-color .2s}.ds-lima:hover{background:#fff;transform:translateY(-3px)}"
+    },
+    {
+      "name": "Chapa de producto",
+      "kind": "card",
+      "refersTo": "chapa-producto",
+      "description": "Tarjeta de producto con anilla.",
+      "html": "<div class=\"ds-chapa\"><b>ROYAL CANIN</b><span>26.99€</span></div>",
+      "css": ".ds-chapa{position:relative;background:#f1f3f6;border-radius:26px 26px 18px 18px;padding:3.2rem 1.2rem 1.2rem;width:200px;color:#0b1033;box-shadow:0 18px 28px -10px rgba(11,16,51,.4);font-family:'Hanken Grotesk',sans-serif}.ds-chapa:before{content:'';position:absolute;top:15px;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#1d3fe0;box-shadow:inset 0 0 0 4px #b79b4a}.ds-chapa span{display:block;font:900 2.1rem 'Big Shoulders Display',sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La chapa de collar",
+    "overview": "Ikati es el mostrador donde cada producto cuelga de una correa de nailon cobalto como una chapa grabada.",
+    "keyCharacteristics": [
+      "Cobalto como campo, lima como única llamada a la acción.",
+      "Titulares condensados en mayúsculas; texto corrido en grotesca humanista.",
+      "Cada producto es una chapa: esquinas redondeadas y agujero de anilla.",
+      "Movimiento propio: las chapas de la portada se balancean desde la anilla."
+    ],
+    "rules": [
+      { "name": "The Una Sola Acción Rule", "body": "La lima es el color de la acción y de lo urgente; nunca se usa como adorno.", "section": "colors" },
+      { "name": "The Texto Claro Sobre Cobalto Rule", "body": "Sobre cobalto el texto es acero o #dfe5ff; sobre lima y acero, tinta marino.", "section": "colors" }
+    ],
+    "dos": ["Do usar cobalto (#1d3fe0) como campo de página y lima (#d7ff3a) solo para la acción principal."],
+    "donts": ["Don't usar sombras duras con desplazamiento sin desenfoque."]
+  }
+}

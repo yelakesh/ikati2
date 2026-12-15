@@ -1,10 +1,10 @@
-<div class="d-flex card border-0">
+<div class="ik-item-cesta">
 
 
     <div class="d-flex flex-row align-items-center justify-content-between m-2">
         <img class="me-2" width="15%" [src]="'https://ikati-back.onrender.com/imagenesProductos/' + miniatura" alt="imagen">
         <div>
-            <h5 class="text-primary" style="font-size: smaller;">{{ nombreProducto }}</h5>
+            <h5 class="ik-item-nombre">{{ nombreProducto }}</h5>
             <p class=" justify-content-end fw-bold" style="font-size: smaller;">{{ nombreVariante}}</p>
         </div>
         
@@ -22,13 +22,13 @@
         </ng-template>
         <div>
             <ng-container *ngIf="tieneDto === true; else SinDto">
-                <p class="badge text-white fw-bold" style="font-size: medium; background-color: red;">{{ precioFinal.toFixed(2)
+                <p class="badge ik-chip-oferta mb-0">{{ precioFinal.toFixed(2)
                     }}€</p>
 
 
             </ng-container>
             <ng-template #SinDto>
-                <p class=" badge bg-warning fw-bold text-primary" style="font-size: medium;">{{ precioFinal.toFixed(2) }}€</p>
+                <p class="badge ik-chip mb-0">{{ precioFinal.toFixed(2) }}€</p>
                 
             </ng-template>
             
@@ -41,8 +41,5 @@
 
 
 
-    <div class="align-content-center">
-        <img width="30%" src="imagenes/recursos/linea.png" alt="linea">
-    </div>
 
 </div>

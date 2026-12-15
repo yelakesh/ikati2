@@ -1,20 +1,19 @@
 <div class="carrito-overlay" *ngIf="visible" @fadeOverlay (click)="toogleCarrito()">
 </div>
 <div class="carrito-panel p-0" *ngIf="visible" @slideInOut (click)="$event.stopPropagation()">
-  <button class="btn btn-danger btn-sm float-end m-2" (click)="toogleCarrito()">x</button>
+  <button class="ik-cerrar" (click)="toogleCarrito()" aria-label="Cerrar la cesta"><i class="bi bi-x-lg"></i></button>
 
 
   <div class="container">
 
 
-    <h4 class="text-center rounded-bottom bg-secondary text-black m mb-5 py-2 shadow">Mi cesta <img width="9%"
-        src="imagenes/recursos/carrito.svg" alt="cesta"></h4>
+    <h4 class="ik-cesta-titulo">Mi cesta</h4>
 
 
 
     <div *ngIf="cantidadProductos==0 && !exitoCompra">
 
-      <h4 class="alert alert-warning text-primary text-center" style="font-size: medium;">Ups... no tienes productos en
+      <h4 class="alert alert-warning text-center" style="font-size: 1.2rem;">Ups... no tienes productos en
         tu cesta :(</h4>
 
     </div>

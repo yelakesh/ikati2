@@ -1,8 +1,8 @@
-<div class="container mb-5">
+<div class="mb-5">
   <div class="d-flex justify-content-center row flex-column flex-md-row">
     <!-- Botón solo visible en móvil -->
     <div *ngIf="accion != null" class="d-md-none mb-3">
-      <button class="btn btn-danger w-100" (click)="toggleFiltros()">
+      <button class="btn btn-primary w-100" (click)="toggleFiltros()">
         {{ mostrarFiltros ? 'Ocultar Filtros' : 'Mostrar Filtros' }}
       </button>
     </div>
@@ -15,10 +15,10 @@
     <!-- Productos -->
     <main [ngClass]="{
             'col-12': true,
-            'col-md-9': tamanoEscritorio || mostrarFiltros
+            'col-md-9': (tamanoEscritorio || mostrarFiltros) && accion && accion!='ofertas' && accion!='buscar'
           }">
       <div class="mb-3 mx-auto" *ngIf="accion == null">
-        <h3>Productos Recomendados</h3>
+        <div class="ik-titulo-seccion"><h2>Productos recomendados</h2></div>
       </div>
      <div class="d-flex justify-content-center">
   <div id="grid-productos" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3 grid-productos-centrado">

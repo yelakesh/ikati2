@@ -1,38 +1,18 @@
-    <div class=" container d-flex justify-content-center align-items-center gap-xxl-5 gap-md-2 mb-5">
-
-      <div class="d-flex flex-column align-items-center d-none d-md-block"[routerLink]="['/home','animal',1]">
-        <div class="img-crop d-none d-md-block  rounded-5 overflow-hidden custom-card">
-          <img class="img-fluid" src="/imagenes/selectorAnimal/perro4.png" alt="Perro" draggable="false" style="cursor: pointer;">
-
-        </div>
-        <div class="text-center">
-          <button class="btn btn-link text-center text-decoration-none" [routerLink]="['/home','animal',1]">Perros</button>
-        </div>
-      </div>
-
-      <div class="d-flex flex-column align-items-center d-none d-md-block" [routerLink]="['/home','animal',2]">
-        <div class="img-crop d-none d-md-block rounded-5 overflow-hidden custom-card">
-          <img class="img-fluid" src="/imagenes/selectorAnimal/gato3.png" alt="Gato" draggable="false" style="cursor: pointer;">
-        </div>
-        <div class="w-100 text-center">
-          <button class="btn btn-link text-decoration-none" [routerLink]="['/home','animal',2]">Gatos</button>
-        </div>
-      </div>
-
-      <div class="d-flex flex-column align-items-center d-none d-md-block" [routerLink]="['/home','animal',4]">
-        <div class="img-crop d-none d-md-block rounded-5 overflow-hidden custom-card">
-          <img class="img-fluid" src="/imagenes/selectorAnimal/conejo3.png" alt="Conejo" draggable="false" style="cursor: pointer;">
-        </div>
-        <div class="w-100 text-center">
-          <button class="btn btn-link text-decoration-none" [routerLink]="['/home','animal',4]" draggable="false">Roedores</button>
-        </div>
-      </div>
-
-      <div class="d-flex flex-column align-items-center d-none d-md-block" [routerLink]="['/home','animal',3]">
-        <div class="img-crop d-none d-md-block rounded-5 overflow-hidden custom-card">
-          <img class="img-fluid" src="/imagenes/selectorAnimal/loro3.png" alt="Pájaro" style="cursor: pointer;">
-        </div>
-        <div class="w-100 text-center">
-          <button class="btn btn-link text-decoration-none" [routerLink]="['/home','animal',3]">Pájaros</button>
-        </div>
-      </div>
+<nav class="ik-animales" aria-label="Elige tu animal">
+  <a class="ik-animal" [routerLink]="['/home','animal',1]">
+    <img src="imagenes/selectorAnimal/perro4.png" alt="" draggable="false">
+    <span>Perros</span>
+  </a>
+  <a class="ik-animal" [routerLink]="['/home','animal',2]">
+    <img src="imagenes/selectorAnimal/gato3.png" alt="" draggable="false">
+    <span>Gatos</span>
+  </a>
+  <a class="ik-animal" [routerLink]="['/home','animal',4]">
+    <img src="imagenes/selectorAnimal/conejo3.png" alt="" draggable="false">
+    <span>Roedores</span>
+  </a>
+  <a class="ik-animal" [routerLink]="['/home','animal',3]">
+    <img src="imagenes/selectorAnimal/loro3.png" alt="" draggable="false">
+    <span>Pájaros</span>
+  </a>
+</nav>
