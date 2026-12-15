@@ -1,40 +1,23 @@
+<form (ngSubmit)="comprobarLogin()" #miFormulario="ngForm">
 
-<div class=" d-flex justify-content-start ms-5 py-3">
-    
+    <h3 class="text-center mb-3">Iniciar sesión</h3>
+
+    <div class="mb-3">
+        <label class="form-label" for="usuario">Usuario</label>
+        <input class="form-control" id="usuario" type="text" name="usuario" [(ngModel)]="usuario.usuario"
+            placeholder="Usuario" autocomplete="username">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="contrasena">Contraseña</label>
+        <input class="form-control" id="contrasena" type="password" name="contrasena"
+            [(ngModel)]="usuario.contrasena" placeholder="Contraseña" autocomplete="current-password">
+    </div>
+
+    <button class="ik-btn-lima ik-btn-cesta mt-3" type="submit">Iniciar sesión</button>
+</form>
+
+<div class="text-center mt-3">
+    <button class="btn btn-link" type="button" (click)="comprobarLoginAdmin()">Login Admin</button>
+    <button class="btn btn-link" type="button" routerLink="/home">Ir a Home</button>
 </div>
-<div class="container d-flex flex-column align-items-center justify-content-center">
-
-    <form class="w-100 rounded  bg-white p-4"
-            style="max-width: 450px;" (ngSubmit)="comprobarLogin()" #miFormulario="ngForm">
-
-            <h3 class=" text-primary mb-3 text-center fw-bolder">Iniciar Sesión</h3>
-
-        <div class="mb-3">
-            <label class="form-label fw-bold" style="font-size: small;" for="usuario">Usuario</label>
-            <input class="form-control" type="text" name="usuario" [(ngModel)]="usuario.usuario" placeholder="Usuario" >
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label fw-bold" style="font-size: small" for="contrasena">Contraseña</label>
-            <input class="form-control" type="password" name="contrasena" [(ngModel)]="usuario.contrasena" placeholder="Contraseña" >
-
-        </div>
-
-        
-        
-        <button class="text-light btn btn-danger mt-3 w-100" type="submit">Iniciar sesión</button>
-    </form>
-
-
-
-</div>
-
-<div class="text-center">
-    
-    <button class="btn btn-link" (click)="comprobarLoginAdmin()">Login Admin</button>
-    <button class="btn btn-link" routerLink="/home">Ir a Home</button>
-
-    
-</div>
-
-<div class="mb-5"></div>

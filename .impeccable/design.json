@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T14:39:16.617393+00:00",
+  "title": "Design System: Ikati",
+  "extensions": {
+    "colorMeta": {
+      "cobalto": {
+        "role": "primary",
+        "displayName": "Cobalto de collar",
+        "canonical": "#1d3fe0"
+      },
+      "lima": {
+        "role": "accent",
+        "displayName": "Lima fluorescente",
+        "canonical": "#d7ff3a"
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta marino",
+        "canonical": "#0b1033"
+      },
+      "acero": {
+        "role": "neutral",
+        "displayName": "Acero",
+        "canonical": "#e9ecef"
+      },
+      "coral": {
+        "role": "alert",
+        "displayName": "Coral",
+        "canonical": "#ff4a3d"
+      },
+      "tinta-secundaria": {
+        "role": "neutral",
+        "displayName": "Tinta secundaria",
+        "canonical": "#4a5273",
+        "tonalRamp": [
+          "#1d2133",
+          "#2c3250",
+          "#3b4263",
+          "#4a5273",
+          "#6b7390",
+          "#9097ad",
+          "#b7bccb",
+          "#e2e4ea"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "canonical": "#d3d9e6",
+        "tonalRamp": [
+          "#2a2f3a",
+          "#4b5366",
+          "#6e7891",
+          "#959fb5",
+          "#b4bccd",
+          "#d3d9e6",
+          "#e4e8f0",
+          "#f3f5f9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titular de portada, en mayúsculas, con la palabra clave en lima."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de página y de sección, en minúsculas."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Cabeceras de panel, de sección del admin y de bloque de formulario."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Precios en chapas, ficha y cesta."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descripciones y formularios."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etiquetas de campo y de datos."
+      },
+      "rotulo": {
+        "displayName": "Rótulo",
+        "purpose": "Navegación, botones y chips, en mayúsculas."
+      }
+    },
+    "shadows": [
+      {
+        "name": "chapa",
+        "value": "0 18px 28px -10px rgba(11,16,51,.4)",
+        "purpose": "Chapas de producto y colgantes."
+      },
+      {
+        "name": "panel",
+        "value": "0 16px 30px -22px rgba(11,16,51,.45)",
+        "purpose": "Paneles de zonas de trabajo."
+      },
+      {
+        "name": "animal",
+        "value": "0 16px 26px -18px rgba(11,16,51,.55)",
+        "purpose": "Tarjetas de animal."
+      },
+      {
+        "name": "boton-lima",
+        "value": "0 14px 24px -10px rgba(11,16,51,.6)",
+        "purpose": "Botón de acción lima."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ik-ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Elevaciones y giros de botones y chapas."
+      },
+      {
+        "name": "balanceo",
+        "value": "6s ease-in-out infinite",
+        "purpose": "Chapas colgantes de la portada."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "992px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón lima",
+      "kind": "button",
+      "refersTo": "button-lima",
+      "description": "Acción principal en escaparate.",
+      "html": "<button class=\"ds-btn-lima\">VER LA COLECCIÓN</button>",
+      "css": ".ds-btn-lima{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#d7ff3a;color:#0b1033;font-weight:800;letter-spacing:.04em;font-size:1.15rem;padding:.8rem 2.2rem;border:0;border-radius:100px;box-shadow:0 14px 24px -10px rgba(11,16,51,.6);transition:transform .35s cubic-bezier(.16,1,.3,1),background-color .2s;cursor:pointer}.ds-btn-lima:hover{background:#fff;transform:translateY(-3px)}.ds-btn-lima:active{transform:translateY(2px)}.ds-btn-lima:focus-visible{outline:3px solid #1d3fe0;outline-offset:2px}"
+    },
+    {
+      "name": "Botón cesta",
+      "kind": "button",
+      "refersTo": "button-cesta",
+      "description": "Comprar y crear cuenta.",
+      "html": "<button class=\"ds-btn-cesta\">AÑADIR A LA CESTA</button>",
+      "css": ".ds-btn-cesta{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#1d3fe0;color:#d7ff3a;font-weight:800;letter-spacing:.04em;font-size:1.4rem;padding:.8rem 2.2rem;border:0;border-radius:100px;width:100%;box-shadow:0 14px 22px -10px rgba(11,16,51,.7);cursor:pointer;transition:background-color .2s}.ds-btn-cesta:hover{background:#0b1033}.ds-btn-cesta:active{transform:translateY(2px)}.ds-btn-cesta:focus-visible{outline:3px solid #d7ff3a;outline-offset:2px}"
+    },
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Guardar en formularios de zonas de trabajo.",
+      "html": "<button class=\"ds-btn-primario\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\"><path d=\"M13.485 1.431a1.473 1.473 0 0 1 2.104 2.062l-7.84 9.801a1.473 1.473 0 0 1-2.12.04L.431 8.138a1.473 1.473 0 0 1 2.084-2.083l4.111 4.112 6.82-8.69a.486.486 0 0 1 .04-.045z\"/></svg> GUARDAR CAMBIOS</button>",
+      "css": ".ds-btn-primario{font-family:'Plus Jakarta Sans',system-ui,sans-serif;display:inline-flex;align-items:center;gap:.45rem;background:#1d3fe0;color:#fff;font-weight:800;letter-spacing:.06em;font-size:.95rem;padding:.65rem 1.4rem;border:0;border-radius:100px;cursor:pointer;transition:background-color .2s,color .2s}.ds-btn-primario:hover{background:#0b1033;color:#d7ff3a}.ds-btn-primario:active{transform:scale(.97)}.ds-btn-primario:focus-visible{outline:3px solid #1d3fe0;outline-offset:2px}"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Campo de texto con etiqueta encima.",
+      "html": "<label class=\"ds-campo\"><span>Código</span><input placeholder=\"Ej. VERANO10\"></label>",
+      "css": ".ds-campo{font-family:'Plus Jakarta Sans',system-ui,sans-serif;display:grid;gap:.35rem;max-width:20rem}.ds-campo span{font-weight:700;font-size:.88rem;color:#0b1033}.ds-campo input{font:inherit;font-weight:500;border:2px solid #d3d9e6;border-radius:11px;padding:.6rem .85rem;background:#fff;color:#0b1033}.ds-campo input:hover{border-color:#b4bccd}.ds-campo input:focus-visible{outline:none;border-color:#1d3fe0;box-shadow:0 0 0 4px rgba(29,63,224,.15)}"
+    },
+    {
+      "name": "Control segmentado",
+      "kind": "custom",
+      "refersTo": "segmentado",
+      "description": "Acciones de un objeto o estados binarios.",
+      "html": "<div class=\"ds-seg\"><button>Añadir</button><button class=\"ds-on\">Modificar</button><button class=\"ds-peligro\">Eliminar</button></div>",
+      "css": ".ds-seg{font-family:'Plus Jakarta Sans',system-ui,sans-serif;display:inline-flex;gap:.2rem;padding:.25rem;background:#f4f6f9;border-radius:100px}.ds-seg button{font:inherit;font-weight:700;font-size:.92rem;border:0;background:transparent;color:#4a5273;padding:.5rem 1rem;border-radius:100px;cursor:pointer;transition:background-color .2s,color .2s}.ds-seg button:hover{background:#fff;color:#0b1033}.ds-seg button:active{transform:scale(.97)}.ds-seg button:focus-visible{outline:3px solid #1d3fe0;outline-offset:2px}.ds-seg .ds-on{background:#1d3fe0;color:#fff}.ds-seg .ds-peligro:hover{color:#c8231a}"
+    },
+    {
+      "name": "Navegación",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Barra cobalto con enlaces en pastilla.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">PERROS</a><a href=\"#\">GATOS</a><a href=\"#\" class=\"ds-oferta\">OFERTAS</a></nav>",
+      "css": ".ds-nav{font-family:'Plus Jakarta Sans',system-ui,sans-serif;display:flex;gap:.3rem;background:#1d3fe0;padding:.6rem 1rem}.ds-nav a{color:#fff;font-weight:800;letter-spacing:.04em;text-decoration:none;padding:.45rem 1.05rem;border-radius:100px;transition:background-color .2s}.ds-nav a:hover{background:rgba(255,255,255,.12)}.ds-nav a:active{transform:scale(.97)}.ds-nav a:focus-visible{outline:3px solid #d7ff3a;outline-offset:2px}.ds-nav .ds-oferta{background:#d7ff3a;color:#0b1033}"
+    },
+    {
+      "name": "Chip de marca",
+      "kind": "chip",
+      "refersTo": "chapa-producto",
+      "description": "Marca en la chapa de producto.",
+      "html": "<span class=\"ds-chip\">ROYAL CANIN</span>",
+      "css": ".ds-chip{font-family:'Plus Jakarta Sans',system-ui,sans-serif;display:inline-block;background:#0b1033;color:#d7ff3a;font-weight:800;font-size:.72rem;letter-spacing:.06em;padding:.3em .7em;border-radius:100px}"
+    },
+    {
+      "name": "Chapa de producto",
+      "kind": "card",
+      "refersTo": "chapa-producto",
+      "description": "Tarjeta de producto con agujero de anilla.",
+      "html": "<article class=\"ds-chapa\"><div class=\"ds-foto\"></div><div class=\"ds-cuerpo\"><span class=\"ds-chip\">KONG</span><p>KONG AirDog pelotas para perros</p><span class=\"ds-est\">★★★★★</span><strong>7.49€</strong></div></article>",
+      "css": ".ds-chapa{font-family:'Plus Jakarta Sans',system-ui,sans-serif;position:relative;width:15rem;background:#f1f3f6;border-radius:26px 26px 18px 18px;padding-top:3.2rem;box-shadow:0 18px 28px -10px rgba(11,16,51,.4);color:#0b1033;transition:transform .55s cubic-bezier(.16,1,.3,1);transform-origin:50% 1.7rem}.ds-chapa:hover{transform:rotate(-1.2deg) translateY(-5px)}.ds-chapa:focus-visible{outline:3px solid #1d3fe0}.ds-chapa:active{transform:translateY(-2px)}.ds-chapa::before{content:'';position:absolute;top:.95rem;left:50%;width:1.5rem;height:1.5rem;margin-left:-.75rem;border-radius:50%;background:#1d3fe0;box-shadow:inset 0 0 0 4px #b79b4a,inset 0 3px 5px rgba(0,0,0,.5)}.ds-foto{margin:0 1rem;aspect-ratio:1;background:#fff;border-radius:1rem}.ds-cuerpo{padding:.9rem 1.15rem 1.15rem;display:grid;gap:.35rem}.ds-cuerpo p{margin:0;font-weight:600}.ds-chip{justify-self:start;background:#0b1033;color:#d7ff3a;font-weight:800;font-size:.72rem;letter-spacing:.06em;padding:.3em .7em;border-radius:100px}.ds-est{--v:78%;letter-spacing:.1em;background:linear-gradient(90deg,#1d3fe0 var(--v),#cdd3de var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}.ds-cuerpo strong{font-size:1.7rem;font-weight:800}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La chapa de collar",
+    "overview": "Ikati es el mostrador donde cada producto cuelga de una correa de nailon cobalto como una chapa grabada: tarjeta de acero claro con agujero de anilla de latón. Todo el sistema sale de ese objeto: campo azul saturado, chapas, una sola grotesca geométrica con pesos muy contrastados y un único color de acción, la lima fluorescente.\n\nRechaza el catálogo blanco de tarjetas con botón azul de las tiendas genéricas. El color se compromete a escala de página en las superficies de escaparate (cabecera, portada, pie y acceso), con fotografía real de estudio (Pexels) en el selector de animal, las ofertas, el acceso y los servicios. Las zonas de trabajo (carrito, perfil, panel admin) son paneles blancos sobre fondo acero, con tinta marino y cobalto solo para la selección: se leen sin esfuerzo y se comportan como herramientas conocidas.",
+    "keyCharacteristics": [
+      "Cobalto como campo, lima como única llamada a la acción.",
+      "Una sola familia, Plus Jakarta Sans: titulares en 800, texto en 500; mayúsculas solo en rótulos (navegación, botones, chips y titular de portada).",
+      "Cada producto es una chapa: esquinas redondeadas y agujero de anilla.",
+      "Fotografía de animal sobre fondo de color liso, nunca escenas genéricas.",
+      "Movimiento propio en la portada (las chapas se balancean desde la anilla); en las zonas de trabajo, solo transiciones de estado cortas."
+    ],
+    "rules": [
+      {
+        "name": "The Una Sola Acción Rule",
+        "body": "La lima es el color de la acción y de lo urgente; nunca se usa como adorno.",
+        "section": "colors"
+      },
+      {
+        "name": "The Texto Claro Sobre Cobalto Rule",
+        "body": "Sobre cobalto el texto es acero o #dfe5ff; sobre lima y acero, tinta marino. Nunca texto cobalto sobre fondo cobalto.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** usar cobalto (#1d3fe0) como campo de página y lima (#d7ff3a) solo para la acción principal.",
+      "**Do** mostrar cada producto como una chapa con agujero de anilla.",
+      "**Do** usar Plus Jakarta Sans en todo; mayúsculas solo en rótulos y en el titular de portada.",
+      "**Do** usar fotografía real de animal sobre fondo liso (Pexels), anotada en `CREDITOS.txt`.",
+      "**Do** maquetar formularios en rejilla con etiqueta encima, que pasen a una columna en móvil.",
+      "**Do** mantener las sombras amplias y difusas."
+    ],
+    "donts": [
+      "**Don't** poner texto gris sobre cobalto ni texto cobalto sobre cobalto.",
+      "**Don't** usar sombras duras con desplazamiento sin desenfoque.",
+      "**Don't** usar tablas para maquetar formularios.",
+      "**Don't** meter tarjetas dentro de tarjetas; dentro de un panel, filas tonales.",
+      "**Don't** añadir etiquetas pequeñas encima de los titulares.",
+      "**Don't** inventar datos comerciales (envíos, cifras, reseñas) que el producto no tenga."
+    ]
+  }
+}

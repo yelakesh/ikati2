@@ -1,339 +1,766 @@
-// 1. Incluye funciones de Bootstrap primero
+// =============================================================
+// IKATI · "Chapa de collar"
+// Campo cobalto de collar, chapa de acero, lima fluorescente y latón.
+// 1) Variables de Bootstrap  2) Bootstrap  3) Sistema propio
+// =============================================================
 @import "../../node_modules/bootstrap/scss/functions";
 
-
-$primary: #2C6E7F; // Azul petróleo
-$secondary: #BFD9DB; // Gris azulado claro
-$success: #28a745; // Verde
-$info: #F4B860; // Mostaza suave (usada como info)
-$warning: #F4B860; // Mostaza suave
-$danger: #F28482; // Coral rosado (Botones)
-$light: #F6F1EB; // Beige claro (fondo)
-$dark: #2C6E7F; // Azul petróleo (también como dark)
-
-//TITULOS
-$font-family-heading: 'Poppins', Arial, sans-serif; // Fuente para títulos
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: $font-family-heading;
-}
-
-//FUENTE PARA TODA LA WEB
-$font-family-base: 'Nunito', Arial, sans-serif; //Fuente de Ikati
-
-//ANIMACIONES BOTONES
-.grow-on-hover {
-  transition: transform 0.2s ease-in-out;
-  /* Opcional: para suavizar el cambio de tamaño */
-}
-
-.grow-on-hover:hover {
-  transform: scale(1.02);
-
-  /* Ajusta el valor para el tamaño deseado */
-}
-
-.btn-pressed:active {
-  transform: scale(0.96);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12) inset;
-}
-
-
-
-//ESTILOS DROPDOWN DEL MENU NAVEGACION
-.dropdown-menu .dropdown-item:hover,
-.dropdown-menu .dropdown-item:focus {
- background-color: var(--bs-info-bg-subtle) !important;
-  color: $primary !important;
-
-  /*background-color: $info !important;
-  color: #F6F1EB !important;*/
-}
-//Aparece desplegable sin tener que clickar
-@media (min-width: 992px) { /* Solo en escritorio */
-  .dropdown:hover .dropdown-menu {
-    display: block;
-    margin-top: 0; /* Corrige el salto visual */
-  }
-  .dropdown-toggle::after {
-    display: none;
-  }
-}
-
-/* Efecto hover sutil para los botones del menú de navegación */
-.nav .nav-link,
-.navbar-nav .nav-link {
-  transition: background-color 0.2s, color 0.2s;
-  border-radius: 0.2rem;
-  
-}
-
-/* Cambia el color de fondo y/o texto al pasar el ratón */
-.bg-primary .nav-link:hover,
-.bg-primary .nav-link:focus {
-  background-color: rgba(255,255,255,0.12); /* Fondo blanco semitransparente */
-  color: #F4B860 !important; /* Amarillo suave, puedes cambiarlo */
-  text-decoration: none;
-}
-
-// estilos para las TABS ede Materials
-
-.modern-tabs {
-  background: #fff;
-  border-radius: 1.5rem;
-  
- 
-  margin-top: 2rem;
-  max-width: 500px;
-}
-
-::ng-deep .modern-tabs .mat-tab-label {
-  font-size: 1.1rem;
-  font-weight: bold;
-  color: #5a5a5a;
-  letter-spacing: 0.5px;
-  transition: background 0.3s, color 0.3s;
-  border-radius: 1rem 1rem 0 0;
-  margin-right: 0.5rem;
-}
-
-::ng-deep .modern-tabs .mat-tab-label.mat-tab-label-active {
-  background: linear-gradient(90deg, #7f53ac 0%, #647dee 100%);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(100, 125, 222, 0.15);
-}
-
-::ng-deep .modern-tabs .mat-ink-bar {
-  height: 4px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #7f53ac 0%, #647dee 100%);
-}
-
-
-
-
-
-//ESTILOS PARA EL BREADCRUMB
-nav[aria-label="breadcrumb"] {
-  margin: 10px 0;
-  padding: 0 15px;
-}
-
-.breadcrumb {
-  background-color: #f8f9fa;
-  padding: 8px 15px;
-  border-radius: 4px;
-}
-.subrayadobien a, button {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-
-
-.sticky-below {
-  position: sticky;
-  top: 8rem; /* Ajusta este valor al alto real de la navbar superior */
-  z-index: 1030; /* Asegúrate de que esté por encima del contenido */
-}
-
-.carousel-item img {
-  object-fit: contain;
-  height: 300px;
-  width: 300%;
-}
-
-
-//ESTILOS PARA EL "AUTOCOMPLETE" DE MATERIAL
-.custom-autocomplete {
-  width: 600px; /* Ajusta el ancho a lo que prefieras */
-  font-size: 0.98rem;
-}
-
-.custom-autocomplete .mat-form-field-wrapper {
-  padding-bottom: 0.3em !important;
-}
-
-.custom-autocomplete .mat-form-field-flex {
-  min-height: 1px !important; /* Menos alto */
-  border-radius: 6px;
-}
-
-.custom-autocomplete .mat-input-element {
-  padding: 0.4em 0.8em !important;
-}
-
-.custom-autocomplete .mat-form-field-outline {
-  border-radius: 6px;
-  border-width: 1.5px;
-}
-
-.custom-autocomplete .mat-form-field-appearance-outline .mat-form-field-outline {
-  color: #1976d2;
-}
-
-.custom-autocomplete .mat-form-field-label {
-  color: #555 !important;
-  font-weight: 400;
-}
-
-.mat-autocomplete-panel {
-  border-radius: 6px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-  font-size: 0.98rem;
-}
-
-.mat-option {
-  padding: 0.5em 1.2em;
-}
-
-.mat-option:hover, .mat-option.mat-active {
-  background: #e3f2fd !important;
-  color: #1976d2 !important;
-}
-
-// ESTILOS PARA LAS CARDS DE PRODUCTO
-.custom-card {
-  transition: box-shadow 0.2s, transform 0.4s;
- 
-}
-
-.custom-card:hover {
-  box-shadow: 0 8px 24px rgba(33, 150, 243, 0.15), 0 1.5px 4px rgba(0,0,0,0.10);
-  transform: translateY(-2px) scale(1.03);
-  border-color: #f7dce4;
-}
-
-//ESTILO PARA QUE MUESTRE SOLO UN POCO DE TEXTO EN LA DESCRIPCIÓN
-.descripcion-corta {
-  display: -webkit-box;
-  -webkit-line-clamp: 1;      /* Número de líneas a mostrar */
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-
-//IMAGEN CARRUSEL
-.imagen-carrusel {
- max-width: 75%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  max-height: 200px; 
-}
-
-
-@media (min-width: 768px) {
-  .imagen-carrusel {
-    max-height: 300px;
-  }
-}
-@media (min-width: 1200px) {
-  .imagen-carrusel {
-    max-height: 400px;
-  }
-}
-
-.carousel-control-prev-icon,
-.carousel-control-next-icon {
-  filter: invert(74%) sepia(44%) saturate(500%) hue-rotate(340deg) brightness(95%) contrast(90%);}
-
-
-
-  .img-crop {
-  width: 150px;    /* Ajusta el tamaño cuadrado aquí */
-  height: 150px;
-  position: relative;
-  
-}
-
-.img-crop img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;          /* Hace que la imagen llene el contenedor */
-  object-position: top;       /* Muestra la parte superior, recorta por abajo */
-  display: block;
-}
-
-
-//ESTILOS PARA EL CARRITO
-
-.carrito-overlay {
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.5);
-  z-index: 1040;
-}
-
-.carrito-panel {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: 30vw; /* o el ancho que prefieras */
-  height: 100vh;
-  background: #fff;
-  z-index: 1050;
-  box-shadow: -2px 0 8px rgba(0,0,0,0.2);
-  padding: 0rem 1rem 1rem 1rem;
-  overflow-y: auto;
-  /* No pongas aquí transform ni opacity, lo maneja la animación */
-}
-
-@media (max-width: 768px) {
-  .carrito-panel {
-    width: 100vw;
-    min-width: unset;
-    max-width: unset;
-    left: 0;
-    border-radius: 0;
-    padding: 0.5rem 0.5rem 1rem 0.5rem;
-  }
-}
-
-// .carrito-overlay {
-//   position: fixed;
-//   top: 0; left: 0; right: 0; bottom: 0;
-//   background: rgba(0,0,0,0.3);
-//   z-index: 1040;
-// }
-
-// .carrito-panel {
-//   position: fixed;
-//   top: 0; right: 0;
-//   width: 30vw;
-//   height: 100vh;
-//   background: #fff;
-//   box-shadow: -4px 0 8px rgba(0,0,0,0.1);
-//   z-index: 1050;
-//   padding: 2rem 1rem 1rem 1rem;
-//   overflow-y: auto;
-//   transition: right 0.3s;
-// }
-
-
-#grid-productos {
-  scroll-margin-top: 150px; /* Ajusta según altura de tu header */
-}
-
-
-.grid-productos-centrado {
-  max-width: 1320px; /* 4 columnas * 330px aprox. (ajusta según tus cards/gap) */
-  margin-left: auto;
-  margin-right: auto;
-}
-
-
-
-
-
+// ---------- 1. Tokens (variables de Bootstrap) ----------
+$cobalto: #1d3fe0;
+$cobalto-oscuro: #142ca8;
+$tinta: #0b1033;
+$acero: #e9ecef;
+$acero-claro: #f4f6f9;
+$lima: #d7ff3a;
+$laton: #b79b4a;
+$coral: #ff4a3d;
+
+$primary: $cobalto;
+$secondary: #6b7390;
+$success: #0f9d58;
+$info: $lima;
+$warning: #ffb81c;
+$danger: $coral;
+$light: $acero;
+$dark: $tinta;
+
+$body-bg: #eceff4;
+$body-color: $tinta;
+$body-secondary-color: #4a5273;
+$link-color: $cobalto;
+$link-hover-color: $cobalto-oscuro;
+$link-decoration: none;
+
+$font-family-base: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$font-family-heading: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$headings-font-family: $font-family-heading;
+$headings-font-weight: 800;
+$headings-line-height: 1;
+$headings-color: $tinta;
+$font-size-base: 1rem;
+$line-height-base: 1.55;
+
+$border-radius: 0.75rem;
+$border-radius-sm: 0.5rem;
+$border-radius-lg: 1.25rem;
+$border-radius-xl: 1.75rem;
+$border-radius-xxl: 2.25rem;
+$border-color: rgba(11, 16, 51, 0.14);
+
+$btn-font-family: $font-family-heading;
+$btn-font-weight: 800;
+$btn-border-radius: 100px;
+$btn-border-radius-sm: 100px;
+$btn-border-radius-lg: 100px;
+$btn-padding-x: 1.35rem;
+$btn-padding-y: 0.5rem;
+$btn-focus-width: 0;
+$btn-focus-box-shadow: none;
+$input-border-radius: 0.75rem;
+$input-border-color: rgba(11, 16, 51, 0.25);
+$input-focus-border-color: $cobalto;
+$input-focus-box-shadow: 0 0 0 0.22rem rgba(29, 63, 224, 0.25);
+$input-padding-y: 0.6rem;
+$input-padding-x: 0.95rem;
+$form-check-input-checked-bg-color: $cobalto;
+$form-check-input-checked-border-color: $cobalto;
+$card-border-radius: 1.25rem;
+$card-border-color: rgba(11, 16, 51, 0.12);
+$card-cap-bg: transparent;
+$card-spacer-x: 1.25rem;
+$card-spacer-y: 1.1rem;
+$badge-border-radius: 100px;
+$badge-font-weight: 700;
+$alert-border-radius: 1rem;
+$modal-content-border-radius: 1.5rem;
+$dropdown-border-radius: 1rem;
+$dropdown-border-color: rgba(11, 16, 51, 0.12);
+$dropdown-link-hover-bg: rgba(29, 63, 224, 0.1);
+$dropdown-link-active-bg: $cobalto;
+$table-border-color: rgba(11, 16, 51, 0.12);
+$list-group-border-color: rgba(11, 16, 51, 0.12);
+$breadcrumb-divider-color: rgba(11, 16, 51, 0.4);
+$box-shadow: 0 6px 18px rgba(11, 16, 51, 0.12);
+$box-shadow-sm: 0 2px 8px rgba(11, 16, 51, 0.1);
+$box-shadow-lg: 0 22px 44px rgba(11, 16, 51, 0.22);
+$enable-shadows: false;
+
+// ---------- 2. Bootstrap ----------
 @import "../../node_modules/bootstrap/scss/variables";
 @import "../../node_modules/bootstrap/scss/bootstrap";
+
+// ---------- 3. Fuentes ----------
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF;
+}
+
+// ---------- 4. Base ----------
+:root {
+  --ik-cobalto: #{$cobalto};
+  --ik-cobalto-oscuro: #{$cobalto-oscuro};
+  --ik-tinta: #{$tinta};
+  --ik-acero: #{$acero};
+  --ik-acero-claro: #{$acero-claro};
+  --ik-lima: #{$lima};
+  --ik-laton: #{$laton};
+  --ik-coral: #{$coral};
+  --ik-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ik-sombra-chapa: 0 18px 28px -10px rgba(11, 16, 51, 0.4);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-feature-settings: 'tnum' 1;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: $lima; color: $tinta; }
+:focus-visible { outline: 3px solid $lima; outline-offset: 2px; box-shadow: 0 0 0 5px $tinta; }
+a { text-underline-offset: 4px; }
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h1, .h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+h2, .h2 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); }
+h3, .h3 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+h4, .h4 { font-size: 1.4rem; }
+h5, .h5 { font-size: 1.15rem; }
+h6, .h6 { font-size: 1rem; }
+p { text-wrap: pretty; max-width: 75ch; }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: $acero; }
+::-webkit-scrollbar-thumb { background: $cobalto; border-radius: 10px; border: 3px solid $acero; }
+input[type='search']::-webkit-search-cancel-button { filter: none; }
+.bg-body-secondary { background-color: $acero !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+// ---------- 5. Botones ----------
+.btn {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 1.05rem;
+  transition: transform 0.35s var(--ik-ease), background-color 0.2s, color 0.2s, box-shadow 0.35s var(--ik-ease);
+}
+.btn:active { transform: translateY(1px) scale(0.97); }
+.btn-primary { --bs-btn-bg: #{$cobalto}; --bs-btn-border-color: #{$cobalto}; --bs-btn-hover-bg: #{$tinta}; --bs-btn-hover-border-color: #{$tinta}; --bs-btn-active-bg: #{$tinta}; --bs-btn-active-border-color: #{$tinta}; --bs-btn-color: #fff; --bs-btn-hover-color: #{$lima}; }
+.btn-info, .btn-warning { --bs-btn-bg: #{$lima}; --bs-btn-border-color: #{$lima}; --bs-btn-color: #{$tinta}; --bs-btn-hover-bg: #{$tinta}; --bs-btn-hover-border-color: #{$tinta}; --bs-btn-hover-color: #{$lima}; --bs-btn-active-bg: #{$tinta}; --bs-btn-active-color: #{$lima}; --bs-btn-active-border-color: #{$tinta}; }
+.btn-danger { --bs-btn-bg: #{$coral}; --bs-btn-border-color: #{$coral}; --bs-btn-color: #fff; --bs-btn-hover-bg: #{$tinta}; --bs-btn-hover-border-color: #{$tinta}; --bs-btn-hover-color: #fff; }
+.btn-secondary { --bs-btn-bg: #{$tinta}; --bs-btn-border-color: #{$tinta}; --bs-btn-color: #{$acero}; --bs-btn-hover-bg: #{$cobalto}; --bs-btn-hover-border-color: #{$cobalto}; --bs-btn-hover-color: #fff; }
+.btn-dark { --bs-btn-hover-bg: #{$cobalto}; --bs-btn-hover-border-color: #{$cobalto}; }
+.btn-success { --bs-btn-bg: #{$success}; --bs-btn-border-color: #{$success}; }
+.btn-outline-primary { --bs-btn-color: #{$cobalto}; --bs-btn-border-color: #{$cobalto}; --bs-btn-hover-bg: #{$cobalto}; --bs-btn-hover-border-color: #{$cobalto}; }
+.btn-link { font-family: $font-family-base; font-weight: 700; text-transform: none; letter-spacing: 0; text-decoration: underline; text-underline-offset: 4px; color: $cobalto; }
+.btn-link:hover { color: $tinta; }
+.btn-close:focus { box-shadow: none; }
+
+// ---------- 6. Formularios ----------
+.form-control, .form-select { background-color: #fff; border-width: 2px; font-weight: 500; }
+.form-control::placeholder { color: #5f6788; }
+.form-label { font-weight: 700; font-size: 0.9rem; letter-spacing: 0.02em; margin-bottom: 0.35rem; }
+.form-check-input { width: 1.2em; height: 1.2em; border-width: 2px; border-color: rgba(11, 16, 51, 0.4); }
+.form-check-input:checked { background-color: $cobalto; border-color: $cobalto; }
+.form-check-input:focus { box-shadow: 0 0 0 0.22rem rgba(29, 63, 224, 0.25); }
+.form-check-label { cursor: pointer; }
+.input-group-text { background: $acero; border-width: 2px; }
+.invalid-feedback, .text-danger { color: #d62a1e !important; }
+
+// ---------- 7. Chapas: tarjetas, alertas, listas, tablas, modales ----------
+.card {
+  background: $acero-claro;
+  border: 0;
+  box-shadow: 0 14px 24px -14px rgba(11, 16, 51, 0.35);
+}
+.card-header { border-bottom: 2px dashed rgba(11, 16, 51, 0.18); font-family: $font-family-heading; text-transform: uppercase; letter-spacing: 0.05em; font-size: 1.1rem; font-weight: 800; }
+.card-header.bg-primary, .card-header.bg-warning { border-radius: 1.25rem 1.25rem 0 0 !important; }
+.card-header.bg-warning { background: $lima !important; color: $tinta !important; }
+.card-header.bg-primary { background: $cobalto !important; }
+.list-group-item { background: transparent; }
+.alert { border: 0; font-weight: 600; }
+.alert-primary { background: $cobalto; color: #fff; }
+.alert-warning, .alert-info { background: $lima; color: $tinta; }
+.alert-danger { background: #ffe3e0; color: #8f1b12; }
+.alert-success { background: #d9f6e6; color: #0a5c33; }
+.badge { font-family: $font-family-heading; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.85rem; padding: 0.4em 0.8em; }
+.badge.text-bg-danger { background: $tinta !important; color: $lima !important; }
+.table { --bs-table-bg: transparent; }
+.table thead th { font-family: $font-family-heading; text-transform: uppercase; letter-spacing: 0.06em; font-size: 1.05rem; background: $tinta; color: $acero; border: 0; }
+.table thead th:first-child { border-radius: 0.75rem 0 0 0.75rem; }
+.table thead th:last-child { border-radius: 0 0.75rem 0.75rem 0; }
+.modal-content { border: 0; background: $acero-claro; box-shadow: $box-shadow-lg; }
+.modal-header { border-bottom: 2px dashed rgba(11, 16, 51, 0.18); }
+.modal-footer { border-top: 2px dashed rgba(11, 16, 51, 0.18); }
+.modal-backdrop { --bs-backdrop-bg: #{$tinta}; --bs-backdrop-opacity: 0.7; }
+.breadcrumb { background: transparent; padding: 0; font-weight: 600; font-size: 0.9rem; }
+nav[aria-label='breadcrumb'] { margin: 14px 0; padding: 0 12px; }
+.breadcrumb-item a { color: $cobalto; text-decoration: underline; }
+.carousel-control-prev-icon, .carousel-control-next-icon { filter: none; background-color: $tinta; background-size: 55%; border-radius: 50%; width: 3rem; height: 3rem; }
+
+// Menús desplegables
+.dropdown-menu { border: 0; background: $acero-claro; box-shadow: var(--ik-sombra-chapa); padding: 0.5rem; }
+.dropdown-item { border-radius: 0.6rem; font-weight: 600; padding: 0.5rem 0.9rem; }
+.dropdown-menu .dropdown-item:hover, .dropdown-menu .dropdown-item:focus { background: $cobalto !important; color: #fff !important; }
+.dropdown-menu .dropdown-item.text-danger:hover { background: $coral !important; color: #fff !important; }
+@media (min-width: 992px) {
+  .dropdown:hover .dropdown-menu { display: block; margin-top: 0; }
+  .dropdown-toggle::after { display: none; }
+}
+
+// ---------- 8. Material ----------
+.mat-mdc-form-field, .mat-mdc-select, .mat-mdc-autocomplete-panel, .mat-mdc-tab-body-wrapper { font-family: $font-family-base !important; }
+mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-color: #{$cobalto}; --mdc-slider-inactive-track-color: #{$cobalto}; --mat-slider-ripple-color: #{$cobalto}; --mat-slider-hover-state-layer-color: #{$cobalto}; --mat-slider-focus-state-layer-color: #{$cobalto}; --mdc-slider-with-tick-marks-active-container-color: #{$lima}; --mdc-slider-label-container-color: #{$tinta}; }
+.mat-mdc-tab-header { --mdc-tab-indicator-active-indicator-color: #{$cobalto}; --mat-tab-header-active-label-text-color: #{$cobalto}; --mat-tab-header-active-ripple-color: #{$cobalto}; --mat-tab-header-active-focus-label-text-color: #{$cobalto}; --mat-tab-header-active-hover-label-text-color: #{$cobalto}; --mat-tab-header-inactive-label-text-color: #{$tinta}; }
+.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled) .mdc-list-item__primary-text { color: $cobalto !important; }
+.mat-mdc-autocomplete-panel { border-radius: 1rem !important; box-shadow: var(--ik-sombra-chapa) !important; background: $acero-claro !important; }
+.mat-mdc-option:hover:not(.mdc-list-item--disabled) { background: rgba(29, 63, 224, 0.12) !important; }
+.modern-tabs { background: transparent; max-width: 520px; margin-top: 1.5rem; }
+.custom-autocomplete { width: 100%; max-width: 600px; font-size: 1rem; }
+
+// ---------- 9. Utilidades heredadas por las plantillas ----------
+.grow-on-hover { transition: transform 0.35s var(--ik-ease); }
+.grow-on-hover:hover { transform: translateY(-3px); }
+.btn-pressed:active { transform: scale(0.96); }
+.subrayadobien a, .subrayadobien button { text-decoration: underline; text-underline-offset: 4px; }
+.sticky-below { position: sticky; top: 8rem; z-index: 1030; }
+.descripcion-corta { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; }
+.imagen-carrusel { max-width: 85%; width: auto; height: auto; object-fit: contain; display: block; margin: 0 auto; max-height: 260px; }
+@media (min-width: 768px) { .imagen-carrusel { max-height: 380px; } }
+@media (min-width: 1200px) { .imagen-carrusel { max-height: 480px; } }
+.img-crop { width: 170px; height: 170px; position: relative; }
+.img-crop img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+#grid-productos { scroll-margin-top: 150px; }
+.grid-productos-centrado { max-width: 1320px; margin-left: auto; margin-right: auto; }
+.carousel-item img { object-fit: contain; }
+
+// ---------- 10. Carrito (panel lateral) ----------
+.carrito-overlay { position: fixed; inset: 0; background: rgba(11, 16, 51, 0.72); backdrop-filter: blur(3px); z-index: 1040; }
+.carrito-panel {
+  position: fixed; top: 0; right: 0; width: min(32rem, 100vw); height: 100vh;
+  background: $acero-claro; z-index: 1050; padding: 0 1.25rem 1.25rem; overflow-y: auto;
+  box-shadow: -24px 0 48px -12px rgba(11, 16, 51, 0.5);
+  border-radius: 1.75rem 0 0 1.75rem;
+}
+@media (max-width: 575.98px) { .carrito-panel { border-radius: 0; padding: 0 0.85rem 1rem; } }
+
+// =============================================================
+// 11. COMPONENTES "CHAPA" (clases ik-*)
+// =============================================================
+
+// --- Chapa: tarjeta con agujero de anilla ---
+.ik-chapa {
+  position: relative;
+  background: #f1f3f6;
+  border-radius: 1.6rem 1.6rem 1.1rem 1.1rem;
+  box-shadow: var(--ik-sombra-chapa);
+  padding-top: 3.2rem;
+}
+.ik-chapa::before { // agujero de anilla
+  content: ''; position: absolute; top: 0.95rem; left: 50%; width: 1.5rem; height: 1.5rem; margin-left: -0.75rem;
+  border-radius: 50%; background: var(--ik-cobalto);
+  box-shadow: inset 0 0 0 4px var(--ik-laton), inset 0 3px 5px rgba(0, 0, 0, 0.5);
+}
+
+// --- Cabecera ---
+.ik-cabecera { position: sticky; top: 0; z-index: 1040; }
+.ik-barra-marca { background: $tinta; color: $acero; }
+.ik-barra-marca .ik-wrap { display: flex; align-items: center; gap: 1.25rem; min-height: 4.25rem; }
+.ik-logo { display: block; height: 4.25rem; width: 4.25rem; flex: none; overflow: hidden; }
+.ik-logo img { height: 100%; width: 100%; object-fit: cover; mix-blend-mode: screen; transform: scale(1.1); object-position: 50% 50%; }
+.ik-wordmark { font-family: $font-family-heading; font-weight: 900; font-size: 1.9rem; letter-spacing: 0.04em; color: $lima; line-height: 1; text-transform: uppercase; }
+.ik-barra-nav { background: $cobalto; color: #fff; box-shadow: 0 10px 24px -14px rgba(11, 16, 51, 0.7); }
+.ik-barra-nav .nav-link { font-family: $font-family-heading; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 1.02rem; white-space: nowrap; color: #fff !important; border-radius: 100px; padding: 0.45rem 1.05rem; transition: background-color 0.25s, color 0.25s; }
+.ik-barra-nav .nav-link:hover, .ik-barra-nav .nav-link:focus { background: $tinta; color: $lima !important; }
+.ik-barra-nav .nav-link.ik-oferta { background: $lima; color: $tinta !important; }
+.ik-barra-nav .nav-link.ik-oferta:hover { background: $tinta; color: $lima !important; }
+.ik-buscador { position: relative; width: 100%; max-width: 26rem; }
+.ik-buscador .form-control { border-radius: 100px; border-color: transparent; padding-right: 3.4rem; background: #fff; }
+.ik-buscador button { position: absolute; right: 0.3rem; top: 50%; transform: translateY(-50%); width: 2.4rem; height: 2.4rem; padding: 0; border-radius: 50%; background: $tinta; border: 0; color: $lima; display: grid; place-items: center; transition: transform 0.35s var(--ik-ease); }
+.ik-buscador button:hover { transform: translateY(-50%) scale(1.1); }
+.ik-cesta { position: relative; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: $lima; display: grid; place-items: center; cursor: pointer; transition: transform 0.35s var(--ik-ease); }
+.ik-cesta:hover { transform: rotate(-8deg) scale(1.08); }
+.ik-cesta img { height: 1.6rem; }
+.ik-cesta-cuenta { position: absolute; top: -0.45rem; right: -0.45rem; min-width: 1.5rem; height: 1.5rem; padding: 0 0.3rem; border-radius: 100px; background: $coral; color: #fff; font: 800 0.95rem/1.5rem $font-family-heading; text-align: center; box-shadow: 0 0 0 3px $tinta; }
+.ik-cuenta { color: $acero; font-weight: 600; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 0.5rem; background: transparent; border: 2px solid rgba(233, 236, 239, 0.35); border-radius: 100px; padding: 0.3rem 0.95rem 0.3rem 0.4rem; text-decoration: none; transition: border-color 0.25s, color 0.25s; }
+.ik-cuenta:hover { border-color: $lima; color: $lima; }
+.ik-cuenta .ik-avatar { width: 1.9rem; height: 1.9rem; border-radius: 50%; background: $lima; display: grid; place-items: center; }
+.ik-cuenta .ik-avatar img { height: 1rem; }
+.ik-lateral { background: $tinta; }
+
+// --- Portada ---
+.ik-hero { position: relative; background: $cobalto; color: #fff; overflow: hidden; isolation: isolate; }
+.ik-hero::before { // correa: trama de nylon
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 14px);
+}
+.ik-hero .ik-wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2rem; align-items: center; min-height: min(44rem, calc(100vh - 9rem)); padding-block: 3rem 4.5rem; }
+.ik-hero h1 { color: $acero; text-transform: uppercase; font-size: clamp(2.6rem, 5.2vw, 4.4rem); line-height: 0.98; letter-spacing: -0.01em; margin: 0 0 1.4rem; font-weight: 900; }
+.ik-hero h1 em { font-style: normal; color: $lima; }
+.ik-hero .ik-lema { font-size: 1.3rem; font-weight: 500; max-width: 30ch; color: #dfe5ff; margin: 0 0 2rem; }
+.ik-hero .ik-acciones { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+.ik-btn-lima { background: $lima; color: $tinta; font-family: $font-family-heading; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; font-size: 1.15rem; white-space: nowrap; padding: 0.8rem 2.2rem; border-radius: 100px; border: 0; text-decoration: none; display: inline-block; box-shadow: 0 14px 24px -10px rgba(11, 16, 51, 0.6); transition: transform 0.35s var(--ik-ease), box-shadow 0.35s var(--ik-ease), background-color 0.2s; }
+.ik-btn-lima:hover { transform: translateY(-3px); box-shadow: 0 20px 28px -10px rgba(11, 16, 51, 0.6); background: #fff; color: $tinta; }
+.ik-btn-lima:active { transform: translateY(2px); box-shadow: 0 6px 12px -6px rgba(11, 16, 51, 0.6); }
+.ik-btn-linea { border: 2px solid rgba(255, 255, 255, 0.7); color: #fff; font-family: $font-family-heading; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 1.3rem; padding: 0.7rem 1.8rem; border-radius: 100px; text-decoration: none; transition: background-color 0.25s, color 0.25s; }
+.ik-btn-linea:hover { background: #fff; color: $cobalto; }
+
+.ik-colgante { position: relative; height: 30rem; }
+.ik-colgante .ik-chapa { position: absolute; width: 32%; padding: 3.4rem 1.25rem 1.2rem; text-decoration: none; color: $tinta; transform-origin: 50% 1.7rem; animation: ik-balanceo 6s ease-in-out infinite; }
+.ik-colgante .ik-chapa:hover { animation-play-state: paused; transform: rotate(0) translateY(-6px); }
+.ik-colgante .ik-chapa:nth-child(1) { left: 0; top: 0; --ik-g: -4deg; animation-delay: -1s; }
+.ik-colgante .ik-chapa:nth-child(2) { left: 34%; top: 3.5rem; --ik-g: 3deg; animation-delay: -3.2s; background: $lima; }
+.ik-colgante .ik-chapa:nth-child(3) { left: 68%; top: 0.6rem; --ik-g: -2.5deg; animation-delay: -2s; }
+.ik-colgante .ik-chapa:nth-child(2)::before { box-shadow: inset 0 0 0 4px $laton, inset 0 3px 5px rgba(0, 0, 0, 0.5); background: $tinta; }
+.ik-colgante img { width: 100%; height: 9rem; object-fit: contain; display: block; margin-bottom: 0.6rem; }
+.ik-colgante small { display: block; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+.ik-grabado { display: inline-block; white-space: nowrap; font-family: $font-family-heading; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.08em; line-height: 1.7; text-transform: uppercase; background: $tinta; color: $lima; padding: 0 0.8rem; border-radius: 100px; }
+.ik-colgante b { display: block; font-weight: 600; font-size: 0.95rem; line-height: 1.25; margin: 0.15rem 0 0.4rem; min-height: 2.4em; }
+.ik-colgante .ik-precio { font-family: $font-family-heading; font-weight: 900; font-size: 2rem; line-height: 1; }
+@keyframes ik-balanceo { 0%, 100% { transform: rotate(calc(var(--ik-g) * -1)); } 50% { transform: rotate(var(--ik-g)); } }
+@keyframes ik-entra { from { opacity: 0; transform: translateY(2rem); } to { opacity: 1; transform: none; } }
+.ik-hero h1, .ik-hero .ik-lema, .ik-hero .ik-acciones { animation: ik-entra 0.9s var(--ik-ease) both; }
+.ik-hero .ik-lema { animation-delay: 0.12s; }
+.ik-hero .ik-acciones { animation-delay: 0.24s; }
+@media (max-width: 991.98px) {
+  .ik-hero .ik-wrap { grid-template-columns: 1fr; min-height: 0; padding-block: 2.5rem 3rem; }
+  .ik-colgante { height: 21rem; }
+  .ik-colgante .ik-chapa { padding: 3rem 0.7rem 0.8rem; }
+  .ik-colgante img { height: 5.5rem; }
+  .ik-colgante .ik-precio { font-size: 1.9rem; }
+  .ik-grabado { display: inline-block; white-space: nowrap; font-family: $font-family-heading; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.08em; line-height: 1.7; text-transform: uppercase; background: $tinta; color: $lima; padding: 0 0.8rem; border-radius: 100px; }
+.ik-colgante b { font-size: 0.8rem; }
+}
+.ik-pie-datos { background: $tinta; color: $acero; font-weight: 600; }
+.ik-pie-datos .ik-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 0.85rem; font-size: 0.92rem; }
+.ik-pie-datos strong { color: $lima; font-family: $font-family-heading; letter-spacing: 0.08em; text-transform: uppercase; font-size: 1.05rem; margin-right: 0.35rem; }
+
+// --- Selector de animal ---
+.ik-animales { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 3rem; }
+.ik-animal { position: relative; display: block; aspect-ratio: 3 / 2; border-radius: 1.4rem; overflow: hidden; background: $tinta; color: $tinta; text-decoration: none; isolation: isolate; box-shadow: 0 16px 26px -18px rgba(11, 16, 51, 0.55); transition: transform 0.5s var(--ik-ease), box-shadow 0.5s var(--ik-ease); }
+.ik-animal img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; transition: transform 0.9s var(--ik-ease); }
+.ik-animal-nombre { position: absolute; left: 0.65rem; bottom: 0.65rem; display: inline-flex; align-items: center; gap: 0.6rem; background: #fff; color: $tinta; font-weight: 800; font-size: 1.05rem; line-height: 1.1; padding: 0.35rem 0.4rem 0.35rem 1rem; border-radius: 100px; max-width: calc(100% - 1.6rem); box-shadow: 0 8px 16px -8px rgba(11, 16, 51, 0.4); }
+.ik-animal-nombre::after { content: '→'; display: inline-grid; place-items: center; flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: $cobalto; color: #fff; font-size: 1rem; transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ik-ease); }
+.ik-animal-ir { display: none; }
+.ik-animal:hover, .ik-animal:focus-visible { transform: translateY(-4px); box-shadow: 0 22px 30px -16px rgba(11, 16, 51, 0.6); }
+.ik-animal:hover img, .ik-animal:focus-visible img { transform: scale(1.05); }
+.ik-animal:hover .ik-animal-nombre::after, .ik-animal:focus-visible .ik-animal-nombre::after { background: $lima; color: $tinta; transform: translateX(2px); }
+@media (max-width: 991.98px) { .ik-animales { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 575.98px) { .ik-animales { gap: 0.7rem; } .ik-animal { aspect-ratio: 4 / 3; } .ik-animal-nombre { font-size: 0.9rem; } }
+
+// --- Rótulo de sección ---
+.ik-titulo-seccion { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.ik-titulo-seccion h2, .ik-titulo-seccion h3 { margin: 0; }
+
+// --- Franja de ofertas ---
+.ik-franja { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.25rem; margin-block: 3rem; }
+.ik-franja > a, .ik-franja > div { border-radius: 1.75rem; padding: 2rem 2.25rem; text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; min-height: 15rem; }
+.ik-franja .ik-oferta { background: $lima; color: $tinta; transition: transform 0.5s var(--ik-ease); position: relative; overflow: hidden; }
+.ik-franja .ik-oferta > * { position: relative; z-index: 1; }
+.ik-oferta-foto { position: absolute !important; z-index: 0 !important; top: 0; right: 0; bottom: 0; width: 46%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 0 !important; transition: transform 0.8s var(--ik-ease); }
+.ik-franja .ik-oferta:hover .ik-oferta-foto { transform: scale(1.05); }
+.ik-franja .ik-oferta:hover { transform: translateY(-5px); }
+.ik-franja .ik-cupon { background: $tinta; color: $acero; position: relative; border: 3px dashed rgba(215, 255, 58, 0.6); }
+.ik-franja h3 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin: 0; line-height: 0.9; }
+.ik-franja .ik-cupon h3 { color: $lima; }
+.ik-franja .ik-codigo { display: inline-block; font-family: $font-family-heading; font-weight: 900; font-size: 1.8rem; letter-spacing: 0.1em; background: $lima; color: $tinta; padding: 0.15rem 1rem; border-radius: 0.6rem; align-self: flex-start; }
+@media (max-width: 767.98px) { .ik-franja { grid-template-columns: 1fr; } }
+
+// --- Tarjeta de producto (chapa) ---
+.ik-producto { display: flex; flex-direction: column; width: 100%; height: 100%; text-decoration: none; color: $tinta; transition: transform 0.55s var(--ik-ease), box-shadow 0.55s var(--ik-ease); transform-origin: 50% 1.7rem; }
+.ik-producto:hover { transform: rotate(-1.2deg) translateY(-5px); }
+.ik-producto .ik-foto { margin: 0 1rem; border-radius: 1rem; background: #fff; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; position: relative; }
+.ik-producto .ik-foto img { width: 88%; height: 88%; object-fit: contain; transition: transform 0.6s var(--ik-ease); }
+.ik-producto:hover .ik-foto img { transform: scale(1.07); }
+.ik-producto .ik-cuerpo { padding: 0.9rem 1.15rem 1.15rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+.ik-producto .ik-marca { align-self: flex-start; }
+.ik-producto .ik-nombre { font-weight: 600; font-size: 0.98rem; line-height: 1.3; margin: 0.2rem 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ik-producto .ik-precio { font-family: $font-family-heading; font-weight: 900; font-size: 1.7rem; line-height: 1; margin-top: auto; padding-top: 0.5rem; color: $tinta; }
+.ik-producto .ik-rango { font-size: 1.3rem; white-space: nowrap; }
+.ik-producto .ik-foto::before { content: ''; position: absolute; inset: 0; background: url('/imagenes/recursos/huellaPerroNegra.png') center / 38% no-repeat; opacity: 0.07; }
+.ik-producto .ik-foto img { position: relative; }
+.ik-producto .ik-opciones { font-size: 0.82rem; font-weight: 700; color: $success; }
+// Rejilla de dos columnas en móvil: tarjeta compacta
+@media (max-width: 575.98px) {
+  .ik-producto { padding-top: 2.3rem; border-radius: 1.2rem 1.2rem 0.9rem 0.9rem; }
+  .ik-producto::before { top: 0.7rem; width: 1.1rem; height: 1.1rem; margin-left: -0.55rem; box-shadow: inset 0 0 0 3px var(--ik-laton), inset 0 2px 4px rgba(0, 0, 0, 0.5); }
+  .ik-producto:hover { transform: translateY(-3px); }
+  .ik-producto .ik-foto { margin: 0 0.55rem; border-radius: 0.8rem; }
+  .ik-producto .ik-cuerpo { padding: 0.65rem 0.7rem 0.8rem; gap: 0.25rem; }
+  .ik-producto .ik-marca { font-size: 0.62rem; padding: 0.3em 0.6em; }
+  .ik-producto .ik-nombre { font-size: 0.84rem; line-height: 1.25; }
+  .ik-producto .ik-estrellas { font-size: 0.85rem; }
+  .ik-producto .ik-nota { font-size: 0.78rem; }
+  .ik-producto .ik-opciones { font-size: 0.7rem; }
+  .ik-producto .ik-precio { font-size: 1.3rem; padding-top: 0.35rem; }
+  .ik-producto .ik-rango { font-size: 0.98rem; white-space: normal; }
+  .ik-producto .ik-sello { font-size: 0.95rem; padding: 0.05rem 0.55rem; top: 0.4rem; left: 0.4rem; }
+}
+.ik-sello { position: absolute; top: 0.6rem; left: 0.6rem; z-index: 2; background: $coral; color: #fff; font-family: $font-family-heading; font-weight: 900; font-size: 1.4rem; letter-spacing: 0.05em; padding: 0.1rem 0.8rem; border-radius: 100px; transform: rotate(-6deg); box-shadow: 0 8px 12px -6px rgba(11, 16, 51, 0.5); }
+.ik-huellas { display: inline-block; position: relative; width: 5.2rem; height: 1rem; flex: none; }
+.ik-huellas > span { position: absolute; inset: 0; background: url('/imagenes/recursos/huellaPerroAzul.png') repeat-x 0 50% / 20% auto; }
+.ik-huellas-base { opacity: 0.2; filter: grayscale(1); }
+.ik-valoracion { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 700; }
+
+// --- Filtros ---
+.ik-filtros { background: $acero-claro; border-radius: 1.5rem; box-shadow: 0 14px 24px -14px rgba(11, 16, 51, 0.35); overflow: hidden; border: 0; }
+.ik-filtros .card-header { background: $cobalto !important; color: #fff !important; border: 0; font-size: 1.25rem; font-weight: 800; }
+.ik-filtros .card-body { background: transparent !important; }
+.ik-filtros h5 { font-size: 1.25rem; margin: 0 0 0.5rem; padding-bottom: 0.35rem; border-bottom: 2px dashed rgba(11, 16, 51, 0.2); }
+
+// --- Pie ---
+.ik-pie { background: $cobalto; color: #dfe5ff; margin-top: 4rem; position: relative; }
+.ik-pie h6 { color: $lima; font-size: 1.3rem; margin-bottom: 0.9rem; }
+.ik-pie a { color: #fff; text-decoration: none; font-weight: 600; }
+.ik-pie a:hover { color: $lima; text-decoration: underline; }
+.ik-pie .ik-wordmark { font-size: 4.5rem; color: $acero; }
+.ik-pie .ik-cierre { background: $tinta; color: #aeb6dc; font-size: 0.85rem; text-align: center; padding: 0.85rem; }
+.ik-pie .ik-social a { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: $tinta; color: $lima; margin-right: 0.5rem; transition: transform 0.35s var(--ik-ease), background-color 0.2s; }
+.ik-pie .ik-social a:hover { transform: translateY(-4px) rotate(-6deg); background: $lima; color: $tinta; }
+
+// --- Página de acceso ---
+.ik-acceso { min-height: calc(100vh - 14rem); display: flex; align-items: center; justify-content: center; gap: 2.5rem; padding: 3rem 1rem; background: $cobalto; position: relative; }
+.ik-acceso::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 14px); }
+.ik-acceso .ik-chapa { width: min(30rem, 92vw); padding: 4.2rem 2.2rem 2.2rem; position: relative; }
+
+// --- Ficha de producto ---
+.ik-ficha { padding-block: 2.5rem 3rem; }
+.ik-ficha-titulo { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.2; font-weight: 700; margin-bottom: 1.25rem; }
+.ik-visor { background: #fff; border-radius: 1.75rem; padding: 1.5rem 0; box-shadow: 0 14px 24px -14px rgba(11, 16, 51, 0.35); }
+.ik-visor .carousel-control-prev { left: 0.75rem; width: auto; opacity: 1; }
+.ik-visor .carousel-control-next { right: 0.75rem; width: auto; opacity: 1; }
+.ik-huellas-grandes { width: 7.5rem; height: 1.5rem; }
+.ik-panel-compra { padding: 3.6rem 1.75rem 1.75rem; }
+.ik-precio-grande { font-family: $font-family-heading; font-weight: 900; font-size: 2.8rem; line-height: 1; color: $tinta; }
+.ik-precio-oferta { color: $coral; }
+.ik-sello-quieto { position: static; transform: rotate(-4deg); display: inline-block; }
+.ik-stock { font-weight: 700; margin: 0 0 1rem; }
+.ik-stock-ok { color: $success; }
+.ik-stock-bajo { color: $coral; }
+.ik-cantidad { display: flex; align-items: center; gap: 0.75rem; }
+.ik-cantidad .form-control { width: 4.5rem; font-family: $font-family-heading; font-weight: 800; font-size: 1.6rem; padding: 0.2rem; }
+.ik-paso { border: 0; background: $tinta; border-radius: 50%; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; padding: 0; transition: transform 0.35s var(--ik-ease), background-color 0.2s; }
+.ik-paso:hover { background: $cobalto; transform: scale(1.1); }
+.ik-paso i { color: #fff; font-size: 1.25rem; line-height: 1; }
+.ik-paso:focus-visible { outline: 3px solid $cobalto; outline-offset: 2px; }
+.ik-btn-cesta { width: 100%; text-align: center; font-size: clamp(1.15rem, 0.9rem + 1.1vw, 1.6rem); background: $cobalto; color: $lima; box-shadow: 0 14px 22px -10px rgba(11, 16, 51, 0.7); cursor: pointer; }
+.ik-btn-cesta:hover { background: $tinta; color: $lima; }
+.ik-btn-cesta:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.ik-agotado { font-family: $font-family-heading; font-weight: 900; font-size: 2rem; text-transform: uppercase; color: $coral; margin-bottom: 0.75rem; }
+.ik-cupones { background: $tinta; color: $acero; border-radius: 1.5rem; padding: 1.5rem; border: 3px dashed rgba(215, 255, 58, 0.55); }
+.ik-cupones h5 { color: $lima; }
+.ik-cupones .btn-secondary { --bs-btn-bg: #{$lima}; --bs-btn-border-color: #{$lima}; --bs-btn-color: #{$tinta}; --bs-btn-hover-bg: #fff; --bs-btn-hover-border-color: #fff; --bs-btn-hover-color: #{$tinta}; }
+.ik-cupon-detalle { margin-top: 1rem; font-size: 0.92rem; background: rgba(255, 255, 255, 0.08); border-radius: 1rem; padding: 0.9rem 1rem; }
+.ik-cupon-detalle strong { color: $lima; }
+.ik-pestanas { border: 0; }
+.ik-pestanas .nav-link { font-family: $font-family-heading; font-weight: 800; font-size: 1.3rem; letter-spacing: 0.06em; text-transform: uppercase; border: 0; border-radius: 1rem 1rem 0 0; background: $tinta; color: $lima; }
+.ik-descripcion { background: #fff; border-radius: 0 1.5rem 1.5rem 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 14px 24px -14px rgba(11, 16, 51, 0.35); max-width: 60rem; }
+
+// --- Acceso (login / registro) ---
+.ik-chapa-acceso { width: min(34rem, 94vw); padding: 4.4rem 2rem 2rem; }
+.ik-pestanas-acceso { display: flex; gap: 0.5rem; border-bottom: 2px dashed rgba(11, 16, 51, 0.2); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+.ik-pestanas-acceso .nav-item { flex: 1; }
+.ik-pestanas-acceso .nav-link { white-space: nowrap; width: 100%; border: 0; border-radius: 100px; font-family: $font-family-heading; font-weight: 800; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; background: transparent; color: $tinta; }
+.ik-pestanas-acceso .nav-link:hover { background: rgba(11, 16, 51, 0.08); }
+.ik-pestanas-acceso .nav-link.active { background: $tinta; color: $lima; }
+
+// --- Varios ---
+hr { border: 0; border-top: 2px dashed rgba(11, 16, 51, 0.25); opacity: 1; margin: 1rem 0; }
+.ik-titulo-pagina { font-size: clamp(2.2rem, 4.5vw, 3.2rem); color: $cobalto; }
+.ik-cerrar { position: absolute; top: 0.9rem; right: 0.9rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0; background: $tinta; color: $lima; display: grid; place-items: center; z-index: 2; transition: transform 0.35s var(--ik-ease), background-color 0.2s; }
+.ik-cerrar:hover { background: $coral; color: #fff; transform: rotate(90deg); }
+.ik-cesta-titulo { background: $tinta; color: $lima; margin: 0 -1.25rem 1.5rem; padding: 1.4rem 4rem 1rem 1.25rem; border-radius: 1.75rem 0 0 0; font-size: 2.4rem; }
+.carrito-panel { color: $tinta; }
+.carrito-panel .container { padding: 0 1.25rem; }
+.carrito-panel > div:not(.container) { padding-inline: 1rem; }
+.ik-item-cesta { background: #fff; border-radius: 1.1rem; padding: 0.75rem; margin-bottom: 0.75rem; box-shadow: 0 6px 14px -10px rgba(11, 16, 51, 0.5); }
+.ik-item-nombre { font-size: 1.1rem; margin: 0 0 0.15rem; line-height: 1.05; }
+.ik-chip { background: $lima !important; color: $tinta !important; font-size: 1.2rem !important; }
+.ik-chip-oferta { background: $coral !important; color: #fff !important; font-size: 1.2rem !important; }
+.ik-item-cesta p { margin-bottom: 0; }
+
+// --- Panel de administración (modo Operate: claro, denso y predecible) ---
+$ik-linea: #d3d9e6;
+.ik-admin { padding-block: 2rem 4rem; }
+.ik-admin-cabecera { margin-bottom: 1.5rem; }
+.ik-admin-titulo { font-size: 2rem; letter-spacing: -0.02em; margin: 0 0 0.35rem; }
+.ik-admin-sub { color: $body-secondary-color; margin: 0; }
+.ik-admin-rejilla { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+
+.ik-admin-nav { background: $tinta; border-radius: 1.25rem; padding: 0.6rem; display: flex; flex-direction: column; gap: 0.2rem; position: sticky; top: 9.5rem; box-shadow: 0 16px 30px -20px rgba(11, 16, 51, 0.8); }
+.ik-admin-ent { display: flex; align-items: center; gap: 0.75rem; width: 100%; border: 0; background: transparent; color: rgba(233, 236, 239, 0.78); font-weight: 600; font-size: 0.98rem; text-align: left; padding: 0.75rem 0.9rem; border-radius: 0.8rem; transition: background-color 0.2s, color 0.2s; }
+.ik-admin-ent i { font-size: 1.15rem; line-height: 1; }
+.ik-admin-ent:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.ik-admin-ent.activo { background: $lima; color: $tinta; font-weight: 800; }
+.ik-admin-ent:focus-visible, .ik-admin-acciones button:focus-visible, .ik-admin-atajos button:focus-visible, .ik-btn-quitar:focus-visible, .ik-btn-anadir:focus-visible, .ik-af-imagen-nueva:focus-visible { outline: 3px solid $cobalto; outline-offset: 2px; }
+.ik-admin-ent:focus-visible { outline-color: $lima; }
+
+.ik-admin-zona { background: #fff; border-radius: 1.25rem; min-width: 0; box-shadow: 0 16px 30px -22px rgba(11, 16, 51, 0.45); }
+.ik-admin-barra { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem 1rem; padding: 1.1rem 1.5rem; border-bottom: 1px solid $ik-linea; }
+.ik-admin-seccion { font-size: 1.35rem; letter-spacing: -0.01em; margin: 0; }
+.ik-admin-acciones { display: inline-flex; gap: 0.2rem; padding: 0.25rem; background: $acero-claro; border-radius: 100px; }
+.ik-admin-acciones button { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; border: 0; background: transparent; color: $body-secondary-color; font-weight: 700; font-size: 0.92rem; padding: 0.5rem 1rem; border-radius: 100px; white-space: nowrap; transition: background-color 0.2s, color 0.2s; }
+.ik-admin-acciones button:hover { background: #fff; color: $tinta; }
+.ik-admin-acciones button.activo { background: $cobalto; color: #fff; }
+.ik-admin-acciones button.peligro:hover { color: #c8231a; }
+.ik-admin-acciones button.peligro.activo { background: $coral; color: #fff; }
+.ik-admin-cuerpo { padding: 1.5rem; animation: ik-admin-entra 0.25s var(--ik-ease); }
+@keyframes ik-admin-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.ik-admin-vacio { text-align: center; padding: 3.5rem 1.5rem; }
+.ik-admin-vacio p { color: $body-secondary-color; margin: 0.5rem auto 1.5rem; max-width: 40ch; }
+.ik-admin-vacio-icono { display: inline-grid; place-items: center; width: 4.25rem; height: 4.25rem; border-radius: 50%; background: $acero-claro; color: $cobalto; font-size: 1.8rem; margin-bottom: 1rem; }
+.ik-admin-atajos { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.ik-admin-atajos button { display: inline-flex; align-items: center; gap: 0.5rem; border: 2px solid $ik-linea; background: #fff; color: $tinta; font-weight: 700; padding: 0.6rem 1.1rem; border-radius: 100px; transition: border-color 0.2s, color 0.2s; }
+.ik-admin-atajos button:hover { border-color: $cobalto; color: $cobalto; }
+
+// Formularios del panel
+.ik-af-estrecho { max-width: 32rem; }
+.ik-af-medio { max-width: 44rem; }
+.ik-af-ayuda { color: $body-secondary-color; margin: 0 0 1.25rem; }
+.ik-admin .form-label { font-weight: 700; font-size: 0.88rem; color: $tinta; margin-bottom: 0.35rem; }
+.ik-admin .form-control, .ik-admin .form-select { border-color: $ik-linea; border-radius: 0.7rem; padding: 0.6rem 0.85rem; }
+.ik-admin .form-control:focus, .ik-admin .form-select:focus { border-color: $cobalto; box-shadow: 0 0 0 4px rgba(29, 63, 224, 0.15); }
+.ik-admin .form-control:disabled, .ik-admin .form-select:disabled { background: $acero-claro; color: $body-secondary-color; }
+.ik-admin .btn { font-size: 0.95rem; padding: 0.65rem 1.4rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; }
+.ik-af-req { color: $coral; }
+.ik-af-codigo { text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+.ik-af-buscar { display: flex; gap: 0.5rem; }
+.ik-af-buscar .form-control { flex: 1; min-width: 0; }
+
+// Campos de Angular Material con el mismo aspecto que .form-control
+.ik-campo-mat { width: 100%; }
+.ik-campo-mat .mat-mdc-text-field-wrapper { background: #fff !important; border: 2px solid $ik-linea; border-radius: 0.7rem !important; padding: 0 0.85rem !important; transition: border-color 0.15s, box-shadow 0.15s; }
+.ik-campo-mat.mat-focused .mat-mdc-text-field-wrapper { border-color: $cobalto; box-shadow: 0 0 0 4px rgba(29, 63, 224, 0.15); }
+.ik-campo-mat.mat-form-field-disabled .mat-mdc-text-field-wrapper { background: $acero-claro !important; }
+.ik-campo-mat .mat-mdc-form-field-infix { padding: 0.55rem 0 !important; min-height: 0 !important; width: auto; }
+.ik-campo-mat .mdc-line-ripple, .ik-campo-mat .mat-mdc-form-field-focus-overlay, .ik-campo-mat .mat-mdc-form-field-subscript-wrapper { display: none !important; }
+.ik-campo-mat input.mat-mdc-input-element { font-weight: 500; font-size: 1rem; color: $tinta; }
+.mat-mdc-option img { border-radius: 0.4rem; margin-right: 0.6rem; vertical-align: middle; }
+
+.ik-af-bloque { border-top: 1px solid $ik-linea; padding-top: 1.5rem; margin-top: 1.75rem; min-width: 0; }
+.ik-af-bloque:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+.ik-af-sub { font-size: 1.05rem; font-weight: 800; margin-bottom: 1rem; }
+.ik-af-editor { border: 2px solid $ik-linea; border-radius: 0.7rem; overflow: hidden; min-width: 0; }
+.ik-af-editor .ck.ck-toolbar { border: 0 !important; border-bottom: 1px solid $ik-linea !important; background: $acero-claro !important; }
+.ik-af-editor .ck.ck-editor__main > .ck-editor__editable { border: 0 !important; min-height: 200px; }
+.ik-af-editor .ck.ck-editor__main > .ck-editor__editable.ck-focused { box-shadow: inset 0 0 0 2px $cobalto !important; }
+
+.ik-af-interruptor { display: inline-flex; gap: 0.2rem; padding: 0.25rem; background: $acero-claro; border-radius: 100px; position: relative; }
+.ik-af-interruptor input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.ik-af-interruptor label { padding: 0.5rem 1.1rem; border-radius: 100px; font-weight: 700; font-size: 0.92rem; color: $body-secondary-color; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.ik-af-interruptor input:checked + label { background: $cobalto; color: #fff; }
+.ik-af-interruptor input#activoNo:checked + label { background: $tinta; color: #fff; }
+.ik-af-interruptor input:focus-visible + label { outline: 3px solid $cobalto; outline-offset: 2px; }
+.ik-af-interruptor input:disabled + label { cursor: not-allowed; opacity: 0.65; }
+
+.ik-af-lista { display: grid; gap: 0.6rem; margin-bottom: 0.75rem; }
+.ik-af-lista:empty { display: none; }
+.ik-af-item { display: grid; align-items: end; gap: 0.75rem; background: $acero-claro; border-radius: 0.9rem; padding: 0.75rem; }
+.ik-af-item-variante { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; }
+.ik-af-item-filtro { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; }
+.ik-af-item .form-label { font-size: 0.8rem; }
+.ik-af-celda { min-width: 0; }
+.ik-btn-quitar { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 0.7rem; background: #fff; color: #c8231a; font-size: 1.05rem; transition: background-color 0.2s, color 0.2s; }
+.ik-btn-quitar:hover { background: $coral; color: #fff; }
+.ik-btn-anadir { display: flex; align-items: center; justify-content: center; gap: 0.45rem; width: 100%; border: 2px dashed rgba(29, 63, 224, 0.35); background: transparent; color: $cobalto; font-weight: 700; border-radius: 0.9rem; padding: 0.65rem 1rem; transition: background-color 0.2s, border-color 0.2s; }
+.ik-btn-anadir:hover { background: rgba(29, 63, 224, 0.06); border-color: $cobalto; }
+
+.ik-af-imagenes { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.75rem; }
+.ik-af-imagen { position: relative; aspect-ratio: 1; border-radius: 0.9rem; background: $acero-claro; overflow: hidden; display: grid; place-items: center; }
+.ik-af-imagen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ik-af-subir { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; color: $cobalto; font-weight: 700; font-size: 0.9rem; cursor: pointer; padding: 1rem; text-align: center; }
+.ik-af-subir i { font-size: 1.6rem; }
+.ik-af-subir input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.ik-af-subir:focus-within { outline: 3px solid $cobalto; outline-offset: -3px; border-radius: 0.9rem; }
+.ik-af-imagen .ik-btn-quitar { position: absolute; top: 0.4rem; right: 0.4rem; width: 2.1rem; height: 2.1rem; z-index: 2; box-shadow: 0 4px 10px -4px rgba(11, 16, 51, 0.45); }
+.ik-af-imagen-nueva { border: 2px dashed rgba(29, 63, 224, 0.35); background: transparent; color: $cobalto; font-weight: 700; font-size: 0.9rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; transition: background-color 0.2s, border-color 0.2s; }
+.ik-af-imagen-nueva i { font-size: 1.6rem; }
+.ik-af-imagen-nueva:hover { background: rgba(29, 63, 224, 0.06); border-color: $cobalto; }
+
+// Pie de formulario fijo abajo: el botón de guardar siempre a mano en formularios largos
+.ik-af-pie, .ik-form-admin .ik-form-acciones { position: sticky; bottom: 0; z-index: 3; display: flex; justify-content: flex-end; gap: 0.75rem; margin: 1.75rem -1.5rem -1.5rem; padding: 1rem 1.5rem; background: rgba(255, 255, 255, 0.96); border-top: 1px solid $ik-linea; border-radius: 0 0 1.25rem 1.25rem; }
+.ik-af-estrecho .ik-af-pie, .ik-af-medio .ik-af-pie { margin-inline: 0; padding-inline: 0; border-radius: 0; }
+
+@media (max-width: 991.98px) {
+  .ik-admin-rejilla { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .ik-admin-nav { position: static; flex-direction: row; overflow-x: auto; scrollbar-width: none; border-radius: 1rem; padding: 0.4rem; }
+  .ik-admin-nav::-webkit-scrollbar { display: none; }
+  .ik-admin-ent { width: auto; flex: none; padding: 0.6rem 0.9rem; white-space: nowrap; }
+}
+@media (max-width: 575.98px) {
+  .ik-admin { padding-block: 1.25rem 3rem; }
+  .ik-admin-titulo { font-size: 1.6rem; }
+  .ik-admin-sub { font-size: 0.92rem; }
+  .ik-admin-zona { border-radius: 1rem; }
+  .ik-admin-barra { padding: 1rem; }
+  .ik-admin-acciones { width: 100%; }
+  .ik-admin-acciones button { flex: 1; padding-inline: 0.5rem; }
+  .ik-admin-cuerpo { padding: 1.1rem 1rem 1rem; }
+  .ik-af-pie, .ik-form-admin .ik-form-acciones { margin: 1.5rem -1rem -1rem; padding: 0.85rem 1rem; border-radius: 0 0 1rem 1rem; }
+  .ik-af-estrecho .ik-af-pie, .ik-af-medio .ik-af-pie { margin-inline: -1rem; padding-inline: 1rem; }
+  .ik-af-pie .btn, .ik-form-admin .ik-form-acciones .btn { width: 100%; }
+  .ik-af-item-variante { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .ik-af-item-variante .ik-af-celda-ancha { grid-column: 1 / -1; }
+  .ik-af-item-filtro { grid-template-columns: minmax(0, 1fr) auto; }
+  .ik-af-item-filtro .ik-af-celda:first-child { grid-column: 1 / -1; }
+  .ik-af-imagenes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ik-af-buscar { flex-direction: column; }
+}
+
+.ik-barra-nav .btn-dark { padding: 0.45rem 1rem; }
+
+// ---------- Valoración con estrellas ----------
+.ik-estrellas {
+  --v: 0%;
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  background: linear-gradient(90deg, $cobalto 0, $cobalto var(--v), #cdd3de var(--v), #cdd3de 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+.ik-nota { font-family: $font-family-heading; font-weight: 800; font-size: 1.05rem; color: $tinta; }
+.ik-nota small { font-size: 0.7em; color: #5f6788; font-weight: 700; margin-left: 0.1em; }
+.ik-estrellas-grandes { font-size: 1.6rem; }
+
+// ---------- Registro y formulario de usuario ----------
+.ik-chapa-acceso { transition: width 0.4s var(--ik-ease); }
+.ik-chapa-acceso:has(#register.active) { width: min(50rem, 94vw); }
+.ik-registro-intro { text-align: center; margin-bottom: 1.75rem; }
+.ik-registro-intro h3 { font-size: 1.9rem; margin-bottom: 0.4rem; }
+.ik-registro-intro p { margin: 0 auto; color: #4a5278; max-width: 38ch; }
+.ik-form-seccion { margin-bottom: 1.75rem; }
+.ik-form-titulo { display: flex; align-items: center; gap: 0.65rem; font-size: 1.1rem; margin: 0 0 1rem; color: $tinta; }
+.ik-form-num { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: $cobalto; color: #fff; font-size: 0.95rem; font-weight: 800; flex: none; }
+.ik-opcional { font-weight: 500; color: #5f6788; font-size: 0.82em; }
+.ik-form-registro .form-control { background: #fff; border-color: #d3d9e6; border-radius: 0.8rem; padding: 0.7rem 0.95rem; }
+.ik-form-registro .form-control:focus { border-color: $cobalto; box-shadow: 0 0 0 4px rgba(29, 63, 224, 0.15); }
+.ik-form-acciones { margin-top: 0.5rem; }
+.ik-form-registro .ik-form-acciones { display: flex; justify-content: center; }
+.ik-form-registro .ik-btn-cesta { width: 100%; max-width: 22rem; }
+.ik-form-admin { max-width: none; }
+@media (max-width: 576px) {
+  .ik-chapa-acceso { padding: 3.6rem 1.25rem 1.5rem; }
+  .ik-pestanas-acceso .nav-link { font-size: 0.82rem; letter-spacing: 0.02em; padding: 0.65rem 0.4rem; }
+  .ik-form-registro .ik-btn-cesta { font-size: 1.05rem; padding-inline: 1rem; max-width: none; }
+}
+
+// ---------- Fotos: acceso y servicios ----------
+.ik-acceso-foto { position: relative; z-index: 1; margin: 0; width: 22rem; flex: none; align-self: stretch; max-height: 40rem; border-radius: 1.75rem; overflow: hidden; box-shadow: 0 24px 40px -20px rgba(11, 16, 51, 0.7); }
+.ik-acceso-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.ik-acceso-foto figcaption { position: absolute; left: 1rem; bottom: 1rem; right: 1rem; background: $lima; color: $tinta; font-weight: 800; font-size: 1.05rem; padding: 0.6rem 1rem; border-radius: 1rem; }
+.ik-acceso:has(#register.active) .ik-acceso-foto { display: none; }
+@media (max-width: 1099.98px) { .ik-acceso-foto { display: none; } }
+
+@media (max-width: 575.98px) {
+  .ik-colgante .ik-grabado { font-size: 0.7rem; letter-spacing: 0.03em; padding: 0 0.5rem; }
+}
+
+// ---------- Cabecera: saludo compacto en móvil ----------
+.ik-cuenta-texto { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 14rem; }
+@media (max-width: 575.98px) {
+  .ik-cuenta-rol { display: none; }
+  .ik-cuenta-texto { max-width: 8.5rem; }
+}
+
+// ---------- Mi cuenta ----------
+.ik-perfil { padding-bottom: 4rem; }
+.ik-perfil-cabecera { display: flex; align-items: center; gap: 1rem; margin: 0.5rem 0 2rem; }
+.ik-perfil-avatar { flex: none; display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: $lima; color: $tinta; font-weight: 800; font-size: 1.6rem; text-transform: uppercase; box-shadow: inset 0 0 0 3px $tinta; }
+.ik-perfil-titulo { font-size: clamp(1.9rem, 3.5vw, 2.5rem); letter-spacing: -0.02em; margin: 0 0 0.25rem; }
+.ik-perfil-hola { color: $body-secondary-color; margin: 0; }
+.ik-perfil-col { display: grid; gap: 1rem; }
+
+.ik-panel { background: #fff; border-radius: 1.25rem; padding: 1.35rem 1.5rem 1.5rem; box-shadow: 0 16px 30px -24px rgba(11, 16, 51, 0.55); }
+.ik-panel-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+.ik-panel-titulo { display: flex; align-items: center; gap: 0.55rem; font-size: 1.1rem; letter-spacing: -0.01em; margin: 0; }
+.ik-panel-titulo i { color: $cobalto; font-size: 1.15rem; }
+.ik-panel-editar { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; font-size: 0.9rem; padding: 0.35rem 0.8rem; border-radius: 100px; background: $acero-claro; color: $cobalto; transition: background-color 0.2s, color 0.2s; }
+.ik-panel-editar:hover { background: $cobalto; color: #fff; }
+.ik-panel-contador { font-size: 0.85rem; font-weight: 700; color: $body-secondary-color; background: $acero-claro; padding: 0.3rem 0.75rem; border-radius: 100px; }
+.ik-datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; margin: 0; }
+.ik-datos dt { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: $body-secondary-color; margin-bottom: 0.15rem; }
+.ik-datos dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.ik-datos-ancho { grid-column: 1 / -1; }
+
+.ik-pedidos-lista { list-style: none; margin: 0; padding: 0; }
+.ik-pedido { padding: 1rem 0; border-top: 1px solid #e3e7ef; }
+.ik-pedido:first-child { border-top: 0; padding-top: 0.25rem; }
+.ik-pedido-cabecera { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.ik-pedido-fecha { font-weight: 700; }
+.ik-pedido-cupon { display: inline-flex; align-items: center; gap: 0.3rem; margin-left: 0.6rem; font-size: 0.78rem; font-weight: 700; color: $tinta; background: $lima; padding: 0.15rem 0.55rem; border-radius: 100px; vertical-align: 0.1em; }
+.ik-pedido-importe { font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ik-pedido-productos { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.ik-pedido-productos li { display: flex; align-items: center; gap: 0.85rem; background: $acero-claro; border-radius: 0.9rem; padding: 0.55rem; }
+.ik-pedido-productos img { flex: none; width: 3.5rem; height: 3.5rem; object-fit: contain; background: #fff; border-radius: 0.65rem; padding: 0.2rem; }
+.ik-pedido-info { display: flex; flex-direction: column; min-width: 0; }
+.ik-pedido-nombre { font-weight: 700; font-size: 0.92rem; line-height: 1.3; }
+.ik-pedido-meta { font-size: 0.82rem; color: $body-secondary-color; font-variant-numeric: tabular-nums; }
+.ik-pedidos-vacio { text-align: center; padding: 2rem 1rem; color: $body-secondary-color; }
+.ik-pedidos-vacio i { font-size: 2rem; color: $cobalto; }
+.ik-pedidos-vacio p { margin: 0.5rem 0 0; }
+@media (max-width: 575.98px) {
+  .ik-panel { padding: 1.15rem 1.1rem 1.25rem; }
+  .ik-perfil-avatar { width: 3rem; height: 3rem; font-size: 1.3rem; }
+  .ik-datos { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
+}
+
+// ---------- Páginas de edición del perfil ----------
+.ik-volver-barra { padding-top: 1.25rem; }
+.ik-volver { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; color: $cobalto; padding: 0.4rem 0.2rem; }
+.ik-volver i { transition: transform 0.25s var(--ik-ease); }
+.ik-volver:hover i { transform: translateX(-3px); }
+.ik-edicion { display: flex; justify-content: center; padding-block: 1rem 4rem; }
+.ik-edicion-ancho { width: 100%; max-width: 34rem; }
+.ik-edicion-cuerpo { padding: clamp(1.25rem, 4vw, 2.25rem); }
+.ik-edicion-titulo { font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+.ik-edicion .form-label { font-weight: 700; font-size: 0.9rem; }
+.ik-edicion .form-control { border-color: #d3d9e6; border-radius: 0.8rem; padding: 0.65rem 0.9rem; }
+.ik-edicion .form-control:focus { border-color: $cobalto; box-shadow: 0 0 0 4px rgba(29, 63, 224, 0.15); }
+.ik-edicion .btn { font-size: 0.95rem; padding: 0.7rem 1.4rem; }
+.ik-edicion-boton { width: 100%; }
+.ik-edicion-acciones { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+.ik-edicion-acciones .btn { flex: 1; }
+.ik-enlace-suave { font-size: 0.9rem !important; padding: 0 !important; text-decoration: none; }
+
+// ---------- Registro completado ----------
+.ik-exito { padding-block: 3rem 2rem; }
+.ik-exito-tarjeta { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); max-width: 56rem; margin-inline: auto; background: #fff; border-radius: 1.5rem; overflow: hidden; box-shadow: 0 24px 40px -26px rgba(11, 16, 51, 0.6); }
+.ik-exito-foto { margin: 0; min-height: 18rem; }
+.ik-exito-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.ik-exito-cuerpo { padding: clamp(1.75rem, 4vw, 3rem); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.ik-exito-icono { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: $lima; color: $tinta; font-size: 1.7rem; margin-bottom: 1.1rem; animation: ik-exito-pop 0.5s var(--ik-ease) both; }
+@keyframes ik-exito-pop { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.ik-exito-titulo { font-size: clamp(1.8rem, 3.5vw, 2.4rem); letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+.ik-exito-cuerpo p { color: $body-secondary-color; margin-bottom: 1.75rem; max-width: 34ch; }
+.ik-exito-boton { width: auto; font-size: 1.1rem; }
+@media (max-width: 767.98px) {
+  .ik-exito { padding-top: 1.5rem; }
+  .ik-exito-tarjeta { grid-template-columns: minmax(0, 1fr); }
+  .ik-exito-foto { min-height: 0; aspect-ratio: 16 / 9; }
+  .ik-exito-boton { width: 100%; }
+}
+
+// Pie: icono y texto de contacto siempre juntos
+.ik-pie li { display: flex; align-items: baseline; gap: 0.1rem; }
+.ik-edicion .ik-af-pie { position: static; margin: 1.5rem 0 0; padding: 1.1rem 0 0; border-radius: 0; background: transparent; }
+.ik-edicion .ik-af-pie .btn { width: 100%; }
+// Campos con anillo de foco propio: sin el contorno global duplicado
+.ik-campo-mat input:focus-visible, .ik-admin .form-control:focus-visible, .ik-admin .form-select:focus-visible, .ik-edicion .form-control:focus-visible { outline: none; box-shadow: none; }
+.ik-admin .form-control:focus-visible, .ik-admin .form-select:focus-visible, .ik-edicion .form-control:focus-visible { box-shadow: 0 0 0 4px rgba(29, 63, 224, 0.15); }

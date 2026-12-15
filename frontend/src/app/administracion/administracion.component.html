@@ -1,87 +1,111 @@
 <app-header/>
 
-<div class="container-fluid">
+<div class="ik-admin">
+  <div class="container">
 
-  <div class="container-fluid py-1">
-    <div class="position-relative" style="height: 8rem;">
-      
-      
+    <header class="ik-admin-cabecera">
+      <h1 class="ik-admin-titulo">Panel de administración</h1>
+      <p class="ik-admin-sub">Gestiona el catálogo, las cuentas, los servicios y los cupones de Ikati.</p>
+    </header>
 
-      <!-- Texto centrado -->
-      <div class="position-absolute top-50 start-50 translate-middle text-center mt-2" style="width: 100%;">
-        <h2 class="display-6 text-primary fw-bolder mb-0">
-          Panel Admin
-        </h2>
-      </div>
+    <div class="ik-admin-rejilla">
 
-     
+      <!-- Secciones -->
+      <nav class="ik-admin-nav" aria-label="Secciones del panel">
+        <button type="button" class="ik-admin-ent" [class.activo]="formularioVisible === 'productos'"
+          [attr.aria-current]="formularioVisible === 'productos' ? 'page' : null"
+          (click)="mostrarFormulario('productos', 'registrar')">
+          <i class="bi bi-box-seam" aria-hidden="true"></i><span>Productos</span>
+        </button>
+        <button type="button" class="ik-admin-ent" [class.activo]="formularioVisible === 'usuario'"
+          [attr.aria-current]="formularioVisible === 'usuario' ? 'page' : null"
+          (click)="mostrarFormulario('usuario', 'registrar')">
+          <i class="bi bi-people" aria-hidden="true"></i><span>Usuarios</span>
+        </button>
+        <button type="button" class="ik-admin-ent" [class.activo]="formularioVisible === 'admin'"
+          [attr.aria-current]="formularioVisible === 'admin' ? 'page' : null"
+          (click)="mostrarFormulario('admin', 'registrar')">
+          <i class="bi bi-shield-lock" aria-hidden="true"></i><span>Administradores</span>
+        </button>
+        <button type="button" class="ik-admin-ent" [class.activo]="formularioVisible === 'servicio'"
+          [attr.aria-current]="formularioVisible === 'servicio' ? 'page' : null"
+          (click)="mostrarFormulario('servicio', 'registrar')">
+          <i class="bi bi-geo-alt" aria-hidden="true"></i><span>Servicios</span>
+        </button>
+        <button type="button" class="ik-admin-ent" [class.activo]="formularioVisible === 'cupon'"
+          [attr.aria-current]="formularioVisible === 'cupon' ? 'page' : null"
+          (click)="mostrarFormulario('cupon', 'registrar')">
+          <i class="bi bi-ticket-perforated" aria-hidden="true"></i><span>Cupones</span>
+        </button>
+      </nav>
 
-    </div>
-  </div>
+      <!-- Zona de trabajo -->
+      <section class="ik-admin-zona" aria-live="polite">
 
+        <ng-container *ngIf="formularioVisible; else vacio">
+          <div class="ik-admin-barra">
+            <h2 class="ik-admin-seccion">
+              @switch (formularioVisible) {
+                @case ('productos') { Productos }
+                @case ('usuario') { Usuarios }
+                @case ('admin') { Administradores }
+                @case ('servicio') { Servicios }
+                @case ('cupon') { Cupones }
+              }
+            </h2>
 
-  <div class="d-flex">
-    <!-- Columna lateral -->
-    <div class=" w-25 col-3 rounded-4 bg-primary p-3 text-info border-end">
+            <div class="ik-admin-acciones" role="group" aria-label="Acción">
+              <button type="button" [class.activo]="modo === 'registrar'" [attr.aria-pressed]="modo === 'registrar'"
+                (click)="mostrarFormulario(formularioVisible, 'registrar')">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i><span>Añadir</span>
+              </button>
+              <button type="button" [class.activo]="modo === 'modificar'" [attr.aria-pressed]="modo === 'modificar'"
+                (click)="mostrarFormulario(formularioVisible, 'modificar')">
+                <ng-container *ngIf="formularioVisible === 'admin'; else editar">
+                  <i class="bi bi-key" aria-hidden="true"></i><span>Contraseña</span>
+                </ng-container>
+                <ng-template #editar><i class="bi bi-pencil" aria-hidden="true"></i><span>Modificar</span></ng-template>
+              </button>
+              <button type="button" class="peligro" [class.activo]="modo === 'eliminar'"
+                [attr.aria-pressed]="modo === 'eliminar'" (click)="mostrarFormulario(formularioVisible, 'eliminar')">
+                <i class="bi bi-trash3" aria-hidden="true"></i><span>Eliminar</span>
+              </button>
+            </div>
+          </div>
 
-      <div id="productos" class=" mb-3">
-        <h5>Productos</h5>
-        <button class="btn btn-light btn-sm me-1 mb-1"
-          (click)="mostrarFormulario('productos', 'registrar')">Añadir</button>
-        <button class="btn btn-light btn-sm me-1 mb-1"
-          (click)="mostrarFormulario('productos', 'modificar')">Modificar</button>
-        <button class="btn btn-danger btn-sm mb-1"
-          (click)="mostrarFormulario('productos', 'eliminar')">Eliminar</button>
-      </div>
+          <div class="ik-admin-cuerpo">
+            <app-usuario-form *ngIf="formularioVisible === 'usuario'" [modo]="modo" [origen]="'admin'">
+            </app-usuario-form>
+            <app-cupon-form *ngIf="formularioVisible === 'cupon'" [modo]="modo"></app-cupon-form>
+            <app-producto-form *ngIf="formularioVisible === 'productos'" [modo]="modo"></app-producto-form>
+            <app-servicio-form *ngIf="formularioVisible === 'servicio'" [modo]="modo"></app-servicio-form>
+            <app-admin-form *ngIf="formularioVisible === 'admin'" [modo]="modo"></app-admin-form>
+          </div>
+        </ng-container>
 
-      <div id="usuario" class="mb-3">
-        <h5>Usuarios</h5>
-        <button class="btn btn-light btn-sm me-1 mb-1"
-          (click)="mostrarFormulario('usuario', 'registrar')">Añadir</button>
-        <button class="btn btn-light btn-sm me-1 mb-1"
-          (click)="mostrarFormulario('usuario', 'modificar')">Modificar</button>
-        <button class="btn btn-danger btn-sm mb-1 shadow"
-          (click)="mostrarFormulario('usuario', 'eliminar')">Eliminar</button>
-      </div>
+        <ng-template #vacio>
+          <div class="ik-admin-vacio">
+            <i class="bi bi-grid-1x2 ik-admin-vacio-icono" aria-hidden="true"></i>
+            <h2 class="ik-admin-seccion">¿Qué quieres gestionar?</h2>
+            <p>Elige una sección o empieza por una de las tareas más habituales.</p>
+            <div class="ik-admin-atajos">
+              <button type="button" (click)="mostrarFormulario('productos', 'registrar')">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i>Añadir producto
+              </button>
+              <button type="button" (click)="mostrarFormulario('productos', 'modificar')">
+                <i class="bi bi-pencil" aria-hidden="true"></i>Modificar producto
+              </button>
+              <button type="button" (click)="mostrarFormulario('cupon', 'registrar')">
+                <i class="bi bi-ticket-perforated" aria-hidden="true"></i>Crear cupón
+              </button>
+              <button type="button" (click)="mostrarFormulario('usuario', 'modificar')">
+                <i class="bi bi-person-gear" aria-hidden="true"></i>Editar usuario
+              </button>
+            </div>
+          </div>
+        </ng-template>
 
-      <div id="administrador" class="mb-3">
-        <h5>Administradores</h5>
-        <button class="btn btn-light btn-sm me-1 mb-1" (click)="mostrarFormulario('admin', 'registrar')">Añadir</button>
-        <button class="btn btn-light btn-sm me-1 mb-1" (click)="mostrarFormulario('admin', 'modificar')">Cambiar
-          Contraseña</button>
-        <button class="btn btn-danger btn-sm mb-1" (click)="mostrarFormulario('admin', 'eliminar')">Eliminar</button>
-      </div>
-
-      <div id="servicio" class="mb-3">
-        <h5>Servicios</h5>
-        <button class="btn btn-light btn-sm me-1 mb-1"
-          (click)="mostrarFormulario('servicio', 'registrar')">Añadir</button>
-        <button class="btn btn-light btn-sm me-1 mb-1"
-          (click)="mostrarFormulario('servicio', 'modificar')">Modificar</button>
-        <button class="btn btn-danger btn-sm mb-1" (click)="mostrarFormulario('servicio', 'eliminar')">Eliminar</button>
-      </div>
-
-      <div id="cupon" class="mb-3">
-        <h5>Cupones</h5>
-        <button class="btn btn-light btn-sm me-1 mb-1" (click)="mostrarFormulario('cupon', 'registrar')">Añadir</button>
-        <button class="btn btn-light btn-sm me-1 mb-1"
-          (click)="mostrarFormulario('cupon', 'modificar')">Modificar</button>
-        <button class="btn btn-danger btn-sm mb-1" (click)="mostrarFormulario('cupon', 'eliminar')">Eliminar</button>
-      </div>
-
-    </div>
-
-    <!-- Zona de formularios -->
-    <div class="w-75 form-control bg-secondary">
-
-      <app-usuario-form *ngIf="formularioVisible === 'usuario'" [modo]="modo" [origen]="'admin'">
-      </app-usuario-form>
-      <app-cupon-form *ngIf="formularioVisible === 'cupon'" [modo]="modo"></app-cupon-form>
-      <app-producto-form *ngIf="formularioVisible === 'productos'" [modo]="modo"></app-producto-form>
-      <app-servicio-form *ngIf="formularioVisible === 'servicio'" [modo]="modo"></app-servicio-form>
-      <app-admin-form *ngIf="formularioVisible === 'admin'" [modo]="modo"></app-admin-form>
-
-
+      </section>
     </div>
   </div>
 </div>

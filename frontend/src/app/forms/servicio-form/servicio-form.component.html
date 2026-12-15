@@ -1,86 +1,59 @@
-<div class="container d-flex justify-content-center align-items-center mt-4 mb-4">
+<div class="ik-af ik-af-medio">
 
-    <form class=" table-responsive w-100 rounded shadow bg-white p-4" style="max-width: 400px;" #miFormulario="ngForm">
+    <form #miFormulario="ngForm">
+        <p class="ik-af-ayuda" *ngIf="modo === 'registrar'">Añade un servicio asociado al mapa de servicios.</p>
+        <p class="ik-af-ayuda" *ngIf="modo !== 'registrar'">Escribe el nombre del servicio y pulsa Buscar para cargar sus datos.</p>
 
-        <h3 class="text-center text-primary mb-1">Servicio</h3>
-        <p class="text-center " *ngIf="modo === 'registrar'">Añade un servicio:</p>
-        <p class="text-center" *ngIf="modo === 'modificar'">Modifica un servicio:</p>
-        <p class="text-center" *ngIf="modo === 'eliminar'">Elimina un servicio:</p>
+        <div class="row g-3">
+            <div class="col-12">
+                <label class="form-label" for="sf-nombre">Nombre</label>
+                <div class="ik-af-buscar">
+                    <input id="sf-nombre" class="form-control" type="text" name="codigo" [(ngModel)]="servicio.nombre" required>
+                    <button type="button" class="btn btn-outline-primary" (click)="completarDatosServicio()"
+                        *ngIf="modo !== 'registrar'">
+                        <i class="bi bi-search" aria-hidden="true"></i> Buscar
+                    </button>
+                </div>
+            </div>
 
-        <table class="table table-bordered align-middle">
-            <tr>
-                <td>
-                    <label class="form-label" for="codigo">Nombre</label>
-                </td>
-                <td>
-                    <input class="form-control" type="text" name="codigo" [(ngModel)]="servicio.nombre" required>
+            <div class="col-md-6">
+                <label class="form-label" for="sf-tipo">Tipo</label>
+                <select id="sf-tipo" class="form-select" name="tipo" [(ngModel)]="servicio.tipo" required>
+                    <option value="" disabled selected>Selecciona un tipo</option>
+                    <option *ngFor="let tipo of listaTipos" [value]="tipo.id">{{ tipo.nombre }}</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="sf-web">Web</label>
+                <input id="sf-web" class="form-control" type="text" name="web" placeholder="https://" [(ngModel)]="servicio.web" required>
+            </div>
 
-                </td>
-                <td>
-                    <button class="btn btn-danger btn-pressed "  (click)="completarDatosServicio()" *ngIf="modo !== 'registrar'">Buscar</button>
-                </td>
-            </tr>
+            <div class="col-12">
+                <label class="form-label" for="sf-direccion">Dirección</label>
+                <input id="sf-direccion" class="form-control" type="text" name="direccion" [(ngModel)]="servicio.direccion" required>
+            </div>
 
-            <tr>
-                <td>
-                    <label class="form-label" for="tipo">Tipo</label>
-                </td>
-                <td colspan="2">
-                    <select class="form-control" name="tipo" [(ngModel)]="servicio.tipo" required>
-                        <option value="" disabled selected>Selecciona un tipo</option>
-                        <option *ngFor="let tipo of listaTipos" [value]="tipo.id">{{ tipo.nombre }}</option>
-                    </select>
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <label class="form-label" for="latitud">Latitud</label>
-                </td>
-                <td colspan="2">
-                    <input class="form-control" type="number" name="latitud" [(ngModel)]="servicio.latitud" required>
+            <div class="col-6">
+                <label class="form-label" for="sf-latitud">Latitud</label>
+                <input id="sf-latitud" class="form-control" type="number" name="latitud" [(ngModel)]="servicio.latitud" required>
+            </div>
+            <div class="col-6">
+                <label class="form-label" for="sf-longitud">Longitud</label>
+                <input id="sf-longitud" class="form-control" type="number" name="longitud" [(ngModel)]="servicio.longitud" required>
+            </div>
+        </div>
 
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <label class="form-label" for="longitud">Longitud</label>
-                </td>
-                <td colspan="2">
-                    <input class="form-control" type="number" name="longitud" [(ngModel)]="servicio.longitud" required>
-
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <label class="form-label" for="direccion">Dirección</label>
-                </td>
-                <td colspan="2">
-                    <input class="form-control" type="text" name="direccion" [(ngModel)]="servicio.direccion" required>
-
-                </td>
-            </tr>
-            <tr>
-                <td>
-                    <label class="form-label" for="web">Web</label>
-                </td>
-                <td colspan="2">
-                    <input class="form-control" type="text" name="web" [(ngModel)]="servicio.web" required>
-
-                </td>
-            </tr>
-
-
-
-        </table>
-
-        <button type="button" class="grow-on-hover btn btn-danger mt-3 w-100 text-light" *ngIf="modo === 'registrar'"
-            (click)="nuevoServicio()">Nuevo Servicio</button>
-        <button type="button" class="btn btn-danger mt-3 w-100 text-light" *ngIf="modo === 'modificar'"
-            (click)="modificarServicio()">Modificar</button>
-        <button type="button" class="btn btn-danger mt-3 w-100 text-light" *ngIf="modo === 'eliminar'"
-            (click)="eliminarPorNombre()">Eliminar</button>    
-        
-
+        <div class="ik-af-pie">
+            <button type="button" class="btn btn-primary" *ngIf="modo === 'registrar'" (click)="nuevoServicio()">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> Crear servicio
+            </button>
+            <button type="button" class="btn btn-primary" *ngIf="modo === 'modificar'" (click)="modificarServicio()">
+                <i class="bi bi-check-lg" aria-hidden="true"></i> Guardar cambios
+            </button>
+            <button type="button" class="btn btn-danger" *ngIf="modo === 'eliminar'" (click)="eliminarPorNombre()">
+                <i class="bi bi-trash3" aria-hidden="true"></i> Eliminar servicio
+            </button>
+        </div>
     </form>
 
 </div>

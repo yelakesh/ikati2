@@ -1,22 +1,10 @@
-<div class="mb-3">
-    <div class="card shadow">
-        <div class="card-body">
-            <div class="d-flex justify-content-between">
-                <h4 class="card-title mb-4">Mi Dirección de Envío</h4>
-                <button class="btn btn-link" routerLink="/editdireccion" >Editar</button>
-            </div>
-            
-            <hr style="color: #F4B860; ">
-            
-            <div class="d-flex flex-column align-items-start mt-2">
-                <p class="card-text fw-bold me-3 m-0">Dirección: </p>
-                <p class="card-text mb-4">{{usuario.direccion}}</p>
-            </div>
-            <div class="d-flex flex-column align-items-start mt-0">
-                <p class="card-text fw-bold me-3 m-0">Código Postal: </p>
-                <p class="card-text">{{usuario.cp}} </p>
-            </div>
-           
-        </div>
-    </div>
-</div>
+<section class="ik-panel">
+  <div class="ik-panel-cabecera">
+    <h2 class="ik-panel-titulo"><i class="bi bi-house" aria-hidden="true"></i>Dirección de envío</h2>
+    <a class="ik-panel-editar" routerLink="/editdireccion"><i class="bi bi-pencil" aria-hidden="true"></i>Editar</a>
+  </div>
+  <dl class="ik-datos">
+    <div class="ik-datos-ancho"><dt>Dirección</dt><dd>{{usuario.direccion}}</dd></div>
+    <div><dt>Código postal</dt><dd>{{usuario.cp}}</dd></div>
+  </dl>
+</section>

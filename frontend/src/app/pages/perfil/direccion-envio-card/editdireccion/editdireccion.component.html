@@ -1,15 +1,14 @@
 <app-header />
 
-<div class=" d-flex justify-content-start align-items-center mt-2 ms-5 py-2">
-    <img class="" style="height: 20px;" src="imagenes/recursos/flechaizq.png" alt="Volver">
-    <button class="btn btn-link text-decoration-none" routerLink="/perfil">Volver a Mi Perfil</button>
+<div class="container ik-volver-barra">
+    <a class="ik-volver" routerLink="/perfil"><i class="bi bi-arrow-left" aria-hidden="true"></i>Volver a mi perfil</a>
 </div>
 
-<div class="container d-flex justify-content-center min-vh-40">
-    <div class="col-12 col-md-8 col-lg-6">
-        <div class=" border-0">
-            <div class="card-body p-5">
-                <h3 class="text-center text-primary mb-4 fw-bold">Modifica tu dirección de envío</h3>
+<div class="container ik-edicion">
+    <div class="ik-edicion-ancho">
+        <div class="ik-panel">
+            <div class="ik-edicion-cuerpo">
+                <h1 class="ik-edicion-titulo">Modifica tu dirección de envío</h1>
                 <form #miFormulario="ngForm" (ngSubmit)="modificar()">
 
                     <!-- Usuario -->
@@ -60,22 +59,22 @@
                     <!-- Código Postal-->
                     <div class="mb-3">
                         <label class="form-label fw-bold" for="cp">Código Postal</label>
-                        <input class="form-control" type="text" name="cp" [(ngModel)]="usuario.cp">
+                        <input class="form-control" type="text" id="cp" name="cp" autocomplete="postal-code" [(ngModel)]="usuario.cp">
                     </div>
                     <!-- Dirección-->
                     <div class="mb-3">
                         <label class="form-label fw-bold" for="direccion">Dirección</label>
-                        <input class="form-control" type="text" name="direccion" [(ngModel)]="usuario.direccion">
+                        <input class="form-control" type="text" id="direccion" name="direccion" autocomplete="street-address" [(ngModel)]="usuario.direccion">
                     </div>
                     <!-- Botón -->
                     <div class="d-flex justify-content-center mt-4">
-                        <button type="submit" class="btn btn-primary px-5 py-2 fw-bold shadow" [hidden]="modificado">
+                        <button type="submit" class="btn btn-primary ik-edicion-boton" [hidden]="modificado">
                             Guardar cambios
                         </button>
                     </div>
 
                     <div *ngIf="modificado" class="d-flex flex-column">
-                        <p class="alert alert-success text-primary text-center mt-2" style="font-size: larger;">¡Has
+                        <p class="alert alert-success text-center mt-3 mb-2">¡Has
                             modificado tus datos con éxito!</p>
                         <button class="btn btn-link" routerLink="/perfil">Vuelve a tu perfil</button>
                     </div>

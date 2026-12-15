@@ -1,55 +1,37 @@
-<div class="mb-3">
-    <div class="card shadow">
-      <div class="card-body">
-        <div class="d-flex justify-content-between">
-          <h4 class="card-title mb-4">Mis compras</h4>
-        </div>
-  
-        <hr style="color: #F4B860; ">
-  
-        <div class="d-flex flex-column align-items-start mt-2 gap-4 w-100">
-          <div class="card shadow w-100" *ngFor="let item of compras">
-            <div class="card-body">
-
-                <div class="mb-3">
-                <p class="mb-1"><strong>Fecha:</strong> {{ item.compra.fecha | date:'mediumDate' }}</p>
-                <p class="mb-1"><strong>Importe:</strong> {{ item.compra.importe | currency:'EUR' }}</p>
-                <p class="mb-1" *ngIf="item.compra.id_cupon"><strong>Cupón:</strong> #{{ item.compra.id_cupon }}</p>
-              </div>
-  
-              <hr>
-  
-              <div class="mt-3" *ngFor="let producto of item.compra.productos" class="d-flex mb-4 gap-3">
-                <div style="min-width: 100px;">
-                  <img
-                    [src]="'https://ikati-back.onrender.com/imagenesProductos/' + producto.producto.imagenes[0]?.nombre"
-                    class="img-fluid rounded"
-                    alt="{{ producto.producto.producto.nombre }}"
-                    style="max-width: 100px;"
-                  />
-                </div>
-  
-                <div>
-                  <h6 class="mb-1">{{ producto.producto.producto.nombre }}</h6>
-                  <small class="text-muted">
-                    {{ producto.producto.marca.nombre }} - {{ producto.producto.tipo_producto.tipo }}
-                  </small>
-  
-                  <div class="mt-2 ms-2" *ngFor="let variante of producto.variantes">
-                    <p class="mb-1">
-                      <strong>Variante:</strong> {{ variante.valor_variacion }} |
-                      <strong>Cantidad:</strong> {{ variante.cantidad }} |
-                      <strong>Precio:</strong> {{ variante.precio | currency:'EUR' }}
-                    </p>
-                  </div>
-                </div>
-              </div>
-  
-            </div>
-          </div>
-        </div>
-  
-      </div>
-    </div>
+<section class="ik-panel ik-pedidos">
+  <div class="ik-panel-cabecera">
+    <h2 class="ik-panel-titulo"><i class="bi bi-bag" aria-hidden="true"></i>Mis compras</h2>
+    <span class="ik-panel-contador" *ngIf="compras?.length">{{ compras.length }} {{ compras.length == 1 ? 'pedido' : 'pedidos' }}</span>
   </div>
-  
+
+  <div class="ik-pedidos-vacio" *ngIf="!compras?.length">
+    <i class="bi bi-bag-heart" aria-hidden="true"></i>
+    <p>Todavía no has hecho ningún pedido.</p>
+  </div>
+
+  <ol class="ik-pedidos-lista" *ngIf="compras?.length">
+    <li class="ik-pedido" *ngFor="let item of compras">
+      <div class="ik-pedido-cabecera">
+        <div>
+          <span class="ik-pedido-fecha">{{ item.compra.fecha | date:'d/M/yyyy' }}</span>
+          <span class="ik-pedido-cupon" *ngIf="item.compra.id_cupon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i>Cupón aplicado</span>
+        </div>
+        <span class="ik-pedido-importe">{{ item.compra.importe | number:'1.2-2' }} €</span>
+      </div>
+
+      <ul class="ik-pedido-productos" *ngIf="item.compra.productos?.length">
+        <li *ngFor="let producto of item.compra.productos">
+          <img [src]="'https://ikati-back.onrender.com/imagenesProductos/' + producto.producto.imagenes[0]?.nombre"
+            alt="" loading="lazy" />
+          <div class="ik-pedido-info">
+            <span class="ik-pedido-nombre">{{ producto.producto.producto.nombre }}</span>
+            <span class="ik-pedido-meta">{{ producto.producto.marca.nombre }} · {{ producto.producto.tipo_producto.tipo }}</span>
+            <span class="ik-pedido-meta" *ngFor="let variante of producto.variantes">
+              {{ variante.valor_variacion }} × {{ variante.cantidad }} · {{ variante.precio | number:'1.2-2' }} €
+            </span>
+          </div>
+        </li>
+      </ul>
+    </li>
+  </ol>
+</section>

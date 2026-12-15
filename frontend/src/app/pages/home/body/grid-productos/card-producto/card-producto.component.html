@@ -1,57 +1,29 @@
-<div class="card w-100 h-100 shadow custom-card">
+<article class="ik-chapa ik-producto">
 
-  <a [routerLink]="['/pagina-producto', producto.producto.id_producto]">
+  <a class="text-decoration-none d-flex flex-column h-100" [routerLink]="['/pagina-producto', producto.producto.id_producto]">
 
-    <div class="alert custom-card py-2 rounded-pill shadow" *ngIf="descuento!=1" style="
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background-color: rgb(234, 17, 17);
-      color: rgb(255, 255, 255);
-      font-size: 0.9rem;
-      
-      
-      z-index: 2;">
-      {{(darFormatoDescuento(producto.producto.descuento))}}
+    <div class="ik-foto">
+      <span class="ik-sello" *ngIf="descuento!=1">{{(darFormatoDescuento(producto.producto.descuento))}}</span>
+      <img [src]="'https://ikati-back.onrender.com/imagenesProductos/' + producto.imagenes[0].nombre"
+        [alt]="producto.producto.nombre" loading="lazy" />
     </div>
 
-    <img [src]="'https://ikati-back.onrender.com/imagenesProductos/' + producto.imagenes[0].nombre" class="card-img-top"
-      [alt]="producto.nombre" />
-  </a>
-  <div class="card-body">
-    <span class="badge text-bg-danger">{{ producto.marca.nombre }}</span>
-    <p class="card-title mt-2">{{ producto.producto.nombre }}</p>
+    <div class="ik-cuerpo">
+      <span class="badge text-bg-danger ik-marca">{{ producto.marca.nombre }}</span>
+      <p class="ik-nombre">{{ producto.producto.nombre }}</p>
 
-  </div>
-  <ul class="list-group list-group-flush border-0">
-
-    <div class="d-flex flex-column gap-0">
-      <li *ngIf="precioMin!= precioMax" class="list-group-item border-0 fw-bold py-0 text-success"
-        style="font-size: smaller;">{{producto.variantes.length}} opciones disponibles
-      </li>
-
-      <li *ngIf="precioMin!= precioMax; else ProductoUnico" class="list-group-item border-0 fw-bold">{{ precioMin }}€ -
-        {{ precioMax }}€
-      </li>
-    </div>
-
-    <ng-template #ProductoUnico>
-      
-      <li *ngIf="precioMin== precioMax" class="list-group-item fw-bold border-0">{{ precioMin}}€</li>
-    </ng-template>
-
-    <li class="list-group-item">
-
-      <p>Valoración(<span class="fw-bold">{{producto.producto.valoracion}}</span>)</p>
-      <div style="width: 40%;" [style.clip-path]="'inset(0 '+valoracion+'% 0 0)'">
-        <img src="imagenes/recursos/huellaPerroAzul.png" style="width: 20%; display: inline-block ;"alt="huellaPerroAzul" />
-        <img src="imagenes/recursos/huellaPerroAzul.png" style="width: 20%; display: inline-block;" alt="huellaPerroAzul"/>
-        <img src="imagenes/recursos/huellaPerroAzul.png" style="width: 20%; display: inline-block;" alt="huellaPerroAzul"/>
-        <img src="imagenes/recursos/huellaPerroAzul.png" style="width: 20%; display: inline-block;" alt="huellaPerroAzul"/>
-        <img src="imagenes/recursos/huellaPerroAzul.png" style="width: 20%; display: inline-block;" alt="huellaPerroAzul"/>
-
+      <div class="ik-valoracion">
+        <span class="ik-estrellas" aria-hidden="true" [style.--v]="(producto.producto.valoracion / 5 * 100) + '%'">★★★★★</span>
+        <span class="ik-nota">{{producto.producto.valoracion}}<small>/5</small></span>
       </div>
-    </li>
-  </ul>
 
-</div>
+      <span class="ik-opciones" *ngIf="precioMin!= precioMax">{{producto.variantes.length}} opciones disponibles</span>
+
+      <div class="ik-precio ik-rango" *ngIf="precioMin!= precioMax; else ProductoUnico">{{ precioMin }}€ - {{ precioMax }}€</div>
+      <ng-template #ProductoUnico>
+        <div class="ik-precio">{{ precioMin }}€</div>
+      </ng-template>
+    </div>
+
+  </a>
+</article>

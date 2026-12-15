@@ -1,209 +1,131 @@
 <app-header />
 
+<div class="container ik-ficha">
+    <div class="row g-4 g-lg-5 align-items-start">
 
-<div class="container my-5">
-    <div class="row g-4 align-items-start">
+        <div class="col-lg-7">
 
-        <div class="col-md-7">
-
-            <h3 class="mb-4 text-center">{{producto?.nombre}}</h3>
+            <h1 class="ik-ficha-titulo">{{producto?.nombre}}</h1>
 
             <!-- Carrusel de fotos -->
-            <div id="carouselProducto" class="carousel slide mb-4" style="max-width: 100%; margin: 0 auto;"
-                data-bs-ride="carousel">
+            <div id="carouselProducto" class="carousel slide ik-visor" data-bs-ride="carousel">
                 <div class="carousel-inner">
                     <div *ngFor="let imagen of imagenes; let i = index" class="carousel-item" [class.active]="i===0">
                         <img class="d-block w-100 h-100 imagen-carrusel"
                             [src]="'https://ikati-back.onrender.com/imagenesProductos/' + imagen?.nombre"
-                            [alt]="'Imagen ' + (i+1)" style="object-fit: contain; background: #f8f9fa;">
+                            [alt]="'Imagen ' + (i+1)" style="object-fit: contain;">
                     </div>
                 </div>
-                <div *ngIf="imagenes.length-1>=1">
+                <div *ngIf="(imagenes?.length ?? 0) > 1">
                     <button class="carousel-control-prev" type="button" data-bs-target="#carouselProducto"
-                        data-bs-slide="prev">
+                        data-bs-slide="prev" aria-label="Foto anterior">
                         <span class="carousel-control-prev-icon"></span>
                     </button>
                     <button class="carousel-control-next" type="button" data-bs-target="#carouselProducto"
-                        data-bs-slide="next">
+                        data-bs-slide="next" aria-label="Foto siguiente">
                         <span class="carousel-control-next-icon"></span>
                     </button>
                 </div>
             </div>
 
-
-            <div class="d-flex flex-column align-items-center mb-4">
-
-                <div>
-                    <span class="fw-bold">Valoración ({{producto.valoracion}})</span>
-                    <div class="mb-3" style="width: 20%;" [style.clip-path]="'inset(0 '+valoracion+'% 0 0)'">
-                        <img src="imagenes/recursos/huellaPerroAzul.png" style="width: 20%; display: inline-block ;"
-                            alt="huellaPerroAzul" />
-                        <img src="imagenes/recursos/huellaPerroAzul.png" style="width: 20%; display: inline-block;"
-                            alt="huellaPerroAzul" />
-                        <img src="imagenes/recursos/huellaPerroAzul.png" style="width: 20%; display: inline-block;"
-                            alt="huellaPerroAzul" />
-                        <img src="imagenes/recursos/huellaPerroAzul.png" style="width: 20%; display: inline-block;"
-                            alt="huellaPerroAzul" />
-                        <img src="imagenes/recursos/huellaPerroAzul.png" style="width: 20%; display: inline-block;"
-                            alt="huellaPerroAzul" />
-
-                    </div>
-
-                    <p class="descripcion-corta" [innerHTML]="producto.descripcion">{{producto.descripcion}}</p>
-                    <a href="#descrip" class="btn btn-link p-0 " (click)="scrollToDescripcion($event); ">
-                        Continuar
-                    </a>
+            <div class="mt-4">
+                <div class="ik-valoracion mb-3">
+                    <span class="ik-estrellas ik-estrellas-grandes" aria-hidden="true" [style.--v]="((producto?.valoracion || 0) / 5 * 100) + '%'">★★★★★</span>
+                    <span class="ik-nota">{{producto?.valoracion}}<small>/5</small></span>
                 </div>
 
-
+                <p class="descripcion-corta" [innerHTML]="producto?.descripcion">{{producto?.descripcion}}</p>
+                <a href="#descrip" class="btn btn-link p-0" (click)="scrollToDescripcion($event); ">
+                    Continuar leyendo
+                </a>
             </div>
         </div>
 
 
-        <div class="col-md-5">
-            <form>
+        <div class="col-lg-5">
+            <form class="ik-compra">
 
-                <div class="card shadow">
-                    <div class="card-header bg-warning text-black">
-                        <h5 class="fw-bold">CUPONES JUNIO 2025</h5>
+                <div class="ik-chapa ik-panel-compra">
+
+                    <div *ngIf="variantes?.length > 1" class="mb-4">
+                        <label for="selectOpciones" class="form-label">Escoge producto ({{variantes?.length}} opciones)</label>
+                        <select class="form-select" id="selectOpciones" (change)="cambiarPrecio()">
+                            <option *ngFor="let item of variantes; let i = index" value="{{i}}">
+                                {{item?.valor_variacion}}
+                            </option>
+                        </select>
                     </div>
-                    <div class="card-body">
+                    <div *ngIf="variantes?.length == 1" class="d-flex align-items-baseline gap-3 mb-4">
+                        <span class="form-label mb-0">Formato</span>
+                        <strong>{{varianteSeleccionada}}</strong>
+                    </div>
 
-                        <div class="d-flex justify-content-around mb-3">
-                            <button class="btn btn-secondary fw-bold me-2" type="button" (click)="toggleVerano()">
-                                -25% VERANO25
+                    <div *ngIf="producto?.descuento!=0; else soloPrecio" class="mb-3">
+                        <div class="small text-body-secondary">Precio anterior: <s>{{precio}}</s></div>
+                        <div class="d-flex flex-wrap align-items-center gap-3">
+                            <span class="ik-precio-grande ik-precio-oferta">{{precioConDto}}€</span>
+                            <span class="ik-sello ik-sello-quieto">Dto. {{(descuento)}}</span>
+                        </div>
+                    </div>
+                    <ng-template #soloPrecio>
+                        <div class="mb-3"><span class="ik-precio-grande">{{precio}}€</span></div>
+                    </ng-template>
+
+                    <div *ngIf="puedeComprar">
+                        <p *ngIf="stock<=5; else Enstock" class="ik-stock" [ngClass]="{'ik-stock-bajo': stock<=2}">
+                            ¡Quedan {{stock}} {{stock==1? "unidad" : "unidades"}}!
+                        </p>
+                        <ng-template #Enstock>
+                            <p class="ik-stock ik-stock-ok">En stock</p>
+                        </ng-template>
+
+                        <div class="ik-cantidad">
+                            <button type="button" class="ik-paso" (click)="restarUno()" aria-label="Quitar una unidad">
+                                <i class="bi bi-dash-lg" aria-hidden="true"></i>
                             </button>
-                            <button class="btn btn-secondary fw-bold" type="button" (click)="toggleVacaciones()">
-                                -10€ VACACIONES10
+                            <input type="number" class="form-control input-cantidad text-center" id="cantidad"
+                                name="cantidad" [(ngModel)]="unidades" readonly aria-label="Cantidad">
+                            <button type="button" class="ik-paso" (click)="sumarUno()" aria-label="Añadir una unidad"
+                                [style.visibility]="unidades == stock ? 'hidden' : 'visible'">
+                                <i class="bi bi-plus-lg" aria-hidden="true"></i>
                             </button>
                         </div>
+                        <button type="submit" class="ik-btn-lima ik-btn-cesta mt-4" (click)="aLaCesta()"
+                            [disabled]="rolUsuario=='admin'" id="liveToastBtn">Añadir a la cesta</button>
+                    </div>
 
-
-                        <div class="row">
-                            <!-- Columna izquierda: Verano -->
-                            <div class="col-md-6 d-flex justify-content-start">
-                                <div *ngIf="showVerano" class="w-100">
-                                    <div class="card card-body" style="font-size: small;">
-                                        25% de descuento en todas tus compras, válido hasta el 30/06/2025.
-                                        La promoción se aplicará en el carrito introduciendo el código de cupón:
-                                        <strong>VERANO25</strong>
-                                        <button class="btn btn-sm btn-secondary ms-2 py-0"
-                                            style="max-width: 50px;" (click)="copiarAlPortapapeles('VERANO25')"
-                                            title="Copiar código">
-                                            <i class="bi bi-clipboard"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Columna derecha: Vacaciones -->
-                            <div class="col-md-6 d-flex justify-content-end">
-                                <div *ngIf="showVacaciones" class="w-100">
-                                    <div class="card card-body" style="font-size: small;">
-                                        10€ de descuento en compras superiores a 50€, válido hasta el 30/06/2025.
-                                        La promoción se aplicará en el carrito introduciendo el código de cupón:
-                                        <strong>VACACIONES10</strong>
-                                        <button class="btn btn-sm btn-secondary ms-2 py-0"
-                                            style="max-width: 50px;" (click)="copiarAlPortapapeles('VACACIONES10')"
-                                            title="Copiar código">
-                                            <i class="bi bi-clipboard"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
+                    <div *ngIf="stock==0">
+                        <p class="ik-agotado">¡Producto agotado!</p>
+                        <button class="btn btn-primary" [disabled]="rolUsuario=='admin'" (click)="avisarStock()">
+                            Avísame cuando haya stock
+                        </button>
                     </div>
                 </div>
 
+                <div class="ik-cupones mt-4">
+                    <h5>Cupones junio 2025</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-secondary" type="button" (click)="toggleVerano()">-25% VERANO25</button>
+                        <button class="btn btn-secondary" type="button" (click)="toggleVacaciones()">-10€ VACACIONES10</button>
+                    </div>
 
-                <div class="card shadow p-3 mt-5">
-                    <div class="card-body">
-                        <div *ngIf="variantes.length > 1" class="mb-4 w-100 d-flex flex-column align-items-start">
-                            <label for="selectOpciones" class="form-label fw-bold" style="font-size: small;">Escoge
-                                producto ({{variantes.length}} opciones)</label>
-                            <select class="form-select" style="width: 90%;" id="selectOpciones"
-                                (change)="cambiarPrecio()">
-                                <option *ngFor="let item of variantes; let i = index" value="{{i}}">
-                                    {{item?.valor_variacion}}
-                                </option>
-                            </select>
-                        </div>
-                        <div *ngIf="variantes.length == 1"
-                            class="d-flex flex-row align-items-baseline justify-content-start mb-4 gap-3">
-                            <label>Formato Producto</label>
-                            <label class="fw-bold" style="font-size: small;">{{varianteSeleccionada}}</label>
-                        </div>
-                        <div *ngIf="producto.descuento!=0; else soloPrecio"
-                            class="d-flex flex-column align-items-start">
-                            <div class="mb-1">
-                                <label style="font-size: small;">Precio anterior: <span
-                                        style="text-decoration: line-through;">{{precio}}</span></label>
-
-                            </div>
-                            <div class="d-flex flex-row gap-4 align-items-baseline">
-                                <label class=" alert shadow fw-bold fs-2 text-white py-1"
-                                    style="color: rgb(246, 57, 57); background-color: rgb(227, 17, 17);">{{precioConDto}}€</label>
-                                <div class="alert alert-dark custom-card py-0">
-                                    <label class="text-primary" style="font-size:larger; font-weight: bold;">Dto. <span
-                                            class="text-danger">{{(descuento)}}</span> </label>
-                                </div>
-                            </div>
-                        </div>
-                        <ng-template #soloPrecio>
-                            <label class=" alert shadow fw-bold fs-2 text-white py-1"
-                                style="color: rgb(246, 57, 57); background-color: #2C6E7F;">{{precio}}€</label>
-                        </ng-template>
-                        <div class="mb-3 d-flex align-items-center mt-4">
-                            <div *ngIf="puedeComprar">
-                                <div class="d-flex flex-row align-items-baseline gap-1">
-                                    <p *ngIf="stock<=5; else Enstock" [ngClass]="{
-                                        'text-danger': stock<=2, 'text-warning': stock>2}" style="font-size: small;">
-                                        ¡Quedan {{stock}} {{stock==1? "unidad" : "unidades"}}!
-
-
-                                    </p>
-                                    <ng-template #Enstock>
-                                        <p class="text-primary ms-4" style="font-size:medium;">En stock
-                                        </p>
-                                    </ng-template>
-                                </div>
-
-                                <div class="d-flex flex-column gap-4 align-items-center">
-
-                                    <div class="d-flex flex-row align-items-center me-5 ">
-                                        <img src="imagenes/recursos/signoMenos2.png" class="py-0"
-                                            style="width: 25px; cursor: pointer;" draggable="false"
-                                            (click)="restarUno()" alt="menos">
-                                        <input type="number" class="form-control me-2 ms-2 input-cantidad text-center"
-                                            style="width: 50px;" id="cantidad" name="cantidad" [(ngModel)]="unidades"
-                                            readonly>
-                                        <img src="imagenes/recursos/signoMas2.png" class="py-0"
-                                            style="width: 25px; cursor: pointer;" draggable="false" (click)="sumarUno()"
-                                            alt="mas" [style.visibility]="unidades == stock ? 'hidden' : 'visible'">
-                                    </div>
-
-                                </div>
-                                <button type="submit" class="btn btn-danger text-white fw-bold mt-3"
-                                    (click)="aLaCesta()" [disabled]="rolUsuario=='admin'" id="liveToastBtn">Añadir a la
-                                    cesta</button>
-
-                            </div>
-
-
-
-
-                            <div *ngIf="stock==0" class="d-flex flex-column align-items-baseline"
-                                style="font-size: small;">
-                                <p class="fw-bold fs-4">¡Producto Agotado!</p>
-                                <button class="btn btn-warning py-2 shadow" style="font-size:medium;"
-                                    [disabled]="rolUsuario=='admin'" (click)="avisarStock()">Avísame cuando
-                                    haya
-                                    stock</button>
-                            </div>
-
-
-
-                        </div>
+                    <div *ngIf="showVerano" class="ik-cupon-detalle">
+                        25% de descuento en todas tus compras, válido hasta el 30/06/2025.
+                        La promoción se aplicará en el carrito introduciendo el código de cupón:
+                        <strong>VERANO25</strong>
+                        <button class="btn btn-sm btn-primary ms-2 py-0" type="button"
+                            (click)="copiarAlPortapapeles('VERANO25')" title="Copiar código" aria-label="Copiar código VERANO25">
+                            <i class="bi bi-clipboard"></i>
+                        </button>
+                    </div>
+                    <div *ngIf="showVacaciones" class="ik-cupon-detalle">
+                        10€ de descuento en compras superiores a 50€, válido hasta el 30/06/2025.
+                        La promoción se aplicará en el carrito introduciendo el código de cupón:
+                        <strong>VACACIONES10</strong>
+                        <button class="btn btn-sm btn-primary ms-2 py-0" type="button"
+                            (click)="copiarAlPortapapeles('VACACIONES10')" title="Copiar código" aria-label="Copiar código VACACIONES10">
+                            <i class="bi bi-clipboard"></i>
+                        </button>
                     </div>
                 </div>
             </form>
@@ -213,15 +135,15 @@
 
     <div class="row mt-5" id="descrip">
         <div class="col-12">
-            <ul class="nav nav-tabs" id="productTab" role="tablist">
+            <ul class="nav nav-tabs ik-pestanas" id="productTab" role="tablist">
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link active bg-warning text-light" id="descripcion-tab" data-bs-toggle="tab"
+                    <button class="nav-link active" id="descripcion-tab" data-bs-toggle="tab"
                         data-bs-target="#descripcion" type="button" role="tab">Descripción</button>
                 </li>
             </ul>
-            <div class="tab-content p-3 border border-top-0 bg-white" id="productTabContent">
+            <div class="tab-content ik-descripcion" id="productTabContent">
                 <div class="tab-pane fade show active" id="descripcion" role="tabpanel">
-                    <p class="text-primary" [innerHTML]="producto.descripcion">{{producto.descripcion}}</p>
+                    <div [innerHTML]="producto?.descripcion">{{producto?.descripcion}}</div>
                 </div>
             </div>
         </div>

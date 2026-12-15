@@ -1,45 +1,66 @@
-<div class="container mt-5 py-3">
-  <div class="d-flex flex-column flex-md-row gap-3 gap-md-5 justify-content-center align-items-center">
-    <img src="imagenes/logo/bannerofertas.png"
-         class="img-fluid"
-         style="max-height: 350px; object-fit: contain; cursor: pointer;"
-         alt="ImagenOfertas"
-         [routerLink]="['/home','ofertas']" >
-    <img src="imagenes/logo/cuponvacaciones10.png"
-         class="img-fluid"
-         style="max-height: 350px; object-fit: contain;"
-         alt="ImagenCuponvacas">
-  </div>
-</div>
-  <!-- <div id="alimento" class="carousel slide me-5" data-bs-ride="carousel" data-bs-interval="3000" style="width:400px;">
-    <div class="carousel-inner">
-      <div class="carousel-item active">
-        <img src="imagenes/logo/banner4.png" class="d-block w-100 img-fluid" alt="ImagenBanner2" width="300px">
-      </div>
-      <div class="carousel-item">
-        <img src="imagenes/logo/bannergato.png" class="d-block w-100 img-fluid" alt="ImagenBanner3" width="300px">
-      </div>
-      <div class="carousel-item">
-        <img src="imagenes/logo/bannerroedores.png" class="d-block w-100 img-fluid" alt="ImagenBanner4" height="300px">
+<!-- PORTADA -->
+<section class="ik-hero" *ngIf="esPortada" aria-labelledby="ik-titular">
+  <div class="container ik-wrap">
+    <div>
+      <h1 id="ik-titular">Cada <em>uno</em> con su chapa</h1>
+      <p class="ik-lema">Pienso, juguetes y cuidados para perros, gatos, pájaros y roedores. Elige el tuyo y cuélgalo en la cesta.</p>
+      <div class="ik-acciones">
+        <a class="ik-btn-lima" href="#grid-productos">Ver la colección</a>
+        <a class="ik-btn-linea" [routerLink]="['/home','ofertas']">Ofertas</a>
       </div>
     </div>
-    <button class="carousel-control-prev" type="button" data-bs-target="#alimento" data-bs-slide="prev">
-      <span class="carousel-control-prev-icon"></span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#alimento" data-bs-slide="next">
-      <span class="carousel-control-next-icon"></span>
-    </button>
-  </div> -->
 
+    <div class="ik-colgante" aria-label="Productos destacados">
+      <a class="ik-chapa" [routerLink]="['/pagina-producto', 102]">
+        <img src="imagenes/portada/pienso.jpg" alt="Royal Canin Maxi Adult">
+        <small>Perros</small>
+        <b>Royal Canin Maxi Adult pienso</b>
+        <span class="ik-grabado">Ver chapa</span>
+      </a>
+      <a class="ik-chapa" [routerLink]="['/pagina-producto', 105]">
+        <img src="imagenes/portada/kong.jpg" alt="KONG AirDog Squeakair">
+        <small>Juguetes</small>
+        <b>KONG AirDog Squeakair pelotas</b>
+        <span class="ik-grabado">Ver chapa</span>
+      </a>
+      <a class="ik-chapa" [routerLink]="['/pagina-producto', 104]">
+        <img src="imagenes/portada/gato.jpg" alt="Juguete Wild Mouse">
+        <small>Gatos</small>
+        <b>Wild Mouse con sonido y LED</b>
+        <span class="ik-grabado">Ver chapa</span>
+      </a>
+    </div>
+  </div>
+</section>
 
-<div class="d-flex flex-row justify-content-center mt-3">
-  <h5 class=" alert alert-primary text-center px-2">¡Tu mejor amigo merece lo mejor! Descubre nuestra gama de productos.</h5>
+<div class="ik-pie-datos" *ngIf="esPortada">
+  <div class="container ik-wrap">
+    <span><strong>Pago</strong> con PayPal</span>
+    <span><strong>Cupones</strong> VERANO25 · VACACIONES10</span>
+    <span><strong>Aviso</strong> de reposición de stock</span>
+    <span><strong>Servicios</strong> veterinarios y peluquerías en el mapa</span>
+  </div>
 </div>
 
-
-
-
-<div class="d-flex justify-content-center flex-column mt-5">
+<div class="container" *ngIf="esPortada">
+  <div class="ik-titulo-seccion mt-5">
+    <h2>¿Para quién es?</h2>
+  </div>
   <app-selector-animal />
+
+  <div class="ik-franja">
+    <a class="ik-oferta" [routerLink]="['/home','ofertas']">
+      <img class="ik-oferta-foto" src="imagenes/fotos/ofertas.jpg" alt="" loading="lazy">
+      <h3>Ofertas</h3>
+      <span class="btn btn-dark align-self-start mt-3">Ver ofertas</span>
+    </a>
+    <div class="ik-cupon">
+      <h3>-10€ en compras de más de 50€</h3>
+      <span class="ik-codigo">VACACIONES10</span>
+    </div>
+  </div>
+</div>
+
+<div class="container pb-4" id="catalogo" [class.pt-5]="!esPortada">
   <app-grid-productos></app-grid-productos>
 </div>
