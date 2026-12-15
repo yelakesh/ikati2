@@ -1,6 +1,7 @@
 const UsuarioModel = require('../models/usuario.model');
 const ProductoModel = require('../models/producto.model');
 const ProductoController  = require('./productos.controller')
+const { campoDuplicado } = require('../errores');
 const { signToken, textoNoVacio } = require('../auth')
 
 
@@ -108,20 +109,21 @@ async function registrarController(req, res) {
       usuario: {},
     });
   } catch (err) {
-    if (err.code === "ER_DUP_ENTRY") {
-      if (err.sqlMessage.includes("email")) {
+    const dup = campoDuplicado(err);
+    if (dup) {
+      if (dup.includes("email")) {
         return res
-          .status(401)
+          .status(409)
           .json({ ok: false, mensaje: "Email ya registrado", usuario: {} });
       }
-      if (err.sqlMessage.includes("usuario")) {
+      if (dup.includes("usuario")) {
         return res
-          .status(401)
+          .status(409)
           .json({ ok: false, mensaje: "Usuario ya registrado", usuario: {} });
       }
-      if (err.sqlMessage.includes("telefono")) {
+      if (dup.includes("telefono")) {
         return res
-          .status(401)
+          .status(409)
           .json({ ok: false, mensaje: "Teléfono ya registrado", usuario: {} });
       }
     }
@@ -136,7 +138,7 @@ async function eliminarPorUsuarioController(req, res) {
   const objUsuario = req.body;
   try {
     const resultado = await UsuarioModel.eliminarPorUsuario(objUsuario.usuario);
-    if (resultado.affectedRows == 0) {
+    if (resultado.length === 0) {
       return res
         .status(404)
         .json({ ok: true, mensaje: "Usuario no encontrado", usuario: {} });
@@ -148,10 +150,10 @@ async function eliminarPorUsuarioController(req, res) {
       usuario: {},
     });
   } catch (err) {
-    console.log(resultado);
+    console.error("Error al eliminar el usuario:", err);
     res
       .status(500)
-      .json({ ok: true, mensaje: "Error en el servidor", usuario: {} });
+      .json({ ok: false, mensaje: "Error en el servidor", usuario: {} });
   }
 }
 
@@ -163,7 +165,7 @@ async function modificarPorUsuarioController(req, res) {
       : { ...req.body, usuario: req.auth.usuario, contrasena: null };
   try {
     const resultado = await UsuarioModel.modificarPorUsuario(objUsuario);
-    if (resultado.affectedRows == 0) {
+    if (resultado.length === 0) {
       return res
         .status(404)
         .json({ ok: false, mensaje: "Usuario no encontrado", usuario: {} });
@@ -174,10 +176,16 @@ async function modificarPorUsuarioController(req, res) {
       usuario: {},
     });
   } catch (err) {
-    if (err.code === "ER_DUP_ENTRY") {
+    const dup = campoDuplicado(err);
+    if (dup && dup.includes("email")) {
       return res
-        .status(401)
+        .status(409)
         .json({ ok: false, mensaje: "Email ya registrado", usuario: {} });
+    }
+    if (dup && dup.includes("telefono")) {
+      return res
+        .status(409)
+        .json({ ok: false, mensaje: "Teléfono ya registrado", usuario: {} });
     }
     console.error("Error en la modificación del usuario:", err);
     res

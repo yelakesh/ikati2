@@ -1,5 +1,6 @@
 const adminModel = require('../models/admin.model');
 const { signToken, textoNoVacio } = require('../auth');
+const { campoDuplicado } = require('../errores');
 
 
 
@@ -64,13 +65,9 @@ async function crearAdminController(req, res) {
     res.json({ ok: true, mensaje: 'Se ha realizado el registro con éxito', admin: {} });
 
   } catch (err) {
-    if (err.code === 'ER_DUP_ENTRY') {
-      
-      if (err.sqlMessage.includes("admin")) {
-        return res.status(401).json({ ok: false, mensaje: 'admin ya registrado', admin: {} })
-      }
-     
-      
+    const dup = campoDuplicado(err);
+    if (dup && dup.includes('usuario')) {
+      return res.status(409).json({ ok: false, mensaje: 'Admin ya registrado', admin: {} });
     }
     console.error('Error en el registro del admin:', err);
     res.status(500).json({ ok: false, mensaje: 'Error del servidor', admin: {} });
@@ -82,15 +79,15 @@ async function eliminarAdminController(req, res) {
   const objAdmin = req.body
   try {
     const resultado = await adminModel.eliminarAdmin(objAdmin.usuario);
-    if (resultado.affectedRows == 0) {
+    if (resultado.length === 0) {
       return res.status(404).json({ ok: true, mensaje: 'Admin no encontrado', admin: {} })
     }
 
     res.json({ ok: true, mensaje: 'El admin se ha eliminado con éxito', admin: {} })
 
   } catch (err) {
-    console.log(resultado)
-    res.status(500).json({ ok: true, mensaje: 'Error en el servidor', admin: {} })
+    console.error('Error al eliminar el admin:', err)
+    res.status(500).json({ ok: false, mensaje: 'Error en el servidor', admin: {} })
   }
 }
 

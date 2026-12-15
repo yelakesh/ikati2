@@ -26,7 +26,7 @@ export class MarcaService {
   modificar(formData: object): Observable<any> {
     return this.http.post(this.apiUrl + '/modificar', formData);
   }
-  eliminar(marca: object): Observable<any> {
-    return this.http.post(this.apiUrl + '/eliminar', marca);
+  eliminar(marca: { id_marca: number }): Observable<any> {
+    return this.http.post(this.apiUrl + '/eliminarPorId', { id: marca.id_marca });
   }
 }
