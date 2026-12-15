@@ -1,89 +1,101 @@
-<div class="d-flex justify-content-center mt-3 mb-4">
-    <form class="w-75 rounded bg-white p-4 " style="max-width: 500px;" #miFormulario="ngForm">
-      <div *ngIf="origen=='admin'">
-        <h3 class="text-center text-primary mb-1">Usuario</h3>
-        <p class="text-center" *ngIf="modo === 'registrar'">Añade un usuario:</p>
-        <p class="text-center" *ngIf="modo === 'modificar'">Modifica un usuario:</p>
-        <p class="text-center" *ngIf="modo === 'eliminar'">Elimina un usuario:</p>
+<div class="ik-form-usuario" [class.ik-form-registro]="origen=='registro'" [class.ik-form-admin]="origen!='registro'">
+  <form #miFormulario="ngForm">
+    <div *ngIf="origen=='admin'" class="mb-3">
+      <h3 class="text-primary mb-1">Usuario</h3>
+      <p class="mb-0" *ngIf="modo === 'registrar'">Añade un usuario:</p>
+      <p class="mb-0" *ngIf="modo === 'modificar'">Modifica un usuario:</p>
+      <p class="mb-0" *ngIf="modo === 'eliminar'">Elimina un usuario:</p>
+    </div>
+
+    <!-- 1. Cuenta -->
+    <section class="ik-form-seccion">
+      <h4 class="ik-form-titulo"><span class="ik-form-num">1</span>Tu cuenta</h4>
+      <div class="row g-3">
+        <div class="col-md-6" *ngIf="modo == 'registrar'">
+          <label class="form-label" for="uf-usuario">Usuario</label>
+          <input class="form-control" id="uf-usuario" type="text" name="usuario" [(ngModel)]="usuario.usuario"
+            placeholder="Cómo quieres que te llamemos" autocomplete="username" required>
+        </div>
+        <div class="col-md-6" *ngIf="modo != 'registrar'">
+          <label class="form-label" for="uf-usuario">Usuario</label>
+          <mat-form-field class="w-100">
+            <input name="usuario" type="text" placeholder="Selecciona usuario" matInput [matAutocomplete]="auto"
+              [(ngModel)]="usuario.usuario" (ngModelChange)="filtrarUsuarios()" />
+            <mat-autocomplete #auto="matAutocomplete">
+              @for (usuario of usuariosFiltrados; track usuario) {
+                <mat-option (click)="completarDatos()" [value]="usuario.usuario">{{ usuario.usuario }}</mat-option>
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="uf-contrasena">Contraseña</label>
+          <input [disabled]="modo=='eliminar'" class="form-control" id="uf-contrasena" type="password" name="contrasena"
+            [(ngModel)]="usuario.contrasena" [required]="modo=='registrar'" autocomplete="new-password"
+            [placeholder]="modo=='modificar' ? 'Dejar vacía para no cambiarla' : 'Elige una contraseña'">
+        </div>
       </div>
-  
-      <!-- Usuario -->
-      <div class="mb-3" *ngIf="modo == 'registrar'">
-        <label class="form-label fw-bold" style="font-size: small;" for="usuario">Usuario</label>
-        <input class="form-control" type="text" name="usuario" [(ngModel)]="usuario.usuario" required>
+    </section>
+
+    <!-- 2. Datos personales -->
+    <section class="ik-form-seccion">
+      <h4 class="ik-form-titulo"><span class="ik-form-num">2</span>Sobre ti</h4>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label" for="uf-nombre">Nombre</label>
+          <input [disabled]="modo=='eliminar'" class="form-control" id="uf-nombre" type="text" name="nombre"
+            [(ngModel)]="usuario.nombre" placeholder="Tu nombre" autocomplete="given-name" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="uf-apellido1">Primer apellido</label>
+          <input [disabled]="modo=='eliminar'" class="form-control" id="uf-apellido1" type="text" name="apellido1"
+            [(ngModel)]="usuario.apellido1" autocomplete="family-name" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="uf-apellido2">Segundo apellido <span class="ik-opcional">(opcional)</span></label>
+          <input [disabled]="modo=='eliminar'" class="form-control" id="uf-apellido2" type="text" name="apellido2"
+            [(ngModel)]="usuario.apellido2">
+        </div>
+        <div class="col-md-7">
+          <label class="form-label" for="uf-email">Email</label>
+          <input [disabled]="modo=='eliminar'" class="form-control" id="uf-email" type="email" name="email"
+            [(ngModel)]="usuario.email" placeholder="nombre@correo.com" autocomplete="email" required>
+        </div>
+        <div class="col-md-5">
+          <label class="form-label" for="uf-telefono">Teléfono</label>
+          <input [disabled]="modo=='eliminar'" class="form-control" id="uf-telefono" type="text" name="telefono"
+            [(ngModel)]="usuario.telefono" placeholder="600 000 000" autocomplete="tel" required>
+        </div>
       </div>
-      <div class="mb-3" *ngIf="modo != 'registrar'">
-        <label class="form-label" for="usuario">Usuario</label>
-        <mat-form-field class="w-100">
-          <input name="usuario" type="text" placeholder="Selecciona usuario" matInput [matAutocomplete]="auto"
-            [(ngModel)]="usuario.usuario" (ngModelChange)="filtrarUsuarios()" />
-          <mat-autocomplete #auto="matAutocomplete">
-            @for (usuario of usuariosFiltrados; track usuario) {
-              <mat-option (click)="completarDatos()" [value]="usuario.usuario">{{ usuario.usuario }}</mat-option>
-            }
-          </mat-autocomplete>
-        </mat-form-field>
+    </section>
+
+    <!-- 3. Dirección -->
+    <section class="ik-form-seccion">
+      <h4 class="ik-form-titulo"><span class="ik-form-num">3</span>Dónde vives</h4>
+      <div class="row g-3">
+        <div class="col-md-8">
+          <label class="form-label" for="uf-direccion">Dirección</label>
+          <input [disabled]="modo=='eliminar'" class="form-control" id="uf-direccion" type="text" name="direccion"
+            [(ngModel)]="usuario.direccion" placeholder="Calle, número, piso" autocomplete="street-address" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="uf-cp">Código postal</label>
+          <input [disabled]="modo=='eliminar'" class="form-control" id="uf-cp" type="text" name="cp"
+            [(ngModel)]="usuario.cp" placeholder="28000" autocomplete="postal-code" required>
+        </div>
       </div>
-  
-      <!-- Contraseña -->
-      <div class="mb-3">
-        <label class="form-label fw-bold" style="font-size: small;" for="contrasena">Contraseña</label>
-        <input [disabled]="modo=='eliminar'" class="form-control" type="password" name="contrasena" [(ngModel)]="usuario.contrasena" [required]="modo=='registrar'"
-          [placeholder]="modo=='modificar' ? 'Dejar vacía para no cambiarla' : ''">
-      </div>
-  
-      <!-- Nombre -->
-      <div class="mb-3">
-        <label class="form-label fw-bold" style="font-size: small;">Nombre</label>
-        <input [disabled]="modo=='eliminar'" class="form-control" type="text" name="nombre" [(ngModel)]="usuario.nombre" required>
-      </div>
-  
-      <!-- Primer Apellido -->
-      <div class="mb-3">
-        <label class="form-label fw-bold" style="font-size: small;" for="apellido1">Primer apellido</label>
-        <input [disabled]="modo=='eliminar'" class="form-control" type="text" name="apellido1" [(ngModel)]="usuario.apellido1" required>
-      </div>
-  
-      <!-- Segundo Apellido -->
-      <div class="mb-3">
-        <label class="form-label fw-bold" style="font-size: small;" for="apellido2">Segundo apellido</label>
-        <input [disabled]="modo=='eliminar'" class="form-control" type="text" name="apellido2" [(ngModel)]="usuario.apellido2">
-      </div>
-  
-      <!-- Email -->
-      <div class="mb-3">
-        <label class="form-label fw-bold" style="font-size: small;" for="email">Email</label>
-        <input [disabled]="modo=='eliminar'" class="form-control" type="email" name="email" [(ngModel)]="usuario.email" required>
-      </div>
-  
-      <!-- Teléfono -->
-      <div class="mb-3">
-        <label class="form-label fw-bold" style="font-size: small;" for="telefono">Teléfono</label>
-        <input [disabled]="modo=='eliminar'" class="form-control" type="text" name="telefono" [(ngModel)]="usuario.telefono" required>
-      </div>
-  
-      <!-- Código Postal -->
-      <div class="mb-3">
-        <label class="form-label fw-bold" style="font-size: small;" for="cp">Código postal</label>
-        <input [disabled]="modo=='eliminar'" class="form-control" type="text" name="cp" [(ngModel)]="usuario.cp" required>
-      </div>
-  
-      <!-- Dirección -->
-      <div class="mb-4">
-        <label class="form-label fw-bold" style="font-size: small;" for="direccion">Dirección</label>
-        <input [disabled]="modo=='eliminar'" class="form-control" type="text" name="direccion" [(ngModel)]="usuario.direccion" required>
-      </div>
-  
-      <!-- Botones -->
-      <div class="d-flex flex-row w-100">
-       
-        <button *ngIf="modo === 'registrar'" type="button" class="btn btn-danger text-light shadow mt-3 w-100"
-          (click)="registrar()">Registrar</button>
-        <button *ngIf="modo === 'modificar'" type="button" class="btn btn-danger text-light shadow mt-3 w-100"
-          (click)="modificar()">Modificar</button>
-        <button *ngIf="modo === 'eliminar'" type="button" class="btn btn-danger text-light shadow mt-3 w-100"
-          (click)="eliminar()">Eliminar</button>
-      </div>
-    </form>
-  </div>
-  
+    </section>
+
+    <!-- Botones -->
+    <div class="ik-form-acciones">
+      <button *ngIf="modo === 'registrar' && origen=='registro'" type="button" class="ik-btn-lima ik-btn-cesta"
+        (click)="registrar()">Crear mi cuenta</button>
+      <button *ngIf="modo === 'registrar' && origen!='registro'" type="button" class="btn btn-danger text-light shadow w-100"
+        (click)="registrar()">Registrar</button>
+      <button *ngIf="modo === 'modificar'" type="button" class="btn btn-danger text-light shadow w-100"
+        (click)="modificar()">Modificar</button>
+      <button *ngIf="modo === 'eliminar'" type="button" class="btn btn-danger text-light shadow w-100"
+        (click)="eliminar()">Eliminar</button>
+    </div>
+  </form>
+</div>
