@@ -1,6 +1,7 @@
 import { Component, Input, SimpleChanges } from '@angular/core';
 import { UsuarioService } from '../../../services/usuario.service';
 import { CommonModule } from '@angular/common';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-pedidos-anteriores-card',
@@ -9,6 +10,7 @@ import { CommonModule } from '@angular/common';
   styleUrl: './pedidos-anteriores-card.component.css',
 })
 export class PedidosAnterioresCardComponent {
+  imagenesBase = environment.imagenesBase;
   constructor(private usuarioService: UsuarioService) {}
 
   @Input() usuario: any;

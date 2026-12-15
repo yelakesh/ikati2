@@ -1,0 +1,13 @@
+{
+  "name": "ikati2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Despliegue en Hostinger: construye el frontend y arranca el backend",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm ci --prefix backend && npm ci --include=dev --prefix frontend && npm run build --prefix frontend -- --configuration hostinger",
+    "start": "node backend/index.js"
+  }
+}

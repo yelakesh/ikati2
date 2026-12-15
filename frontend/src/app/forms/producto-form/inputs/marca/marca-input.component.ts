@@ -13,6 +13,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { environment } from '../../../../../environments/environment';
 
 @Component({
   selector: 'app-marca-input',
@@ -30,6 +31,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
   styleUrl: './marca-input.component.css',
 })
 export class MarcaInputComponent {
+    imagenesBase = environment.imagenesBase;
+
   constructor(private marcaService: MarcaService) {}
 
   @Input() modo!: string;

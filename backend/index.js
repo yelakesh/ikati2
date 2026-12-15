@@ -4,6 +4,7 @@ const cors = require('cors');
 const app = express();
 const puerto = process.env.PORT || 3000;
 const path = require('path');
+const fs = require('fs');
 
 const allowedOrigins = [
   'https://ikati.vercel.app',
@@ -45,6 +46,14 @@ app.use("/imagenesMarcas", express.static(path.join(__dirname, "imagenesMarcas")
 app.use("/api/carro", carroRoutes);
 app.use("/api/avisarStock", avisar_stockRoutes);
 app.use("/api/filtros", filtros);
+
+// Web compilada de Angular (npm run build en la raíz). Se sirve desde el mismo dominio que la API.
+const frontendDir = path.join(__dirname, "../frontend/dist/ikati_prueba/browser");
+if (fs.existsSync(frontendDir)) {
+  app.use(express.static(frontendDir));
+  // Cualquier ruta que no sea API ni imagen devuelve la app (para las rutas de Angular)
+  app.get(/^\/(?!api\/|imagenes).*/, (req, res) => res.sendFile(path.join(frontendDir, "index.html")));
+}
 
 app.listen(puerto, () => {
   console.log("Servidor corriendo en http://localhost:"+puerto);

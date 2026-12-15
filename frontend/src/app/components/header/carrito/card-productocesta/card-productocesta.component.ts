@@ -2,6 +2,7 @@ import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from "@angular/common";
 import { CarroService } from '../../../../services/carro.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { environment } from '../../../../../environments/environment';
 
 
 @Component({
@@ -11,6 +12,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   styleUrl: './card-productocesta.component.css'
 })
 export class CardProductocestaComponent implements OnInit {
+  imagenesBase = environment.imagenesBase;
 
   constructor(private CarroService: CarroService, private snackBar: MatSnackBar) { }
 

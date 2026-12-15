@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { environment } from '../../../../../../environments/environment';
 
 @Component({
   selector: 'app-card-producto',
@@ -9,6 +10,7 @@ import { RouterLink } from '@angular/router';
   styleUrl: './card-producto.component.css',
 })
 export class CardProductoComponent {
+  imagenesBase = environment.imagenesBase;
   @Input() producto: any;
   precioMin: number = 0;
   precioMax: number = 0;

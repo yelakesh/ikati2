@@ -16,6 +16,7 @@ import { AnimalInputComponent } from './inputs/animal/animal-input.component';
 import { MarcaInputComponent } from './inputs/marca/marca-input.component';
 import { firstValueFrom } from 'rxjs';
 import { EmailService } from '../../services/email.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-producto-form',
@@ -206,7 +207,7 @@ export class ProductoFormComponent {
               
               if (imagen.nombre) {
                 fetch(
-                  'https://ikati-back.onrender.com/imagenesProductos/' + imagen.nombre
+                  environment.imagenesBase + '/imagenesProductos/' + imagen.nombre
                 )
                   .then((response) => response.blob())
                   .then(async (blob) => {

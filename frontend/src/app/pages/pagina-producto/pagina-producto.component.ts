@@ -9,6 +9,7 @@ import { AvisarStockService } from '../../services/avisarStock.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { environment } from '../../../environments/environment';
 
 
 
@@ -20,6 +21,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   styleUrl: './pagina-producto.component.css'
 })
 export class PaginaProductoComponent {
+  imagenesBase = environment.imagenesBase;
 
 
 
