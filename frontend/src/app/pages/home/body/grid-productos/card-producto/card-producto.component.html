@@ -13,11 +13,8 @@
       <p class="ik-nombre">{{ producto.producto.nombre }}</p>
 
       <div class="ik-valoracion">
-        <span class="ik-huellas" aria-hidden="true">
-          <span class="ik-huellas-base"></span>
-          <span class="ik-huellas-activas" [style.clip-path]="'inset(0 '+valoracion+'% 0 0)'"></span>
-        </span>
-        <span>{{producto.producto.valoracion}}</span>
+        <span class="ik-estrellas" aria-hidden="true" [style.--v]="(producto.producto.valoracion / 5 * 100) + '%'">★★★★★</span>
+        <span class="ik-nota">{{producto.producto.valoracion}}<small>/5</small></span>
       </div>
 
       <span class="ik-opciones" *ngIf="precioMin!= precioMax">{{producto.variantes.length}} opciones disponibles</span>

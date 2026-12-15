@@ -32,7 +32,7 @@ $link-hover-color: $cobalto-oscuro;
 $link-decoration: none;
 
 $font-family-base: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-$font-family-heading: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+$font-family-heading: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
 $headings-font-family: $font-family-heading;
 $headings-font-weight: 800;
 $headings-line-height: 1;
@@ -91,19 +91,35 @@ $enable-shadows: false;
 
 // ---------- 3. Fuentes ----------
 @font-face {
-  font-family: 'Big Shoulders Display';
+  font-family: 'Bricolage Grotesque';
   font-style: normal;
-  font-weight: 700 900;
+  font-weight: 700;
   font-display: swap;
-  src: url('/fonts/big-shoulders-display-latin.woff2') format('woff2');
+  src: url('/fonts/bricolage-grotesque-latin-700.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Big Shoulders Display';
+  font-family: 'Bricolage Grotesque';
   font-style: normal;
-  font-weight: 700 900;
+  font-weight: 800;
   font-display: swap;
-  src: url('/fonts/big-shoulders-display-latin-ext.woff2') format('woff2');
+  src: url('/fonts/bricolage-grotesque-latin-800.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque-latin-ext-700.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque-latin-ext-800.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
@@ -300,7 +316,7 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
 .ik-logo img { height: 100%; width: 100%; object-fit: cover; mix-blend-mode: screen; transform: scale(1.1); object-position: 50% 50%; }
 .ik-wordmark { font-family: $font-family-heading; font-weight: 900; font-size: 2.3rem; letter-spacing: 0.04em; color: $lima; line-height: 1; text-transform: uppercase; }
 .ik-barra-nav { background: $cobalto; color: #fff; box-shadow: 0 10px 24px -14px rgba(11, 16, 51, 0.7); }
-.ik-barra-nav .nav-link { font-family: $font-family-heading; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 1.2rem; color: #fff !important; border-radius: 100px; padding: 0.45rem 1.05rem; transition: background-color 0.25s, color 0.25s; }
+.ik-barra-nav .nav-link { font-family: $font-family-heading; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 1.02rem; white-space: nowrap; color: #fff !important; border-radius: 100px; padding: 0.45rem 1.05rem; transition: background-color 0.25s, color 0.25s; }
 .ik-barra-nav .nav-link:hover, .ik-barra-nav .nav-link:focus { background: $tinta; color: $lima !important; }
 .ik-barra-nav .nav-link.ik-oferta { background: $lima; color: $tinta !important; }
 .ik-barra-nav .nav-link.ik-oferta:hover { background: $tinta; color: $lima !important; }
@@ -325,11 +341,11 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
   background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 14px);
 }
 .ik-hero .ik-wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2rem; align-items: center; min-height: min(44rem, calc(100vh - 9rem)); padding-block: 3rem 4.5rem; }
-.ik-hero h1 { color: $acero; font-size: clamp(4rem, 11vw, 9.5rem); line-height: 0.84; margin: 0 0 1.4rem; font-weight: 900; }
+.ik-hero h1 { color: $acero; font-size: clamp(3.2rem, 7vw, 6.2rem); line-height: 0.92; letter-spacing: -0.01em; margin: 0 0 1.4rem; font-weight: 900; }
 .ik-hero h1 em { font-style: normal; color: $lima; }
 .ik-hero .ik-lema { font-size: 1.3rem; font-weight: 500; max-width: 30ch; color: #dfe5ff; margin: 0 0 2rem; }
 .ik-hero .ik-acciones { display: flex; flex-wrap: wrap; gap: 0.85rem; }
-.ik-btn-lima { background: $lima; color: $tinta; font-family: $font-family-heading; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; font-size: 1.5rem; padding: 0.8rem 2.2rem; border-radius: 100px; border: 0; text-decoration: none; display: inline-block; box-shadow: 0 14px 24px -10px rgba(11, 16, 51, 0.6); transition: transform 0.35s var(--ik-ease), box-shadow 0.35s var(--ik-ease), background-color 0.2s; }
+.ik-btn-lima { background: $lima; color: $tinta; font-family: $font-family-heading; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; font-size: 1.15rem; white-space: nowrap; padding: 0.8rem 2.2rem; border-radius: 100px; border: 0; text-decoration: none; display: inline-block; box-shadow: 0 14px 24px -10px rgba(11, 16, 51, 0.6); transition: transform 0.35s var(--ik-ease), box-shadow 0.35s var(--ik-ease), background-color 0.2s; }
 .ik-btn-lima:hover { transform: translateY(-3px); box-shadow: 0 20px 28px -10px rgba(11, 16, 51, 0.6); background: #fff; color: $tinta; }
 .ik-btn-lima:active { transform: translateY(2px); box-shadow: 0 6px 12px -6px rgba(11, 16, 51, 0.6); }
 .ik-btn-linea { border: 2px solid rgba(255, 255, 255, 0.7); color: #fff; font-family: $font-family-heading; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 1.3rem; padding: 0.7rem 1.8rem; border-radius: 100px; text-decoration: none; transition: background-color 0.25s, color 0.25s; }
@@ -344,7 +360,7 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
 .ik-colgante .ik-chapa:nth-child(2)::before { box-shadow: inset 0 0 0 4px $laton, inset 0 3px 5px rgba(0, 0, 0, 0.5); background: $tinta; }
 .ik-colgante img { width: 100%; height: 9rem; object-fit: contain; display: block; margin-bottom: 0.6rem; }
 .ik-colgante small { display: block; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
-.ik-grabado { display: inline-block; font-family: $font-family-heading; font-weight: 900; font-size: 1.3rem; letter-spacing: 0.1em; text-transform: uppercase; background: $tinta; color: $lima; padding: 0 0.8rem; border-radius: 100px; }
+.ik-grabado { display: inline-block; white-space: nowrap; font-family: $font-family-heading; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.08em; line-height: 1.7; text-transform: uppercase; background: $tinta; color: $lima; padding: 0 0.8rem; border-radius: 100px; }
 .ik-colgante b { display: block; font-weight: 600; font-size: 0.95rem; line-height: 1.25; margin: 0.15rem 0 0.4rem; min-height: 2.4em; }
 .ik-colgante .ik-precio { font-family: $font-family-heading; font-weight: 900; font-size: 2.6rem; line-height: 1; }
 @keyframes ik-balanceo { 0%, 100% { transform: rotate(calc(var(--ik-g) * -1)); } 50% { transform: rotate(var(--ik-g)); } }
@@ -358,7 +374,7 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
   .ik-colgante .ik-chapa { padding: 3rem 0.7rem 0.8rem; }
   .ik-colgante img { height: 5.5rem; }
   .ik-colgante .ik-precio { font-size: 1.9rem; }
-  .ik-grabado { display: inline-block; font-family: $font-family-heading; font-weight: 900; font-size: 1.3rem; letter-spacing: 0.1em; text-transform: uppercase; background: $tinta; color: $lima; padding: 0 0.8rem; border-radius: 100px; }
+  .ik-grabado { display: inline-block; white-space: nowrap; font-family: $font-family-heading; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.08em; line-height: 1.7; text-transform: uppercase; background: $tinta; color: $lima; padding: 0 0.8rem; border-radius: 100px; }
 .ik-colgante b { font-size: 0.8rem; }
 }
 .ik-pie-datos { background: $tinta; color: $acero; font-weight: 600; }
@@ -501,3 +517,18 @@ hr { border: 0; border-top: 2px dashed rgba(11, 16, 51, 0.25); opacity: 1; margi
 @media (max-width: 991.98px) { .ik-admin-rejilla { grid-template-columns: 1fr; } .ik-admin-menu { position: static; } }
 
 .ik-barra-nav .btn-dark { padding: 0.45rem 1rem; }
+
+// ---------- Valoración con estrellas ----------
+.ik-estrellas {
+  --v: 0%;
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  background: linear-gradient(90deg, $cobalto 0, $cobalto var(--v), #cdd3de var(--v), #cdd3de 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+.ik-nota { font-family: $font-family-heading; font-weight: 800; font-size: 1.05rem; color: $tinta; }
+.ik-nota small { font-size: 0.7em; color: #5f6788; font-weight: 700; margin-left: 0.1em; }
