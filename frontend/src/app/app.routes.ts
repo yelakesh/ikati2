@@ -56,6 +56,7 @@ export const routes: Routes = [
   {
     path: 'cambiar-pass-admin',
     component: CambiarPassAdminComponent,
+    canActivate: [adminGuard],
     data: { breadcrumb: 'Cambiar Contrasena' },
   },
   {

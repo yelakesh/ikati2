@@ -1,4 +1,5 @@
 const adminModel = require('../models/admin.model');
+const { signToken, textoNoVacio } = require('../auth');
 
 
 
@@ -12,8 +13,9 @@ async function loginController(req, res) {
       return res.json({ ok: false, mensaje: 'Usuario o contraseña incorrectos', usuario: {} });
     }
 
-    resultado[0].rol="admin"
-    res.json({ ok: true, mensaje: 'Login correcto', usuario: resultado[0]});
+    const { id, usuario } = resultado[0];
+    const token = signToken({ id, usuario, rol: 'admin' });
+    res.json({ ok: true, mensaje: 'Login correcto', usuario: { usuario, rol: 'admin' }, token });
   } catch (err) {
     console.error('Error en login:', err);
     res.status(500).json({ ok: false, mensaje: 'Error del servidor', usuario: {} });
@@ -22,6 +24,9 @@ async function loginController(req, res) {
 
 async function comprobarPassController(req, res) {
   const objAdmin = req.body;
+  if (!textoNoVacio(objAdmin.nueva)) {
+    return res.status(400).json({ ok: false, mensaje: 'La nueva contraseña no puede estar vacía', admin: {} });
+  }
   try {
 
     const resultado = await adminModel.comprobarPass(objAdmin.usuario, objAdmin.antigua);
@@ -50,6 +55,9 @@ async function comprobarPassController(req, res) {
 
 async function crearAdminController(req, res) {
   const objAdmin = req.body;
+  if (!textoNoVacio(objAdmin.usuario) || !textoNoVacio(objAdmin.contrasena)) {
+    return res.status(400).json({ ok: false, mensaje: 'Usuario y contraseña son obligatorios', admin: {} });
+  }
   try {
     await adminModel.crearAdmin(objAdmin);
 

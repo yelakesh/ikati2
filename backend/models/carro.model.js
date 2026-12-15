@@ -13,9 +13,9 @@ async function anadiraCarro({ id_usuario, id_variante, cantidad }) {
   return resultados.rows;
 }
 
-async function eliminarDeCarroPorIdVariante(id_variante) {
-  const sql = 'DELETE FROM carro WHERE id_variante=$1 RETURNING *';
-  const resultados = await db.query(sql, [id_variante]);
+async function eliminarDeCarroPorIdVariante(id_usuario, id_variante) {
+  const sql = 'DELETE FROM carro WHERE id_usuario=$1 AND id_variante=$2 RETURNING *';
+  const resultados = await db.query(sql, [id_usuario, id_variante]);
   return resultados.rows;
 }
 

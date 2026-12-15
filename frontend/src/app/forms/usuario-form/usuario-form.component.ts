@@ -39,7 +39,10 @@ export class UsuarioFormComponent {
   @Input() origen: 'admin' | 'registro' = 'registro';
 
   ngOnInit(): void {
-    this.cargarUsuarios();
+    // La lista de usuarios es solo para el panel de administración.
+    if (this.origen === 'admin') {
+      this.cargarUsuarios();
+    }
   }
 
   completarDatos() {
@@ -49,7 +52,6 @@ export class UsuarioFormComponent {
       next: (respuesta) => {
         if (respuesta.ok) {
           this.usuario.nombre = respuesta.usuario.nombre;
-          this.usuario.contrasena = respuesta.usuario.contrasena;
           this.usuario.apellido1 = respuesta.usuario.apellido1;
           this.usuario.apellido2 = respuesta.usuario.apellido2;
           this.usuario.email = respuesta.usuario.email;
@@ -143,7 +145,7 @@ export class UsuarioFormComponent {
       },
       error: (error) => {
         if (error.status != '404') {
-          alert(error.mensaje);
+          alert(error.error?.mensaje);
         }
       },
     });

@@ -3,7 +3,7 @@ const ProductoModel = require("../models/producto.model");
 const ProductoController = require("./productos.controller")
 
 async function anadiraCarroController(req, res) {
-  const objCarro = req.body;
+  const objCarro = { ...req.body, id_usuario: req.auth.id };
 
   try {
     await CarroModel.anadiraCarro(objCarro);
@@ -34,7 +34,7 @@ async function anadiraCarroController(req, res) {
 }
 
 async function obtenerProductosCarritoPorIdUsuarioController(req, res) {
-  const objCarro = req.body;
+  const objCarro = { id_usuario: req.auth.id };
   var variantes = [];
 
   try {
@@ -110,18 +110,19 @@ async function obtenerProductosCarritoPorIdUsuarioController(req, res) {
 
  async function eliminarDeCarroController(req, res) {
    const id = req.body.id_variante;
-   const cantidad = req.body.unidades
    
    try {
-     const resultado = await CarroModel.eliminarDeCarroPorIdVariante(id);
-     await CarroModel.sumarStockVariante({id:id,cantidad:cantidad});
+     const resultado = await CarroModel.eliminarDeCarroPorIdVariante(req.auth.id, id);
 
-     if (resultado.affectedRows == 0) {
+     if (resultado.length === 0) {
        return res
          .status(404)
          .json({ ok: true, mensaje: "Producto no encontrado", carro: {} });
      }
  
+     // Se repone lo que había en el carrito, no lo que diga el cliente.
+     await CarroModel.sumarStockVariante({ id: id, cantidad: resultado[0].cantidad });
+
      res.json({
        ok: true,
        mensaje: "El producto se ha eliminado del carrito con éxito",
@@ -138,7 +139,7 @@ async function obtenerProductosCarritoPorIdUsuarioController(req, res) {
 
  async function completarCompraController(req,res){
   
-  const objCompra = req.body;
+  const objCompra = { ...req.body, idUsuario: req.auth.id };
   
   
   try {

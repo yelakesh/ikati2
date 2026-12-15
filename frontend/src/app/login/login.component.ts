@@ -38,7 +38,7 @@ export class LoginComponent {
         if (respuesta.ok) {
 
 
-          this.usuarioService.setUsuario(respuesta.usuario);
+          this.usuarioService.setUsuario({ ...respuesta.usuario, token: respuesta.token });
           
           this.router.navigate(['home']);
         } else {
@@ -58,7 +58,7 @@ export class LoginComponent {
       next: (respuesta) => {
         if (respuesta.ok) {
 
-          this.usuarioService.setUsuario(respuesta.usuario)
+          this.usuarioService.setUsuario({ ...respuesta.usuario, token: respuesta.token })
           
           
           this.router.navigate(['administracion']);

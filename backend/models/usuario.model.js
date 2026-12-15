@@ -1,20 +1,25 @@
 const db = require("../database");
+const { hashPassword, verifyPassword } = require("../auth");
+
+// Columnas que se pueden devolver al cliente: nunca la contraseña.
+const COLUMNAS_PUBLICAS =
+  "id, nombre, apellido1, apellido2, usuario, email, telefono, cp, direccion";
 
 async function login(usuario, contrasena) {
-  const sql =
-    "SELECT usuario, nombre FROM usuarios WHERE usuario=$1 AND contrasena=$2";
-  const resultados = await db.query(sql, [usuario, contrasena]);
-  return resultados.rows;
+  const sql = "SELECT id, usuario, nombre, contrasena FROM usuarios WHERE usuario=$1";
+  const [fila] = (await db.query(sql, [usuario])).rows;
+  if (!fila || !(await verifyPassword(contrasena, fila.contrasena))) return [];
+  return [{ id: fila.id, usuario: fila.usuario, nombre: fila.nombre }];
 }
 
 async function obtenerPorUsuario(usuario) {
-  const sql = "SELECT * FROM usuarios WHERE usuario=$1";
+  const sql = `SELECT ${COLUMNAS_PUBLICAS} FROM usuarios WHERE usuario=$1`;
   const resultados = await db.query(sql, [usuario]);
   return resultados.rows;
 }
 
 async function obtenerTodos() {
-  const sql = "SELECT * FROM usuarios";
+  const sql = `SELECT ${COLUMNAS_PUBLICAS} FROM usuarios`;
   const resultados = await db.query(sql);
   return resultados.rows;
 }
@@ -26,14 +31,12 @@ async function eliminarPorUsuario(usuario) {
 }
 
 async function comprobarPass(usuario, antigua) {
-  const sql = "SELECT * FROM usuarios WHERE usuario=$1 AND contrasena=$2";
-  const resultados = await db.query(sql, [usuario, antigua]);
-  return resultados.rows;
+  return login(usuario, antigua);
 }
 
 async function cambiarPass(usuario, nueva) {
-  const sql = "UPDATE usuarios SET contrasena=$1 WHERE usuario=$2 RETURNING *";
-  const resultados = await db.query(sql, [nueva, usuario]);
+  const sql = "UPDATE usuarios SET contrasena=$1 WHERE usuario=$2 RETURNING id";
+  const resultados = await db.query(sql, [await hashPassword(nueva), usuario]);
   return resultados.rows;
 }
 
@@ -49,12 +52,12 @@ async function modificarPorUsuario({
   direccion,
 }) {
   const sql =
-    "UPDATE usuarios SET nombre=$1, apellido1=$2, apellido2=$3, contrasena=$4, email=$5, telefono=$6, cp=$7, direccion=$8 WHERE usuario=$9 RETURNING *";
+    "UPDATE usuarios SET nombre=$1, apellido1=$2, apellido2=$3, contrasena=COALESCE($4, contrasena), email=$5, telefono=$6, cp=$7, direccion=$8 WHERE usuario=$9 RETURNING id";
   const resultados = await db.query(sql, [
     nombre,
     apellido1,
     apellido2,
-    contrasena,
+    contrasena ? await hashPassword(contrasena) : null,
     email,
     telefono,
     cp,
@@ -83,7 +86,7 @@ async function registrar({
     apellido1,
     apellido2,
     usuario,
-    contrasena,
+    await hashPassword(contrasena),
     email,
     telefono,
     cp,
