@@ -1,4 +1,5 @@
 const avisarStockModel = require('../models/avisarStock.model');
+const { campoDuplicado } = require('../errores');
 
 async function anadiraAvisarController(req, res) {
     const objAvisarStock = req.body;
@@ -9,7 +10,7 @@ async function anadiraAvisarController(req, res) {
 
         return res.json({ ok: true, mensaje: 'Hecho,recibirás un email cuando repongamos el producto', AvisarStock: {} });
     } catch (error) {
-        if (error.code === 'ER_DUP_ENTRY') {
+        if (campoDuplicado(error)) {
             return res.status(409).json({
                 ok: false,
                 mensaje: 'Ya tienes una alerta programada para este producto',

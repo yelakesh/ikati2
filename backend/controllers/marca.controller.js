@@ -1,3 +1,4 @@
+const { campoDuplicado } = require('../errores');
 const MarcaModel = require("../models/marca.model");
 
 async function obtenerPorIdController(req, res) {
@@ -80,12 +81,10 @@ async function registrarController(req, res) {
       marca: {},
     });
   } catch (err) {
-    if (err.code === "ER_DUP_ENTRY") {
-      if (err.sqlMessage.includes("nombre")) {
-        return res
-          .status(401)
-          .json({ ok: false, mensaje: "Marca ya registrado", marca: {} });
-      }
+    if (campoDuplicado(err) && campoDuplicado(err).includes("nombre")) {
+      return res
+        .status(409)
+        .json({ ok: false, mensaje: "Marca ya registrada", marca: {} });
     }
     console.error("Error en el registro de la usuario:", err);
     res
@@ -110,7 +109,7 @@ async function eliminarPorIdController(req, res) {
       marca: {},
     });
   } catch (err) {
-    console.log(resultado);
+    console.error("Error al eliminar la marca:", err);
     res
       .status(500)
       .json({ ok: true, mensaje: "Error en el servidor", marca: {} });
