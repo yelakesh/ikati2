@@ -1,6 +1,8 @@
 const CarroModel = require("../models/carro.model");
 const ProductoModel = require("../models/producto.model");
 const ProductoController = require("./productos.controller")
+const CuponModel = require("../models/cupones.model");
+const PreciosUtil = require("../utils/precios");
 
 async function anadiraCarroController(req, res) {
   const objCarro = { ...req.body, id_usuario: req.auth.id };
@@ -137,36 +139,61 @@ async function obtenerProductosCarritoPorIdUsuarioController(req, res) {
  }
 
 
- async function completarCompraController(req,res){
-  
-  const objCompra = { ...req.body, idUsuario: req.auth.id };
-  
-  
+// El importe y los precios se calculan aquí a partir de la base de datos.
+// Lo que envíe el cliente (importe, variantes, precios) se ignora.
+async function completarCompraController(req, res) {
+  const idUsuario = req.auth.id;
+  const idCuponSolicitado = parseInt(req.body.idCupon, 10);
+
   try {
-    const idCompra=await CarroModel.insertarCompra(objCompra)
-    
-  objCompra.variantes.forEach(variante => {
-    CarroModel.insertarCompra_producto(idCompra,variante)
-  });
+    const lineas = await CarroModel.obtenerLineasCompra(idUsuario);
+    if (lineas.length === 0) {
+      return res.status(400).json({ ok: false, mensaje: "El carrito está vacío", carro: {} });
+    }
 
-  CarroModel.eliminarDeCarroPorIdUsuario(objCompra.idUsuario)
+    const subtotal = PreciosUtil.subtotalCentimos(lineas);
 
-  res.json({
-    ok: true,
-    mensaje: "Compra realizada con éxito",
-    carro: {},
-  });
-  } catch (error) {
-    res.json({
-      ok: false,
-      mensaje: "Error en la compra",
+    let idCupon = null;
+    let importeCentimos = subtotal;
+    if (!Number.isNaN(idCuponSolicitado)) {
+      const cupones = await CuponModel.obtenerPorId(idCuponSolicitado);
+      const conCupon = PreciosUtil.importeConCupon(
+        subtotal,
+        cupones[0],
+        PreciosUtil.fechaHoyLocal()
+      );
+      // Si el cupón no es aplicable, la compra se cobra sin descuento y no se registra cupón.
+      if (conCupon !== null) {
+        importeCentimos = conCupon;
+        idCupon = idCuponSolicitado;
+      }
+    }
+
+    const importe = importeCentimos / 100;
+    const lineasCompra = lineas.map((l) => ({
+      id_variante: l.id_variante,
+      cantidad: parseInt(l.cantidad, 10),
+      precio: parseFloat(l.precio),
+    }));
+
+    await CarroModel.guardarCompra({
+      id_usuario: idUsuario,
+      id_cupon: idCupon,
+      importe: importe,
+      lineas: lineasCompra,
+    });
+
+    return res.json({
+      ok: true,
+      mensaje: "Compra realizada con éxito",
+      importe: importe,
       carro: {},
     });
+  } catch (error) {
+    console.error("Error al completar la compra:", error);
+    return res.status(500).json({ ok: false, mensaje: "Error en la compra", carro: {} });
   }
-  
-
- }
-
+}
 
 module.exports = {
   anadiraCarroController,

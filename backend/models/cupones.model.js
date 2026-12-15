@@ -27,6 +27,12 @@ async function obtenerPorCodigo(codigo) {
    return resultados.rows;
  }
 
+ async function obtenerPorId(id) {
+   const sql = 'SELECT * FROM cupones WHERE id=$1';
+   const resultados = await db.query(sql, [id]);
+   return resultados.rows;
+ }
+
  async function obtenerTodos() {
    const sql = "SELECT * FROM cupones";
    const resultados = await db.query(sql);
@@ -37,6 +43,7 @@ async function obtenerPorCodigo(codigo) {
    nuevoCupon,
    modificarPorCodigo,
    obtenerPorCodigo,
+   obtenerPorId,
    eliminarPorCodigo,
    obtenerTodos,
  };

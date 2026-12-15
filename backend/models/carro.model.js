@@ -80,7 +80,53 @@ async function eliminarDeCarroPorIdUsuario(idUsuario) {
   return resultado.rows;
 }
 
+// Líneas del carrito con el precio y el descuento reales de la base de datos.
+async function obtenerLineasCompra(id_usuario) {
+  const sql = `
+    SELECT c.id_variante, c.cantidad, v.precio, p.descuento
+    FROM carro c
+    JOIN variantes v ON v.id = c.id_variante
+    JOIN productos p ON p.id_producto = v.id_producto
+    WHERE c.id_usuario = $1`;
+  const resultados = await db.query(sql, [id_usuario]);
+  return resultados.rows;
+}
+
+// Guarda la compra, sus líneas y vacía el carrito en una sola transacción.
+async function guardarCompra({ id_usuario, id_cupon, importe, lineas }) {
+  const client = await db.connect();
+  try {
+    await client.query('BEGIN');
+
+    const cabecera = await client.query(
+      `INSERT INTO compra (id_usuario, fecha, id_cupon, importe)
+       VALUES ($1, $2, $3, $4) RETURNING id`,
+      [id_usuario, new Date(), id_cupon, importe]
+    );
+    const idCompra = cabecera.rows[0].id;
+
+    for (const l of lineas) {
+      await client.query(
+        `INSERT INTO compra_producto (id_compra, id_variante, cantidad, descuento, precio)
+         VALUES ($1, $2, $3, $4, $5)`,
+        [idCompra, l.id_variante, l.cantidad, 0, l.precio]
+      );
+    }
+
+    await client.query('DELETE FROM carro WHERE id_usuario = $1', [id_usuario]);
+    await client.query('COMMIT');
+    return idCompra;
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
 module.exports = {
+  obtenerLineasCompra,
+  guardarCompra,
   anadiraCarro,
   obtenerVariantesCarritoPorIdUsuario,
   restarStockVariante,
