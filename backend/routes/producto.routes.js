@@ -1,4 +1,5 @@
 const express = require("express");
+const { requireAdmin } = require('../auth');
 const router = express.Router();
 const multer = require("multer");
 const path = require("path");
@@ -22,19 +23,19 @@ router.post(
 );
 
 router.post(
-  "/registrarProductoCompleto",
+  "/registrarProductoCompleto", requireAdmin,
   upload.array("imagenes"),
   productoController.registrarProductoCompletoController
 );
 router.post("/obtenerTodos", productoController.obtenerTodosController);
 
 router.post(
-  "/modificarProducto",
+  "/modificarProducto", requireAdmin,
   upload.array("imagenes"),
   productoController.modificarProductoController
 );
 
-router.post("/eliminarProducto", productoController.eliminarProductoController);
+router.post("/eliminarProducto", requireAdmin, productoController.eliminarProductoController);
 router.post("/obtenerNombres", productoController.obtenerNombresController);
 router.post("/obtenerPorAnimal", productoController.obtenerPorAnimalController);
 router.post(
@@ -53,7 +54,7 @@ router.post(
   productoController.obtenerVariantePorIdVarianteController
 );
 router.post(
-  "/obtenerEmailsAvisoStock",
+  "/obtenerEmailsAvisoStock", requireAdmin,
   productoController.obtenerEmailsAvisoStockController
 );
 

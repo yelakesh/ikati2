@@ -1,4 +1,5 @@
 const express = require("express");
+const { requireAdmin } = require('../auth');
 const router = express.Router();
 const multer = require("multer");
 const path = require("path");
@@ -17,12 +18,12 @@ const upload = multer({ storage: storage });
 
 router.post("/obtenerPorId", marcaController.obtenerPorIdController);
 router.post(
-  "/registrar",
+  "/registrar", requireAdmin,
   upload.array("imagenes"),
   marcaController.registrarController
 );
-router.post("/eliminarPorId", marcaController.eliminarPorIdController);
-router.post("/modificar", marcaController.modificarController);
+router.post("/eliminarPorId", requireAdmin, marcaController.eliminarPorIdController);
+router.post("/modificar", requireAdmin, marcaController.modificarController);
 router.post("/obtenerTodas", marcaController.obtenerMarcasController);
 router.post("/obtenerFiltroPorAnimal", marcaController.obtenerFiltroPorAnimalController);
 

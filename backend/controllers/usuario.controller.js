@@ -1,6 +1,7 @@
 const UsuarioModel = require('../models/usuario.model');
 const ProductoModel = require('../models/producto.model');
 const ProductoController  = require('./productos.controller')
+const { signToken, textoNoVacio } = require('../auth')
 
 
 async function loginController(req, res) {
@@ -13,8 +14,9 @@ async function loginController(req, res) {
       return res.json({ ok: false, mensaje: 'Usuario o contraseña incorrectos', usuario: {} });
     }
 
-    resultado[0].rol = 'user'
-    res.json({ ok: true, mensaje: 'Login correcto', usuario: resultado[0] });
+    const { id, usuario, nombre } = resultado[0];
+    const token = signToken({ id, usuario, rol: 'user' });
+    res.json({ ok: true, mensaje: 'Login correcto', usuario: { usuario, nombre, rol: 'user' }, token });
   } catch (err) {
     console.error('Error en login:', err);
     res.status(500).json({ ok: false, mensaje: 'Error del servidor', usuario: {} });
@@ -22,7 +24,10 @@ async function loginController(req, res) {
 }
 
 async function comprobarPassController(req, res) {
-  const objUsuario = req.body;
+  const objUsuario = { ...req.body, usuario: req.auth.usuario };
+  if (!textoNoVacio(objUsuario.nueva)) {
+    return res.status(400).json({ ok: false, mensaje: 'La nueva contraseña no puede estar vacía', usuario: {} });
+  }
   try {
 
     const resultado = await UsuarioModel.comprobarPass(objUsuario.usuario, objUsuario.antigua);
@@ -50,7 +55,8 @@ async function comprobarPassController(req, res) {
 }
 
 async function obtenerPorUsuarioController(req, res) {
-  const objUsuario = req.body;
+  // Un usuario solo ve sus datos; el admin puede consultar cualquiera.
+  const objUsuario = { usuario: req.auth.rol === 'admin' ? req.body.usuario : req.auth.usuario };
   try {
 
     const resultado = await UsuarioModel.obtenerPorUsuario(objUsuario.usuario);
@@ -90,6 +96,9 @@ async function obtenerTodosController(req, res) {
 
 async function registrarController(req, res) {
   const objUsuario = req.body;
+  if (!textoNoVacio(objUsuario.usuario) || !textoNoVacio(objUsuario.contrasena)) {
+    return res.status(400).json({ ok: false, mensaje: "Usuario y contraseña son obligatorios", usuario: {} });
+  }
   try {
     await UsuarioModel.registrar(objUsuario);
 
@@ -147,7 +156,11 @@ async function eliminarPorUsuarioController(req, res) {
 }
 
 async function modificarPorUsuarioController(req, res) {
-  const objUsuario = req.body;
+  // Un usuario solo se modifica a sí mismo y cambia la contraseña con /cambiarPass.
+  const objUsuario =
+    req.auth.rol === 'admin'
+      ? req.body
+      : { ...req.body, usuario: req.auth.usuario, contrasena: null };
   try {
     const resultado = await UsuarioModel.modificarPorUsuario(objUsuario);
     if (resultado.affectedRows == 0) {
@@ -174,7 +187,7 @@ async function modificarPorUsuarioController(req, res) {
 }
 
 async function obtenerComprasConProductosPorIdUsuarioController(req, res) {
-  const  id_usuario  = req.body.idUsuario;
+  const id_usuario = req.auth.rol === 'admin' ? req.body.idUsuario : req.auth.id;
   const resultado = [];
 
   try {
