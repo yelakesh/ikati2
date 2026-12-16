@@ -57,6 +57,9 @@ export class CarritoComponent implements OnInit {
 
   public payPalConfig?: IPayPalConfig;
 
+  // El invitado no ve PayPal: completa pedidos de prueba sin pagar
+  esInvitado = !!JSON.parse(sessionStorage.getItem('usuario') || 'null')?.invitado;
+
   @Input() visible = false;
   @Output() cerrado = new EventEmitter<void>();
   @Output() cantidadProductosChange = new EventEmitter<number>();

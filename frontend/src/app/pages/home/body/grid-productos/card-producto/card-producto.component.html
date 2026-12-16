@@ -1,29 +1,22 @@
-<article class="ik-chapa ik-producto">
-
-  <a class="text-decoration-none d-flex flex-column h-100" [routerLink]="['/pagina-producto', producto.producto.id_producto]">
-
-    <div class="ik-foto">
-      <span class="ik-sello" *ngIf="descuento!=1">{{(darFormatoDescuento(producto.producto.descuento))}}</span>
+<article class="ik-producto">
+  <a [routerLink]="['/pagina-producto', producto.producto.id_producto]">
+    <div class="ik-foto" [class.con-segunda]="producto.imagenes.length > 1">
+      <span class="ik-sello" *ngIf="descuento">-{{ descuento }}%</span>
       <img [src]="urlImagen(imagenesBase, 'imagenesProductos', producto.imagenes[0].nombre)"
-        [alt]="producto.producto.nombre" loading="lazy" />
+        [alt]="producto.producto.nombre" loading="lazy">
+      <img *ngIf="producto.imagenes.length > 1" class="ik-foto-2" alt="" loading="lazy"
+        [src]="urlImagen(imagenesBase, 'imagenesProductos', producto.imagenes[1].nombre)">
     </div>
-
-    <div class="ik-cuerpo">
-      <span class="badge text-bg-danger ik-marca">{{ producto.marca.nombre }}</span>
-      <p class="ik-nombre">{{ producto.producto.nombre }}</p>
-
-      <div class="ik-valoracion">
-        <span class="ik-estrellas" aria-hidden="true" [style.--v]="(producto.producto.valoracion / 5 * 100) + '%'">★★★★★</span>
-        <span class="ik-nota">{{producto.producto.valoracion}}<small>/5</small></span>
-      </div>
-
-      <span class="ik-opciones" *ngIf="precioMin!= precioMax">{{producto.variantes.length}} opciones disponibles</span>
-
-      <div class="ik-precio ik-rango" *ngIf="precioMin!= precioMax; else ProductoUnico">{{ precioMin }}€ - {{ precioMax }}€</div>
-      <ng-template #ProductoUnico>
-        <div class="ik-precio">{{ precioMin }}€</div>
-      </ng-template>
+    <span class="ik-marca">{{ producto.marca.nombre }}</span>
+    <p class="ik-nombre">{{ producto.producto.nombre }}</p>
+    <div class="ik-pie-tarjeta">
+      <span class="ik-precio">
+        <ng-container *ngIf="precioMin != precioMax">Desde </ng-container>{{ precioFinal | number:'1.2-2' }} €
+        <s *ngIf="descuento">{{ precioMin | number:'1.2-2' }} €</s>
+      </span>
+      <span class="ik-nota" [attr.aria-label]="'Valoración ' + producto.producto.valoracion + ' de 5'">
+        <i class="bi bi-star-fill" aria-hidden="true"></i> {{ producto.producto.valoracion }}
+      </span>
     </div>
-
   </a>
 </article>

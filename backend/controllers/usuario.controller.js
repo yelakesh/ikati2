@@ -1,4 +1,6 @@
 const UsuarioModel = require('../models/usuario.model');
+const CarroModel = require("../models/carro.model");
+const { USUARIO_INVITADO, reponerStockInvitado } = require("../models/reposicion.model");
 const ProductoModel = require('../models/producto.model');
 const ProductoController  = require('./productos.controller')
 const { campoDuplicado } = require('../errores');
@@ -24,7 +26,30 @@ async function loginController(req, res) {
   }
 }
 
+// Cuenta compartida de demostración: se entra sin contraseña y no se puede editar.
+
+async function invitadoController(req, res) {
+  try {
+    const invitado = await UsuarioModel.obtenerSesion(USUARIO_INVITADO);
+    if (!invitado) {
+      return res.status(404).json({ ok: false, mensaje: 'El modo invitado no está disponible', usuario: {} });
+    }
+    await reponerStockInvitado();
+    await CarroModel.vaciarCarroDevolviendoStock(invitado.id);
+    const { id, usuario, nombre } = invitado;
+    const token = signToken({ id, usuario, rol: 'user' });
+    res.json({ ok: true, mensaje: 'Sesión de invitado', usuario: { usuario, nombre, rol: 'user' }, token });
+  } catch (err) {
+    console.error('Error en el acceso de invitado:', err);
+    res.status(500).json({ ok: false, mensaje: 'Error del servidor', usuario: {} });
+  }
+}
+
+const esInvitado = (req) => req.auth.rol === 'user' && req.auth.usuario === USUARIO_INVITADO;
+const SIN_CAMBIOS_INVITADO = { ok: false, mensaje: 'En modo invitado no se guardan cambios', usuario: {} };
+
 async function comprobarPassController(req, res) {
+  if (esInvitado(req)) return res.status(403).json(SIN_CAMBIOS_INVITADO);
   const objUsuario = { ...req.body, usuario: req.auth.usuario };
   if (!textoNoVacio(objUsuario.nueva)) {
     return res.status(400).json({ ok: false, mensaje: 'La nueva contraseña no puede estar vacía', usuario: {} });
@@ -158,6 +183,7 @@ async function eliminarPorUsuarioController(req, res) {
 }
 
 async function modificarPorUsuarioController(req, res) {
+  if (esInvitado(req)) return res.status(403).json(SIN_CAMBIOS_INVITADO);
   // Un usuario solo se modifica a sí mismo y cambia la contraseña con /cambiarPass.
   const objUsuario =
     req.auth.rol === 'admin'
@@ -272,6 +298,7 @@ async function obtenerComprasConProductosPorIdUsuarioController(req, res) {
 }
 
 module.exports = {
+  invitadoController,
   loginController,
   obtenerPorUsuarioController,
   registrarController,

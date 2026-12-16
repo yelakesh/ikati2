@@ -1,18 +1,16 @@
-<div class="ik-barra-marca">
-  <div class="container ik-wrap">
-    <a class="ik-logo" routerLink="/home" aria-label="Ikati, ir al inicio">
-      <img src="imagenes/logo/ikatilogo3.png" alt="Ikati">
-    </a>
-    <a class="ik-wordmark text-decoration-none" routerLink="/home">Ikati</a>
-  </div>
-</div>
+<app-header />
 
 <main class="ik-acceso">
   <figure class="ik-acceso-foto">
-    <img src="imagenes/fotos/acceso.jpg" alt="" loading="lazy">
-    <figcaption>Tu mascota, a un clic</figcaption>
+    <img src="imagenes/fotos/acceso.webp" alt="">
   </figure>
-  <div class="ik-chapa ik-chapa-acceso">
+  <div class="ik-acceso-zona">
+  <div class="ik-acceso-caja">
+    <img class="ik-logo-acceso" src="imagenes/logo/ikati-completo.png" alt="Ikati, suministros para mascotas" width="206" height="72">
+    <button type="button" class="ik-btn-linea w-100" (click)="entrarComoInvitado()">
+      <i class="bi bi-person-check" aria-hidden="true"></i> Entrar como invitado
+    </button>
+    <div class="ik-separador">o con tu cuenta</div>
 
     <ul class="nav ik-pestanas-acceso" id="ikatiTabs" role="tablist">
       <li class="nav-item" role="presentation">
@@ -33,5 +31,6 @@
         <div><app-registro/></div>
       </div>
     </div>
+  </div>
   </div>
 </main>

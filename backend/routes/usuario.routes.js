@@ -5,6 +5,7 @@ const router = express.Router();
 const usuarioController = require('../controllers/usuario.controller');
 
 router.post('/login', usuarioController.loginController);
+router.post('/invitado', usuarioController.invitadoController);
 router.post('/obtenerPorUsuario', requireAuth, usuarioController.obtenerPorUsuarioController);
 router.post('/registrar', usuarioController.registrarController);
 router.post('/eliminarPorUsuario', requireAdmin, usuarioController.eliminarPorUsuarioController);

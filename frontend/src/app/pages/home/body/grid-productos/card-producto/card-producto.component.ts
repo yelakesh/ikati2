@@ -14,36 +14,20 @@ export class CardProductoComponent {
   imagenesBase = environment.imagenesBase;
   urlImagen = urlImagen;
   @Input() producto: any;
-  precioMin: number = 0;
-  precioMax: number = 0;
-  valoracion = 0;
-  descuento = 0
+  precioMin = 0;
+  precioMax = 0;
+  descuento = 0;
+
   ngOnInit(): void {
-   
-    this.descuento =
-      this.producto.producto.descuento && this.producto.producto.descuento != 0
-        ? (100-this.producto.producto.descuento)
-        : 1;    
-    this.calcularPrecios();
-    this.valoracion = 100 - this.producto.producto.valoracion * 20;
-  }
-  calcularPrecios() {
-        
-    this.precioMin = this.producto.variantes[0].precio;
-    this.producto.variantes.forEach((variante: any) => {
-      if (parseInt(variante.precio) > this.precioMax) {
-        this.precioMax = variante.precio;
-      }
-      if (parseInt(variante.precio) < this.precioMin) {
-        this.precioMin = variante.precio;
-      }
-    });
+    const precios: number[] = this.producto.variantes.map((v: any) => parseFloat(v.precio) || 0);
+    this.precioMin = Math.min(...precios);
+    this.precioMax = Math.max(...precios);
+    this.descuento = Math.floor(parseFloat(this.producto.producto.descuento) || 0);
   }
 
-    darFormatoDescuento(price:string){
-    const d= parseFloat(price)
-
-    const descuentoFormateado=Math.floor(d)+"%"
-    return descuentoFormateado
+  // Misma fórmula que la ficha y la cesta
+  get precioFinal(): number {
+    const d = parseFloat(this.producto.producto.descuento) || 0;
+    return d ? Math.floor((this.precioMin - this.precioMin * (d / 100)) * 100) / 100 : this.precioMin;
   }
 }

@@ -5,47 +5,31 @@
 
         <div class="col-lg-7">
 
-            <h1 class="ik-ficha-titulo">{{producto?.nombre}}</h1>
-
-            <!-- Carrusel de fotos -->
-            <div id="carouselProducto" class="carousel slide ik-visor" data-bs-ride="carousel">
-                <div class="carousel-inner">
-                    <div *ngFor="let imagen of imagenes; let i = index" class="carousel-item" [class.active]="i===0">
-                        <img class="d-block w-100 h-100 imagen-carrusel"
-                            [src]="urlImagen(imagenesBase, 'imagenesProductos', imagen?.nombre)"
-                            [alt]="'Imagen ' + (i+1)" style="object-fit: contain;">
-                    </div>
-                </div>
-                <div *ngIf="(imagenes?.length ?? 0) > 1">
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselProducto"
-                        data-bs-slide="prev" aria-label="Foto anterior">
-                        <span class="carousel-control-prev-icon"></span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#carouselProducto"
-                        data-bs-slide="next" aria-label="Foto siguiente">
-                        <span class="carousel-control-next-icon"></span>
-                    </button>
-                </div>
+            <!-- Galería de fotos -->
+            <div class="ik-visor">
+                <img *ngIf="imagenes?.length"
+                    [src]="urlImagen(imagenesBase, 'imagenesProductos', imagenes[imagenActiva]?.nombre)"
+                    [alt]="producto?.nombre">
             </div>
-
-            <div class="mt-4">
-                <div class="ik-valoracion mb-3">
-                    <span class="ik-estrellas ik-estrellas-grandes" aria-hidden="true" [style.--v]="((producto?.valoracion || 0) / 5 * 100) + '%'">★★★★★</span>
-                    <span class="ik-nota">{{producto?.valoracion}}<small>/5</small></span>
-                </div>
-
-                <p class="descripcion-corta" [innerHTML]="producto?.descripcion">{{producto?.descripcion}}</p>
-                <a href="#descrip" class="btn btn-link p-0" (click)="scrollToDescripcion($event); ">
-                    Continuar leyendo
-                </a>
+            <div class="ik-miniaturas" *ngIf="imagenes?.length > 1">
+                <button type="button" *ngFor="let imagen of imagenes; let i = index" (click)="imagenActiva = i"
+                    [attr.aria-current]="i === imagenActiva" [attr.aria-label]="'Ver foto ' + (i+1)">
+                    <img [src]="urlImagen(imagenesBase, 'imagenesProductos', imagen?.nombre)" alt="">
+                </button>
             </div>
         </div>
 
 
         <div class="col-lg-5">
             <form class="ik-compra">
+                <h1 class="ik-ficha-titulo">{{producto?.nombre}}</h1>
+                <div class="ik-valoracion mb-3">
+                    <i class="bi bi-star-fill text-warning" aria-hidden="true"></i>
+                    <span>{{producto?.valoracion}} de 5</span>
+                    <a href="#descrip" (click)="scrollToDescripcion($event)">Ver descripción</a>
+                </div>
 
-                <div class="ik-chapa ik-panel-compra">
+                <div class="ik-panel-compra">
 
                     <div *ngIf="variantes?.length > 1" class="mb-4">
                         <label for="selectOpciones" class="form-label">Escoge producto ({{variantes?.length}} opciones)</label>
@@ -61,7 +45,7 @@
                     </div>
 
                     <div *ngIf="producto?.descuento!=0; else soloPrecio" class="mb-3">
-                        <div class="small text-body-secondary">Precio anterior: <s>{{precio}}</s></div>
+                        <div class="small text-body-secondary">Precio anterior: <s>{{precio}} €</s></div>
                         <div class="d-flex flex-wrap align-items-center gap-3">
                             <span class="ik-precio-grande ik-precio-oferta">{{precioConDto}}€</span>
                             <span class="ik-sello ik-sello-quieto">Dto. {{(descuento)}}</span>
@@ -90,7 +74,7 @@
                                 <i class="bi bi-plus-lg" aria-hidden="true"></i>
                             </button>
                         </div>
-                        <button type="submit" class="ik-btn-lima ik-btn-cesta mt-4" (click)="aLaCesta()"
+                        <button type="submit" class="ik-btn ik-btn-cesta mt-3" (click)="aLaCesta()"
                             [disabled]="rolUsuario=='admin'" id="liveToastBtn">Añadir a la cesta</button>
                     </div>
 
@@ -102,15 +86,15 @@
                     </div>
                 </div>
 
-                <div class="ik-cupones mt-4">
-                    <h5>Cupones junio 2025</h5>
+                <div class="ik-cupones">
+                    <h5>Cupones disponibles</h5>
                     <div class="d-flex flex-wrap gap-2">
-                        <button class="btn btn-secondary" type="button" (click)="toggleVerano()">-25% VERANO25</button>
-                        <button class="btn btn-secondary" type="button" (click)="toggleVacaciones()">-10€ VACACIONES10</button>
+                        <button class="ik-btn-linea" type="button" (click)="toggleVerano()">-25% VERANO25</button>
+                        <button class="ik-btn-linea" type="button" (click)="toggleVacaciones()">-10€ VACACIONES10</button>
                     </div>
 
                     <div *ngIf="showVerano" class="ik-cupon-detalle">
-                        25% de descuento en todas tus compras, válido hasta el 30/06/2025.
+                        25% de descuento en todas tus compras.
                         La promoción se aplicará en el carrito introduciendo el código de cupón:
                         <strong>VERANO25</strong>
                         <button class="btn btn-sm btn-primary ms-2 py-0" type="button"
@@ -119,7 +103,7 @@
                         </button>
                     </div>
                     <div *ngIf="showVacaciones" class="ik-cupon-detalle">
-                        10€ de descuento en compras superiores a 50€, válido hasta el 30/06/2025.
+                        10€ de descuento en compras superiores a 50€.
                         La promoción se aplicará en el carrito introduciendo el código de cupón:
                         <strong>VACACIONES10</strong>
                         <button class="btn btn-sm btn-primary ms-2 py-0" type="button"
@@ -133,19 +117,8 @@
     </div>
 
 
-    <div class="row mt-5" id="descrip">
-        <div class="col-12">
-            <ul class="nav nav-tabs ik-pestanas" id="productTab" role="tablist">
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link active" id="descripcion-tab" data-bs-toggle="tab"
-                        data-bs-target="#descripcion" type="button" role="tab">Descripción</button>
-                </li>
-            </ul>
-            <div class="tab-content ik-descripcion" id="productTabContent">
-                <div class="tab-pane fade show active" id="descripcion" role="tabpanel">
-                    <div [innerHTML]="producto?.descripcion">{{producto?.descripcion}}</div>
-                </div>
-            </div>
-        </div>
+    <div class="ik-descripcion" id="descrip">
+        <h2 class="h4">Descripción</h2>
+        <div [innerHTML]="producto?.descripcion"></div>
     </div>
 </div>

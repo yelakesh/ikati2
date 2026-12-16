@@ -1,66 +1,73 @@
 <!-- PORTADA -->
 <section class="ik-hero" *ngIf="esPortada" aria-labelledby="ik-titular">
-  <div class="container ik-wrap">
-    <div>
-      <h1 id="ik-titular">Cada <em>uno</em> con su chapa</h1>
-      <p class="ik-lema">Pienso, juguetes y cuidados para perros, gatos, pájaros y roedores. Elige el tuyo y cuélgalo en la cesta.</p>
-      <div class="ik-acciones">
-        <a class="ik-btn-lima" href="#grid-productos">Ver la colección</a>
-        <a class="ik-btn-linea" [routerLink]="['/home','ofertas']">Ofertas</a>
-      </div>
-    </div>
-
-    <div class="ik-colgante" aria-label="Productos destacados">
-      <a class="ik-chapa" [routerLink]="['/pagina-producto', 102]">
-        <img src="imagenes/portada/pienso.jpg" alt="Royal Canin Maxi Adult">
-        <small>Perros</small>
-        <b>Royal Canin Maxi Adult pienso</b>
-        <span class="ik-grabado">Ver chapa</span>
-      </a>
-      <a class="ik-chapa" [routerLink]="['/pagina-producto', 105]">
-        <img src="imagenes/portada/kong.jpg" alt="KONG AirDog Squeakair">
-        <small>Juguetes</small>
-        <b>KONG AirDog Squeakair pelotas</b>
-        <span class="ik-grabado">Ver chapa</span>
-      </a>
-      <a class="ik-chapa" [routerLink]="['/pagina-producto', 104]">
-        <img src="imagenes/portada/gato.jpg" alt="Juguete Wild Mouse">
-        <small>Gatos</small>
-        <b>Wild Mouse con sonido y LED</b>
-        <span class="ik-grabado">Ver chapa</span>
-      </a>
+  <video #video poster="imagenes/fotos/portada.webp" [autoplay]="!sinMovimiento" [muted]="true" loop playsinline
+    preload="metadata" aria-hidden="true" (play)="enPausa = false" (pause)="enPausa = true">
+    <source src="video/portada.mp4" type="video/mp4">
+  </video>
+  <div class="container">
+    <h1 id="ik-titular">Todo para quien te espera en casa</h1>
+    <p>Comida, juguetes y cuidados para perros, gatos, pájaros, conejos y roedores.</p>
+    <div class="ik-hero-acciones">
+      <button type="button" class="ik-btn-lima" (click)="irAlCatalogo()">Ver productos</button>
+      <a class="ik-btn-linea" routerLink="/servicios">Buscar servicios cerca</a>
     </div>
   </div>
+  <button type="button" class="ik-pausa" (click)="alternarVideo()"
+    [attr.aria-label]="enPausa ? 'Reproducir vídeo' : 'Pausar vídeo'">
+    <i class="bi" [class.bi-play-fill]="enPausa" [class.bi-pause-fill]="!enPausa" aria-hidden="true"></i>
+  </button>
 </section>
 
-<div class="ik-pie-datos" *ngIf="esPortada">
-  <div class="container ik-wrap">
-    <span><strong>Pago</strong> con PayPal</span>
-    <span><strong>Cupones</strong> VERANO25 · VACACIONES10</span>
-    <span><strong>Aviso</strong> de reposición de stock</span>
-    <span><strong>Servicios</strong> veterinarios y peluquerías en el mapa</span>
-  </div>
+<div class="container ik-seccion" *ngIf="esPortada">
+  <app-selector-animal />
 </div>
 
-<div class="container" *ngIf="esPortada">
-  <div class="ik-titulo-seccion mt-5">
-    <h2>¿Para quién es?</h2>
-  </div>
-  <app-selector-animal />
+<div class="container" id="catalogo" [class.ik-seccion]="true">
+  <app-grid-productos></app-grid-productos>
+</div>
 
-  <div class="ik-franja">
-    <a class="ik-oferta" [routerLink]="['/home','ofertas']">
-      <img class="ik-oferta-foto" src="imagenes/fotos/ofertas.jpg" alt="" loading="lazy">
-      <h3>Ofertas</h3>
-      <span class="btn btn-dark align-self-start mt-3">Ver ofertas</span>
+<ng-container *ngIf="esPortada">
+  <div class="container ik-seccion ik-franja">
+    <a class="ik-bloque ik-bloque-foto" [routerLink]="['/home','ofertas']">
+      <img src="imagenes/fotos/ofertas.webp" alt="" loading="lazy" style="object-position: 50% 30%">
+      <h3>Ofertas de la tienda</h3>
+      <p>Productos con descuento para perros, gatos y pequeños animales.</p>
+      <span class="ik-btn-lima">Ver ofertas</span>
     </a>
-    <div class="ik-cupon">
-      <h3>-10€ en compras de más de 50€</h3>
+    <div class="ik-bloque ik-cupon">
+      <h3>10 € menos en compras de más de 50 €</h3>
+      <p>Escribe el código en la cesta antes de pagar.</p>
       <span class="ik-codigo">VACACIONES10</span>
     </div>
   </div>
-</div>
 
-<div class="container pb-4" id="catalogo" [class.pt-5]="!esPortada">
-  <app-grid-productos></app-grid-productos>
-</div>
+  <div class="container ik-seccion">
+    <a class="ik-bloque ik-bloque-foto" routerLink="/servicios">
+      <img src="imagenes/fotos/servicios.webp" alt="" loading="lazy" style="object-position: 50% 28%">
+      <h3>Veterinarios y peluquerías en Madrid</h3>
+      <p>Encuentra en el mapa los servicios asociados más cerca de ti.</p>
+      <span class="ik-btn-lima">Ver el mapa</span>
+    </a>
+  </div>
+
+  <section class="container ik-seccion" *ngIf="marcas.length" aria-labelledby="ik-marcas-titulo">
+    <div class="ik-titulo-seccion"><h2 id="ik-marcas-titulo">Marcas</h2></div>
+    <div class="ik-marcas">
+      <div class="ik-marcas-cinta">
+        <img *ngFor="let marca of marcas" [src]="urlImagen(imagenesBase, 'imagenesMarcas', marca.imagen)"
+          [alt]="marca.nombre" loading="lazy">
+        <img *ngFor="let marca of marcas" [src]="urlImagen(imagenesBase, 'imagenesMarcas', marca.imagen)" alt=""
+          aria-hidden="true" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <div class="container ik-seccion">
+    <div class="ik-ventajas">
+      <div><i class="bi bi-credit-card" aria-hidden="true"></i><div><b>Pago con PayPal</b><span>Sin guardar tu tarjeta en la tienda</span></div></div>
+      <div><i class="bi bi-bell" aria-hidden="true"></i><div><b>Aviso de stock</b><span>Te escribimos cuando vuelva</span></div></div>
+      <div><i class="bi bi-ticket-perforated" aria-hidden="true"></i><div><b>Cupones</b><span>VERANO25 y VACACIONES10</span></div></div>
+      <div><i class="bi bi-geo-alt" aria-hidden="true"></i><div><b>Mapa de servicios</b><span>Veterinarios y peluquerías</span></div></div>
+    </div>
+  </div>
+</ng-container>

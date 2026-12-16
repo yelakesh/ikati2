@@ -37,7 +37,7 @@ async function obtenerFiltrosPorIdProducto(id_producto) {
 }
 
 async function obtenerVariantesPorIdProducto(id_producto) {
-  const sql = "SELECT * FROM variantes WHERE id_producto = $1";
+  const sql = "SELECT * FROM variantes WHERE id_producto = $1 ORDER BY id";
   const resultados = await db.query(sql, [id_producto]);
   return resultados.rows;
 }

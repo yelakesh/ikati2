@@ -1,0 +1,11 @@
+Fotos de Pexels (licencia Pexels, uso libre). https://www.pexels.com/es-es/foto/<id>/
+- animales/perro.webp: 31317436
+- animales/gato.webp: 38986941
+- animales/conejo.webp: 583676
+- animales/loro.webp: 1436495
+- fotos/ofertas.webp: 5482571
+- fotos/servicios.webp: 6821106
+- fotos/acceso.webp: 10117517
+
+Vídeo de portada (Mixkit Stock Video Free License):
+- ../video/portada.mp4 y fotos/portada.webp: https://mixkit.co/free-stock-video/dog-sitting-on-log-1550/

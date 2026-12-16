@@ -13,13 +13,13 @@ import {
 import { CardProductoComponent } from './card-producto/card-producto.component';
 import { NgFor } from '@angular/common';
 import { ProductoService } from '../../../../services/producto.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FiltrosComponent } from './filtros/filtros.component';
 
 @Component({
   selector: 'app-grid-productos',
-  imports: [CardProductoComponent, NgFor, CommonModule, FiltrosComponent],
+  imports: [CardProductoComponent, NgFor, CommonModule, FiltrosComponent, RouterLink],
   templateUrl: './grid-productos.component.html',
   styleUrl: './grid-productos.component.css',
 })

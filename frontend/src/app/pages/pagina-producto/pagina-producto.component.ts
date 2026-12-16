@@ -34,6 +34,7 @@ export class PaginaProductoComponent {
   id_usuario: any
   producto: any
   imagenes: any = []
+  imagenActiva = 0
   valoracion = 0;
   id_variante: any
   variantes: any
