@@ -1,108 +1,98 @@
-<div class="ik-cabecera">
+<header class="ik-cabecera">
+  <div class="container ik-barra">
 
-  <!-- Barra de marca: logo, cuenta y cesta -->
-  <div class="ik-barra-marca">
-    <div class="container ik-wrap">
+    <button type="button" class="ik-icono ik-abrir-menu" (click)="menuAbierto = true" aria-label="Abrir menú">
+      <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
 
-      <a class="ik-logo" routerLink="/home" aria-label="Ikati, ir al inicio">
-        <img src="imagenes/logo/ikatilogo3.png" alt="Ikati">
-      </a>
-      <a class="ik-wordmark text-decoration-none d-none d-sm-block" routerLink="/home">Ikati</a>
+    <a class="ik-marca-web" routerLink="/home" aria-label="Ikati, ir al inicio">
+      <img class="ik-isotipo" src="imagenes/logo/ikati-isotipo.png" alt="" width="45" height="40">
+      <img class="ik-nombre-marca" src="imagenes/logo/ikati-nombre.png" alt="" width="55" height="22">
+    </a>
 
-      <div class="ms-auto d-flex align-items-center gap-3">
-
-        <div *ngIf="(usuario | async) as usuario; else noUsuario" class="d-flex align-items-center gap-3">
-
-          <div class="dropdown" (mouseenter)="open=true" (mouseleave)="open=false">
-            <button type="button" class="ik-cuenta" [class.show]="open" [attr.aria-expanded]="open">
-              <span class="ik-avatar"><img src="imagenes/cabeceraweb/iniciarsesion.png" alt=""></span>
-              <span class="ik-cuenta-texto" *ngIf="usuario.rol=='admin';else botonUser">Hola {{ usuario.usuario }} <span class="text-warning ik-cuenta-rol">({{usuario.rol}})</span></span>
-              <ng-template #botonUser><span class="ik-cuenta-texto">Hola {{ usuario.nombre }}</span></ng-template>
-            </button>
-            <div class="dropdown-menu dropdown-menu-end" [class.show]="open">
-              <a *ngIf="usuario.rol=='admin'" class="dropdown-item" routerLink="/administracion">Ir a Panel Admin</a>
-              <a *ngIf="usuario.rol=='admin'" class="dropdown-item" routerLink="/cambiar-pass-admin">Cambiar Password</a>
-              <a *ngIf="usuario.rol=='user'" class="dropdown-item" routerLink="/perfil">Mi perfil</a>
-              <div class="dropdown-divider"></div>
-              <button class="dropdown-item text-danger" (click)="logOut()">Cerrar Sesión</button>
-            </div>
-          </div>
-
-          <div class="position-relative">
-            <button type="button" class="ik-cesta" (click)="toogleCarrito()" aria-label="Abrir la cesta">
-              <img src="imagenes/recursos/carrito.svg" alt="Carrito">
-            </button>
-            <app-carrito [visible]="carritoVisible" (cerrado)="carritoVisible = false"
-              (cantidadProductosChange)="actualizarCantidadCarrito($event)"></app-carrito>
-            <span *ngIf="cantidadEnCarrito!=0" class="ik-cesta-cuenta">{{cantidadEnCarrito}}</span>
-          </div>
-
-        </div>
-
-        <ng-template #noUsuario>
-          <a class="ik-cuenta" routerLink="/gestion-cuentas">
-            <span class="ik-avatar"><img src="imagenes/cabeceraweb/iniciarsesion.png" alt=""></span>
-            Identifícate
-          </a>
-        </ng-template>
-      </div>
-    </div>
-  </div>
-
-  <!-- Barra de navegación -->
-  <nav class="ik-barra-nav" aria-label="Navegación principal">
-    <div class="container d-flex align-items-center justify-content-between gap-3 py-2">
-
-      <button class="btn btn-dark d-md-none" type="button" (click)="menuAbierto = !menuAbierto" aria-label="Abrir menú">
-        <i class="bi bi-list fs-4 text-white"></i>
-      </button>
-
-      <ul class="nav gap-1 mb-0 d-none d-md-flex">
-        <li class="nav-item dropdown" *ngFor="let animal of animales">
-          <a class="nav-link dropdown-toggle" [routerLink]="['/home','animal',animal.id]">{{ animal.nombre }}</a>
+    <nav aria-label="Navegación principal">
+      <ul class="ik-menu">
+        <li class="dropdown" *ngFor="let animal of animales">
+          <a [routerLink]="['/home','animal',animal.id]">{{ animal.nombre }}</a>
           <ul class="dropdown-menu">
             <li *ngFor="let tipo of animal.tipos">
               <a class="dropdown-item" [routerLink]="['/home','animal_tipo',animal.id,tipo.id]">{{ tipo.tipo }}</a>
             </li>
           </ul>
         </li>
-        <li class="nav-item">
-          <a class="nav-link ik-oferta" [routerLink]="['/home','ofertas']">Ofertas</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/servicios">Servicios</a>
-        </li>
+        <li><a class="ik-menu-oferta" [routerLink]="['/home','ofertas']">Ofertas</a></li>
+        <li><a routerLink="/servicios">Servicios</a></li>
       </ul>
+    </nav>
 
-      <form class="ik-buscador ms-auto" role="search" (submit)="$event.preventDefault()">
-        <input (keypress)="buscar($event)" class="form-control" type="search" placeholder="Busca tu producto..."
-          aria-label="Buscar" [(ngModel)]="textoBusqueda" [name]="textoBusqueda" [ngModelOptions]="{standalone: true}"
-          (ngModelChange)="formatearTexto()">
+    <div class="ik-herramientas">
+      <form class="ik-buscador" role="search" (submit)="$event.preventDefault()">
+        <input (keypress)="buscar($event)" type="search" placeholder="Buscar producto" aria-label="Buscar producto"
+          [(ngModel)]="textoBusqueda" [ngModelOptions]="{standalone: true}" (ngModelChange)="formatearTexto()">
         <button type="button" aria-label="Buscar" [routerLink]="['/home','buscar',textoBusquedaFormateado]">
-          <i class="bi bi-search"></i>
+          <i class="bi bi-search" aria-hidden="true"></i>
         </button>
       </form>
+
+      <ng-container *ngIf="(usuario | async) as usuario; else noUsuario">
+        <div class="dropdown" (mouseenter)="open=true" (mouseleave)="open=false">
+          <button type="button" class="ik-cuenta" [attr.aria-expanded]="open" (click)="open=!open">
+            <i class="bi bi-person" aria-hidden="true"></i>
+            <span class="ik-cuenta-texto" *ngIf="usuario.rol=='admin'; else nombreUsuario">{{ usuario.usuario }} (admin)</span>
+            <ng-template #nombreUsuario><span class="ik-cuenta-texto">{{ usuario.nombre }}</span></ng-template>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end end-0" [class.show]="open">
+            <a *ngIf="usuario.rol=='admin'" class="dropdown-item" routerLink="/administracion">Panel de administración</a>
+            <a *ngIf="usuario.rol=='admin'" class="dropdown-item" routerLink="/cambiar-pass-admin">Cambiar contraseña</a>
+            <a *ngIf="usuario.rol=='user'" class="dropdown-item" routerLink="/perfil">Mi perfil</a>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item text-danger" (click)="logOut()">Cerrar sesión</button>
+          </div>
+        </div>
+
+        <div class="position-relative">
+          <button type="button" class="ik-icono" (click)="toogleCarrito()" aria-label="Abrir la cesta">
+            <i class="bi bi-bag" aria-hidden="true"></i>
+          </button>
+          <app-carrito [visible]="carritoVisible" (cerrado)="carritoVisible = false"
+            (cantidadProductosChange)="actualizarCantidadCarrito($event)"></app-carrito>
+          <span *ngIf="cantidadEnCarrito!=0" class="ik-cesta-cuenta">{{cantidadEnCarrito}}</span>
+        </div>
+      </ng-container>
+
+      <ng-template #noUsuario>
+        <button type="button" class="ik-invitado" (click)="entrarComoInvitado()">Probar como invitado</button>
+        <a class="ik-icono" routerLink="/gestion-cuentas" aria-label="Identifícate">
+          <i class="bi bi-person" aria-hidden="true"></i>
+        </a>
+      </ng-template>
     </div>
-  </nav>
+  </div>
+</header>
 
-  <aside class="menu-lateral" [class.d-none]="!menuAbierto">
-    <button class="btn-close btn-close-white mb-4" (click)="menuAbierto = false" aria-label="Cerrar menú"></button>
+<div class="ik-velo" *ngIf="menuAbierto" (click)="menuAbierto = false"></div>
+<aside class="ik-cajon" *ngIf="menuAbierto" aria-label="Menú">
+  <button type="button" class="ik-icono" (click)="menuAbierto = false" aria-label="Cerrar menú">
+    <i class="bi bi-x-lg" aria-hidden="true"></i>
+  </button>
 
-    <ul class="nav flex-column">
-      <li class="nav-item" *ngFor="let animal of animales">
-        <a class="nav-link" [routerLink]="['/home','animal',animal.id]" (click)="menuAbierto = false">{{ animal.nombre }}</a>
-        <ul class="nav flex-column ms-3">
-          <li *ngFor="let tipo of animal.tipos">
-            <a class="nav-link sub" [routerLink]="['/home','animal_tipo',animal.id,tipo.id]" (click)="menuAbierto = false">{{ tipo.tipo }}</a>
-          </li>
-        </ul>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link oferta" [routerLink]="['/home','ofertas']" (click)="menuAbierto = false">Ofertas</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" routerLink="/servicios" (click)="menuAbierto = false">Servicios</a>
-      </li>
-    </ul>
-  </aside>
-</div>
+  <form class="ik-buscador" role="search" (submit)="$event.preventDefault()">
+    <input (keypress)="buscar($event)" type="search" placeholder="Buscar producto" aria-label="Buscar producto"
+      [(ngModel)]="textoBusqueda" [ngModelOptions]="{standalone: true}" (ngModelChange)="formatearTexto()">
+    <button type="button" aria-label="Buscar" [routerLink]="['/home','buscar',textoBusquedaFormateado]"
+      (click)="menuAbierto = false"><i class="bi bi-search" aria-hidden="true"></i></button>
+  </form>
+
+  <ul>
+    <li *ngFor="let animal of animales">
+      <a [routerLink]="['/home','animal',animal.id]" (click)="menuAbierto = false">{{ animal.nombre }}</a>
+      <ul>
+        <li *ngFor="let tipo of animal.tipos">
+          <a class="sub" [routerLink]="['/home','animal_tipo',animal.id,tipo.id]" (click)="menuAbierto = false">{{ tipo.tipo }}</a>
+        </li>
+      </ul>
+    </li>
+    <li><a [routerLink]="['/home','ofertas']" (click)="menuAbierto = false">Ofertas</a></li>
+    <li><a routerLink="/servicios" (click)="menuAbierto = false">Servicios</a></li>
+  </ul>
+</aside>

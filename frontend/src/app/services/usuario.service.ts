@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, BehaviorSubject } from 'rxjs';
+import { Observable, BehaviorSubject, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
 
 @Injectable({
@@ -17,6 +17,16 @@ export class UsuarioService {
 
   login(objUsuario: object): Observable<any> {
     return this.http.post(this.apiUrl + '/login', objUsuario);
+  }
+
+  // Sesión de demostración: el servidor firma el token, aquí no hay contraseña
+  entrarComoInvitado(): Observable<any> {
+    return this.http.post<any>(this.apiUrl + '/invitado', {}).pipe(
+      tap((respuesta) => {
+        if (!respuesta.ok) throw new Error(respuesta.mensaje);
+        this.setUsuario({ ...respuesta.usuario, token: respuesta.token, invitado: true });
+      })
+    );
   }
 
   obtenerPorUsuario(objUsuario: object): Observable<any> {

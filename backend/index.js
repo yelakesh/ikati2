@@ -56,5 +56,6 @@ if (fs.existsSync(frontendDir)) {
 }
 
 app.listen(puerto, () => {
+  require("./models/reposicion.model").programarReposicion();
   console.log("Servidor corriendo en http://localhost:"+puerto);
 });

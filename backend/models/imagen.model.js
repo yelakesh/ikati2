@@ -1,7 +1,7 @@
 const db = require("../database");
 
 async function obtenerImagenesPorIdProducto(id_producto) {
-  const sql = `SELECT * FROM imagenes WHERE id_producto = $1`;
+  const sql = `SELECT * FROM imagenes WHERE id_producto = $1 ORDER BY id`;
   const resultados = await db.query(sql, [id_producto]);
   return resultados.rows;
 }

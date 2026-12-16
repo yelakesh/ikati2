@@ -1,32 +1,24 @@
-<div class="mb-5">
-  <div class="d-flex justify-content-center row flex-column flex-md-row">
-    <!-- Botón solo visible en móvil -->
-    <div *ngIf="accion != null" class="d-md-none mb-3">
-      <button class="btn btn-primary w-100" (click)="toggleFiltros()">
-        {{ mostrarFiltros ? 'Ocultar Filtros' : 'Mostrar Filtros' }}
-      </button>
-    </div>
-    <!-- Filtros: visible en escritorio o en móvil si mostrarFiltros es true -->
-    <aside 
-      class="col-12 col-md-3 mb-3 mb-md-0" 
-      *ngIf="accion&&accion!='ofertas'&&accion!='buscar' && (tamanoEscritorio || mostrarFiltros)">
-      <app-filtros [productos]="productos" (productosChange)="filtrar($event)"></app-filtros>
-    </aside>
-    <!-- Productos -->
-    <main [ngClass]="{
-            'col-12': true,
-            'col-md-9': (tamanoEscritorio || mostrarFiltros) && accion && accion!='ofertas' && accion!='buscar'
-          }">
-      <div class="mb-3 mx-auto" *ngIf="accion == null">
-        <div class="ik-titulo-seccion"><h2>Productos recomendados</h2></div>
-      </div>
-     <div class="w-100">
-  <div id="grid-productos" class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-2 g-sm-3 grid-productos-centrado">
-    <div class="col d-flex" *ngFor="let producto of productosFiltrados">
-      <app-card-producto class="w-100 h-100" [producto]="producto"></app-card-producto>
-    </div>
+<div class="row g-4">
+  <div *ngIf="accion && accion!='ofertas' && accion!='buscar'" class="col-12 d-md-none">
+    <button type="button" class="ik-btn-linea w-100" (click)="toggleFiltros()">
+      {{ mostrarFiltros ? 'Ocultar filtros' : 'Mostrar filtros' }}
+    </button>
   </div>
-</div>
-    </main>
-  </div>
+
+  <aside class="col-12 col-md-3 col-xl-2"
+    *ngIf="accion && accion!='ofertas' && accion!='buscar' && (tamanoEscritorio || mostrarFiltros)">
+    <app-filtros [productos]="productos" (productosChange)="filtrar($event)"></app-filtros>
+  </aside>
+
+  <section class="col">
+    <div class="ik-titulo-seccion" *ngIf="accion == null">
+      <h2>Productos recomendados</h2>
+      <a [routerLink]="['/home','ofertas']">Ver ofertas</a>
+    </div>
+    <div class="ik-titulo-seccion" *ngIf="accion == 'ofertas'"><h1>Ofertas</h1></div>
+    <div id="grid-productos" class="ik-rejilla"
+      [class.con-filtros]="accion && accion!='ofertas' && accion!='buscar'">
+      <app-card-producto *ngFor="let producto of productosFiltrados" [producto]="producto"></app-card-producto>
+    </div>
+  </section>
 </div>

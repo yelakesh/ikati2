@@ -67,6 +67,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
       
   }
 
+  entrarComoInvitado() {
+    this.usuarioService.entrarComoInvitado().subscribe({
+      next: () => this.router.navigate(['/home']),
+      error: () => alert('No se ha podido entrar como invitado'),
+    });
+  }
+
   logOut() {
     this.usuarioService.logOut();
     this.router.navigate(['/logout']);
@@ -82,15 +89,14 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.animalService.obtenerAnimales().subscribe({
       next: (respuesta) => {
         if (respuesta.ok) {
-          respuesta.animales.forEach(
-            async (a: { id: number; nombre: string }) => {
-              this.animales.push({
-                id: a.id,
-                nombre: a.nombre,
-                tipos: await this.cargarTipos({ idAnimal: a.id, tipo: a.nombre }),
-              });
-            }
-          );
+          // Se esperan todos para que el menú salga siempre en el mismo orden
+          Promise.all(
+            respuesta.animales.map(async (a: { id: number; nombre: string }) => ({
+              id: a.id,
+              nombre: a.nombre,
+              tipos: await this.cargarTipos({ idAnimal: a.id, tipo: a.nombre }),
+            }))
+          ).then((animales) => (this.animales = animales.sort((x, y) => x.id - y.id)));
         }
       },
       error: () => {

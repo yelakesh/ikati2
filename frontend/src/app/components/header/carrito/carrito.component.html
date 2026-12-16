@@ -1,91 +1,42 @@
 <div class="carrito-overlay" *ngIf="visible" @fadeOverlay (click)="toogleCarrito()">
 </div>
-<div class="carrito-panel p-0" *ngIf="visible" @slideInOut (click)="$event.stopPropagation()">
+<div class="carrito-panel" *ngIf="visible" @slideInOut (click)="$event.stopPropagation()">
   <button class="ik-cerrar" (click)="toogleCarrito()" aria-label="Cerrar la cesta"><i class="bi bi-x-lg"></i></button>
 
-
-  <div class="container">
-
-
+  <div class="px-3 pb-4">
     <h4 class="ik-cesta-titulo">Mi cesta</h4>
 
+    <p *ngIf="cantidadProductos==0 && !exitoCompra" class="alert alert-info text-center">Tu cesta está vacía.</p>
 
+    <ng-container *ngFor="let producto of productosTablaCarro">
+      <app-card-productocesta *ngFor="let variante of producto.variantes" [producto]="producto" [variante]="variante"
+        (pasarPrecioFinal)="actualizarTotal($event)"></app-card-productocesta>
+    </ng-container>
 
-    <div *ngIf="cantidadProductos==0 && !exitoCompra">
+    <ng-container *ngIf="cantidadProductos!=0">
+      <button *ngIf="!tengoCupon && !cuponAplicado" type="button" class="btn btn-link px-0 mt-2"
+        (click)="mostrarInputCupon()">Añadir un cupón</button>
+      <div *ngIf="tengoCupon && !cuponAplicado" class="input-group mt-3">
+        <input class="form-control" id="cupones" type="text" placeholder="Código de cupón" aria-label="Código de cupón"
+          [(ngModel)]="codigoCupon">
+        <button type="button" class="btn btn-outline-primary" (click)="aplicarCupon()">Aplicar</button>
+      </div>
+      <p *ngIf="cuponAplicado" class="text-success fw-semibold mt-3 mb-0"><i class="bi bi-check-circle-fill"></i> Cupón aplicado</p>
 
-      <h4 class="alert alert-warning text-center" style="font-size: 1.2rem;">Ups... no tienes productos en
-        tu cesta :(</h4>
+      <div class="ik-total"><span>Total</span><b>{{importeFinal.toFixed(2)}} €</b></div>
 
-    </div>
-
-    <div *ngFor="let producto of productosTablaCarro" class=" d-flex flex-column">
-
-
-      <ng-container *ngFor="let variante of producto.variantes">
-
-        <app-card-productocesta [producto]="producto" [variante]="variante"
-          (pasarPrecioFinal)="actualizarTotal($event)"></app-card-productocesta>
+      <ng-container *ngIf="esInvitado; else pagoNormal">
+        <button type="button" class="ik-btn ik-btn-cesta" (click)="completarCompra()">Completar pedido de prueba</button>
+        <p class="ik-item-meta text-center mt-2">Modo invitado: no se cobra nada.</p>
       </ng-container>
-
-
-    </div>
-
-
-  </div>
-
-  <div *ngIf="cantidadProductos!=0">
-    <label class="fw-bold mx-3" for="cupones" style="font-size: large;">Vales y cupones</label>
-
-
-    <div class="mx-2">
-      <button *ngIf="!tengoCupon" class="btn btn-link fw-bold" style="text-decoration: none; font-size: smaller;"
-        (click)="mostrarInputCupon()">Añade un cupón</button>
-    </div>
-
-
-    <div *ngIf="!cuponAplicado">
-      <div *ngIf="tengoCupon" class="d-flex flex-row align-items-center gap-4 mx-3">
-        <div class="input-group w-75 ">
-          <span class="input-group-text bg-white border-end-0">
-            <i class="bi bi-ticket-perforated text-primary"></i>
-          </span>
-          <input class="form-control form-control-lg border-start-0" id="cupones" type="text"
-            placeholder="Código de cupón" [(ngModel)]="codigoCupon" data-bs-toggle="tooltip" data-bs-placement="top"
-            title="Introduce tu código de cupón aquí">
-        </div>
-        <button class="btn btn-outline-primary" (click)="aplicarCupon()" data-bs-toggle="tooltip"
-          data-bs-placement="top" title="Aplicar cupón">
-          <i class="bi bi-check-circle"></i> Aplicar
+      <ng-template #pagoNormal>
+        <button type="button" class="ik-btn ik-btn-cesta mb-2" (click)="completarCompra()">
+          <img src="imagenes/recursos/paypal.svg" alt="" height="18"> Pagar con PayPal
         </button>
-      </div>
-    </div>
-
-    <hr class="my-4">
-
-    <div *ngIf="cantidadProductos!=0" class="card shadow-sm rounded-4 p-4 mb-5 mx-3">
-      <div class="d-flex flex-row justify-content-between align-items-center mb-4">
-        <h4 class="mb-0 fw-semibold text-dark">Importe Total:</h4>
-        <h4 class="mb-0 fw-bold text-success">{{importeFinal.toFixed(2)}}€</h4>
-      </div>
-      <button (click)="completarCompra()" class="btn btn-danger btn-lg w-100 mb-3 text-white d-flex align-items-center justify-content-center gap-2"
-        data-bs-toggle="tooltip" data-bs-placement="bottom" title="Completa el pago" style="font-size: large;">
-        <img src="imagenes/recursos/paypal.svg" alt="PayPal" style="height: 28px;" >
-        Pagar con PayPal
-      </button> 
-      <ngx-paypal [config]="payPalConfig"></ngx-paypal>
-      <div *ngIf="cuponAplicado" class="d-flex justify-content-center">
-        <span
-          class="badge bg-primary-subtle text-primary-emphasis py-2 px-4 fs-5 shadow-sm animate__animated animate__fadeIn">
-          <i class="bi bi-check-circle-fill"></i> Cupón Canjeado
-        </span>
-      </div>
-    </div>
-
-
-
+        <ngx-paypal [config]="payPalConfig"></ngx-paypal>
+      </ng-template>
+    </ng-container>
   </div>
-
-
 
 <div *ngIf="exitoCompra" class="alert alert-success shadow-lg border-0 rounded-4 px-4 py-3 d-flex align-items-center gap-3 animate__animated animate__fadeInDown" role="alert" style="font-size: 1.1rem;">
   <div class="d-flex align-items-center justify-content-center rounded-circle me-2" style="width: 48px; height: 48px;">

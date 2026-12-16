@@ -12,6 +12,11 @@ async function login(usuario, contrasena) {
   return [{ id: fila.id, usuario: fila.usuario, nombre: fila.nombre }];
 }
 
+async function obtenerSesion(usuario) {
+  const sql = "SELECT id, usuario, nombre FROM usuarios WHERE usuario=$1";
+  return (await db.query(sql, [usuario])).rows[0];
+}
+
 async function obtenerPorUsuario(usuario) {
   const sql = `SELECT ${COLUMNAS_PUBLICAS} FROM usuarios WHERE usuario=$1`;
   const resultados = await db.query(sql, [usuario]);
@@ -108,6 +113,7 @@ async function obtenerVariantesPorIdCompra(idCompra) {
 }
 
 module.exports = {
+  obtenerSesion,
   login,
   obtenerPorUsuario,
   eliminarPorUsuario,

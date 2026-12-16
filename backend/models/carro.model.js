@@ -19,6 +19,18 @@ async function eliminarDeCarroPorIdVariante(id_usuario, id_variante) {
   return resultados.rows;
 }
 
+// Vacía la cesta y devuelve al stock lo que tenía reservado.
+async function vaciarCarroDevolviendoStock(id_usuario) {
+  const sql = `
+    WITH borradas AS (
+      DELETE FROM carro WHERE id_usuario = $1 RETURNING id_variante, cantidad
+    )
+    UPDATE variantes v SET stock = v.stock + b.cantidad
+    FROM borradas b WHERE v.id = b.id_variante
+  `;
+  await db.query(sql, [id_usuario]);
+}
+
 async function restarStockVariante(objVariante) {
   const sql = `UPDATE variantes SET stock = stock - $1 WHERE id = $2 RETURNING *`;
   const resultados = await db.query(sql, [
@@ -125,6 +137,7 @@ async function guardarCompra({ id_usuario, id_cupon, importe, lineas }) {
 }
 
 module.exports = {
+  vaciarCarroDevolviendoStock,
   obtenerLineasCompra,
   guardarCompra,
   anadiraCarro,
