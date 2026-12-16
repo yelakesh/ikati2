@@ -1,23 +1,54 @@
-<div class="cabecera">
-    <h1>Servicios cerca de ti</h1>
-    <p>Encuentra clínicas veterinarias, peluquerías y otros servicios especializados para el bienestar de tu mascota.
-    </p>
-</div>
+<header class="ik-serv-portada">
+  <img class="ik-serv-perro" src="imagenes/banner/perro.webp" alt="">
+  <div class="container">
+    <h1>Cuida de tu mascota sin salir del barrio</h1>
+    <p>Veterinarias, peluquerías y guarderías de Madrid, ordenadas por lo cerca que te quedan.</p>
+    <form class="ik-serv-buscador" (ngSubmit)="buscarPorCodPostal()">
+      <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+      <input name="cp" type="search" inputmode="numeric" maxlength="5" placeholder="Tu código postal"
+        aria-label="Código postal" [(ngModel)]="codPostal">
+      <button type="submit" class="ik-btn-lima" [disabled]="buscando">{{ buscando ? 'Buscando…' : 'Buscar cerca' }}</button>
+    </form>
+    <p class="ik-serv-aviso" role="status">{{ aviso }}</p>
+  </div>
+</header>
 
-<div class="contenedor">
-    <div class="filtros">
-        <h3>Filtrar resultados</h3>
-        <label>Tipo de servicio:</label><br>
-        <select class="form-select" [(ngModel)]="tipoSeleccionado" (change)="filtrarMarcadores()">
-            <option *ngFor="let tipo of TIPOS_SERVICIO" [ngValue]="tipo.id">{{ tipo.nombre }}</option>
-        </select>
-        <br>
-        <label>Código postal:</label><br>
-        <div class="input-group mb-3">
-            <input class="form-control border-end-0" type="search" placeholder="ej: 28013" [(ngModel)]="codPostal">
-            <button class=" border-start-0 " id="button-addon2" type="button"
-                (click)="buscarPorCodPostal()">Buscar</button>
-        </div>
-    </div>
-    <div id="map"></div>
+<div class="container">
+  <div class="ik-serv-tipos" role="group" aria-label="Filtrar por tipo de servicio">
+    <button type="button" *ngFor="let t of tipos" class="ik-serv-tipo ik-tipo-{{ t.id }}"
+      [class.apagado]="tipoSeleccionado && tipoSeleccionado !== t.id" [attr.aria-pressed]="tipoSeleccionado === t.id"
+      (click)="elegirTipo(t.id)">
+      <i class="bi {{ t.icono }}" aria-hidden="true"></i>
+      <span class="ik-serv-cuantos">{{ contar(t.id) || '' }}</span>
+      <b>{{ t.plural }}</b>
+      <small>{{ t.texto }}</small>
+    </button>
+  </div>
+
+  <div class="ik-serv-resultados">
+    <section class="ik-serv-lista" aria-label="Resultados">
+      <div class="ik-serv-resumen">
+        <b>{{ visibles.length }} sitios</b>
+        <button type="button" class="btn btn-link p-0" *ngIf="codPostalActivo" (click)="quitarUbicacion()">
+          Quitar {{ codPostalActivo }}
+        </button>
+      </div>
+      <ul>
+        <li *ngFor="let s of visibles" class="ik-tipo-{{ s.id_tipo }}" [class.elegido]="elegido === s.id">
+          <button type="button" (click)="verEnMapa(s)">
+            <span class="ik-serv-icono"><i class="bi {{ tipoDe(s)?.icono }}" aria-hidden="true"></i></span>
+            <span>
+              <b>{{ s.nombre }}</b>
+              <small>{{ s.direccion }}</small>
+              <small class="ik-serv-distancia" *ngIf="s.metros != null">a {{ km(s.metros) }} km</small>
+            </span>
+          </button>
+          <a [href]="s.web" target="_blank" rel="noopener" [attr.aria-label]="'Web de ' + s.nombre">
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <div #mapaEl class="ik-mapa"></div>
+  </div>
 </div>

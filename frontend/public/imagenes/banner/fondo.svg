@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200">
+  <g fill="#1d3fd0">
+    <path d="M0 200 26 138 52 200ZM34 200 68 112 102 200ZM88 200 112 150 136 200ZM214 200 244 130 274 200ZM256 200 280 158 304 200ZM398 200 436 104 474 200ZM462 200 486 148 510 200ZM574 200 602 128 630 200Z"/>
+    <g id="huella"><ellipse cx="170" cy="62" rx="10" ry="8"/><circle cx="156" cy="49" r="4.5"/><circle cx="166" cy="41" r="4.5"/><circle cx="178" cy="42" r="4.5"/><circle cx="186" cy="52" r="4.5"/></g>
+    <use href="#huella" transform="translate(372 72) rotate(18 170 55)"/>
+    <circle cx="118" cy="34" r="4"/><circle cx="330" cy="92" r="6"/><circle cx="520" cy="30" r="4"/><circle cx="612" cy="78" r="3"/>
+  </g>
+  <g fill="none" stroke="#2a52e4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m20 62 11-13 11 11 11-13 11 11 11-13"/>
+    <path d="m318 36 11-13 11 11 11-13 11 11"/>
+    <path d="m548 92 11-13 11 11 11-13 11 11 11-13"/>
+  </g>
+</svg>

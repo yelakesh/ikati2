@@ -1,4 +1,4 @@
-import { Component, AfterViewInit } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -6,86 +6,175 @@ import { servicioService } from '../../../services/servicio.service';
 import { ICONOS_SERVICIO, TIPOS_SERVICIO } from './mapa-constants/mapa.constant';
 import * as L from 'leaflet';
 
+interface Servicio {
+  id: number;
+  nombre: string;
+  id_tipo: number;
+  latitud: string;
+  longitud: string;
+  direccion: string;
+  web: string;
+  metros?: number;
+}
+
 @Component({
   selector: 'app-mapa',
   imports: [FormsModule, CommonModule],
   templateUrl: './mapa.component.html',
-  styleUrl: './mapa.component.css'
 })
-export class MapaComponent implements AfterViewInit {
+export class MapaComponent implements AfterViewInit, OnDestroy {
+  @ViewChild('mapaEl') mapaEl!: ElementRef<HTMLDivElement>;
 
-   TIPOS_SERVICIO = TIPOS_SERVICIO;
+  tipos = TIPOS_SERVICIO;
+  codPostal = '';
+  codPostalActivo = '';
+  aviso = '';
+  buscando = false;
+  tipoSeleccionado = 0;
+  elegido: number | null = null;
+  servicios: Servicio[] = [];
+  visibles: Servicio[] = [];
 
   private mapa!: L.Map;
-  codPostal: string = '';
-  tipoSeleccionado: number = 0;
-  servicios: any[] = [];
-  private grupoMarcadores: L.LayerGroup = L.layerGroup();
+  private grupo = L.layerGroup();
+  private marcadores = new Map<number, L.Marker>();
+  private origen: L.LatLng | null = null;
+  private marcaOrigen?: L.CircleMarker;
+  private sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   constructor(private http: HttpClient, private servicioService: servicioService) {}
 
   ngAfterViewInit(): void {
-    this.initMap();
-    this.cargarServicios();
-  }
-
-  private initMap(): void {
-    this.mapa = L.map('map').setView([40.416775, -3.703790], 10);
+    this.mapa = L.map(this.mapaEl.nativeElement, { scrollWheelZoom: false }).setView([40.45, -3.7], 11);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap contributors'
+      attribution: '© OpenStreetMap contributors',
     }).addTo(this.mapa);
+    this.grupo.addTo(this.mapa);
 
-    this.grupoMarcadores.addTo(this.mapa);
-  }
-
-  private cargarServicios(): void {
     this.servicioService.obtenerTodos().subscribe({
       next: (res) => {
         if (res.ok) {
           this.servicios = res.servicios;
-          this.filtrarMarcadores();
-        } else {
-          console.warn("No se encontraron servicios");
+          this.pintar();
         }
       },
       error: (err) => {
-        console.error("Error al obtener servicios:", err);
-      }
+        console.error('Error al obtener servicios:', err);
+        this.aviso = 'No se han podido cargar los servicios. Recarga la página.';
+      },
     });
   }
 
-  filtrarMarcadores(): void {
-    this.grupoMarcadores.clearLayers();
+  ngOnDestroy(): void {
+    this.mapa?.remove();
+  }
 
-    this.servicios
-      .filter(servicio => this.tipoSeleccionado === 0 || servicio.id_tipo === this.tipoSeleccionado)
-      .forEach(servicio => {
+  contar(idTipo: number): number {
+    return this.servicios.filter((s) => s.id_tipo === idTipo).length;
+  }
 
-        const icono = ICONOS_SERVICIO[servicio.id_tipo];
-        
-        const marcador = L.marker([servicio.latitud, servicio.longitud], { icon: icono })
-          .bindPopup(`
-            <b>${servicio.nombre}</b><br>
-            ${servicio.direccion}<br>
-            <a href="${servicio.web}" target="_blank">${servicio.web}</a>
-          `);
+  km(metros: number): string {
+    return (metros / 1000).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
 
-        this.grupoMarcadores.addLayer(marcador);
-      });
+  tipoDe(servicio: Servicio) {
+    return this.tipos.find((t) => t.id === servicio.id_tipo);
+  }
+
+  // Pulsar el bloque activo vuelve a mostrar todo
+  elegirTipo(idTipo: number): void {
+    this.tipoSeleccionado = this.tipoSeleccionado === idTipo ? 0 : idTipo;
+    this.pintar();
+  }
+
+  verEnMapa(servicio: Servicio): void {
+    this.elegido = servicio.id;
+    const marcador = this.marcadores.get(servicio.id);
+    if (!marcador) return;
+    if (window.innerWidth < 992) {
+      this.mapaEl.nativeElement.scrollIntoView({ behavior: this.sinMovimiento ? 'auto' : 'smooth', block: 'center' });
+    }
+    this.mapa.setView(marcador.getLatLng(), 15, { animate: !this.sinMovimiento });
+    marcador.openPopup();
   }
 
   buscarPorCodPostal(): void {
-    if (!this.codPostal.trim()) return;
+    const cp = this.codPostal.trim();
+    if (!/^\d{5}$/.test(cp)) {
+      this.aviso = 'Escribe un código postal de 5 cifras, por ejemplo 28013.';
+      return;
+    }
+    this.aviso = '';
+    this.buscando = true;
+    const url = `https://nominatim.openstreetmap.org/search?format=json&postalcode=${cp}&country=spain`;
 
-    const url = `https://nominatim.openstreetmap.org/search?format=json&postalcode=${this.codPostal}&country=spain`;
-
-    this.http.get<any[]>(url).subscribe(resultados => {
-      if (resultados.length > 0) {
-        const { lat, lon } = resultados[0];
-        this.mapa.setView([parseFloat(lat), parseFloat(lon)], 14);
-      } else {
-        alert('No se encontró ninguna ubicación para ese código postal.');
-      }
+    this.http.get<{ lat: string; lon: string }[]>(url).subscribe({
+      next: (res) => {
+        this.buscando = false;
+        if (!res.length) {
+          this.aviso = `No encontramos el código postal ${cp}.`;
+          return;
+        }
+        this.origen = L.latLng(parseFloat(res[0].lat), parseFloat(res[0].lon));
+        this.codPostalActivo = cp;
+        this.marcaOrigen?.remove();
+        this.marcaOrigen = L.circleMarker(this.origen, { radius: 9, color: '#fff', weight: 3, fillColor: '#0b1033', fillOpacity: 1 })
+          .addTo(this.mapa);
+        this.pintar();
+        this.mapa.setView(this.origen, 13, { animate: !this.sinMovimiento });
+      },
+      error: () => {
+        this.buscando = false;
+        this.aviso = 'La búsqueda por código postal no responde. Prueba de nuevo en unos segundos.';
+      },
     });
+  }
+
+  quitarUbicacion(): void {
+    this.origen = null;
+    this.codPostal = this.codPostalActivo = '';
+    this.marcaOrigen?.remove();
+    this.pintar();
+  }
+
+  private pintar(): void {
+    this.grupo.clearLayers();
+    this.marcadores.clear();
+    this.elegido = null;
+
+    this.visibles = this.servicios
+      .filter((s) => this.tipoSeleccionado === 0 || s.id_tipo === this.tipoSeleccionado)
+      .map((s) => ({
+        ...s,
+        metros: this.origen ? this.origen.distanceTo([+s.latitud, +s.longitud]) : undefined,
+      }))
+      .sort((a, b) => (this.origen ? a.metros! - b.metros! : a.nombre.localeCompare(b.nombre, 'es')));
+
+    for (const s of this.visibles) {
+      const marcador = L.marker([+s.latitud, +s.longitud], { icon: ICONOS_SERVICIO[s.id_tipo], title: s.nombre })
+        .bindPopup(this.globo(s))
+        .on('click', () => (this.elegido = s.id));
+      this.marcadores.set(s.id, marcador);
+      this.grupo.addLayer(marcador);
+    }
+  }
+
+  // Se construye con nodos para que los datos nunca se interpreten como HTML
+  private globo(s: Servicio): HTMLElement {
+    const caja = document.createElement('div');
+    const nombre = document.createElement('b');
+    nombre.textContent = s.nombre;
+    const direccion = document.createElement('div');
+    direccion.textContent = s.direccion;
+    caja.append(nombre, direccion);
+    if (/^https?:\/\//.test(s.web)) {
+      const web = document.createElement('a');
+      web.href = s.web;
+      web.target = '_blank';
+      web.rel = 'noopener';
+      web.textContent = 'Visitar web';
+      caja.append(web);
+    }
+    return caja;
   }
 }

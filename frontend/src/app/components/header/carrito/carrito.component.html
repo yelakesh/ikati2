@@ -25,16 +25,8 @@
 
       <div class="ik-total"><span>Total</span><b>{{importeFinal.toFixed(2)}} €</b></div>
 
-      <ng-container *ngIf="esInvitado; else pagoNormal">
-        <button type="button" class="ik-btn ik-btn-cesta" (click)="completarCompra()">Completar pedido de prueba</button>
-        <p class="ik-item-meta text-center mt-2">Modo invitado: no se cobra nada.</p>
-      </ng-container>
-      <ng-template #pagoNormal>
-        <button type="button" class="ik-btn ik-btn-cesta mb-2" (click)="completarCompra()">
-          <img src="imagenes/recursos/paypal.svg" alt="" height="18"> Pagar con PayPal
-        </button>
-        <ngx-paypal [config]="payPalConfig"></ngx-paypal>
-      </ng-template>
+      <button type="button" class="ik-btn ik-btn-cesta" (click)="completarCompra()">Completar pedido de prueba</button>
+      <p class="ik-item-meta text-center mt-2">Tienda de demostración: no se cobra nada.</p>
     </ng-container>
   </div>
 

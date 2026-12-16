@@ -1,0 +1,51 @@
+<header class="ik-franja-animal ik-franja-listado" [class.ik-franja-ofertas]="modo === 'ofertas'">
+  <div class="ik-manada" aria-hidden="true">
+    <ng-container *ngIf="modo === 'ofertas'; else manadaAzul">
+      <img src="imagenes/banner/conejo-coral.webp" alt="">
+      <img src="imagenes/banner/perro-coral.webp" alt="">
+      <img src="imagenes/banner/gato-coral.webp" alt="">
+      <img src="imagenes/banner/pajaro-coral.webp" alt="">
+    </ng-container>
+    <ng-template #manadaAzul>
+      <img src="imagenes/banner/gato.webp" alt="">
+      <img src="imagenes/banner/perro.webp" alt="">
+      <img src="imagenes/banner/pajaro.webp" alt="">
+    </ng-template>
+  </div>
+
+  <div class="container ik-franja-texto">
+    <div>
+      <ng-container *ngIf="modo === 'ofertas'">
+        <h1>Ofertas <span *ngIf="descuentoMaximo">hasta -{{ descuentoMaximo }}%</span></h1>
+        <p><ng-container *ngIf="productos?.length">{{ productos.length }} productos rebajados</ng-container>&nbsp;</p>
+        <ul class="ik-franja-marcas" aria-label="Marcas en oferta">
+          <li *ngFor="let marca of marcas"><img [src]="marca.imagen" [alt]="marca.nombre"></li>
+        </ul>
+      </ng-container>
+
+      <ng-container *ngIf="modo === 'buscar'">
+        <h1>{{ sinResultados ? 'Sin resultados para' : 'Resultados para' }} «{{ texto }}»</h1>
+        <p role="status">
+          <ng-container *ngIf="sinResultados">Prueba con otra palabra. Debajo tienes todo el catálogo.</ng-container>
+          <ng-container *ngIf="!sinResultados && productos?.length">{{ productos.length === 1 ? '1 producto' : productos.length + ' productos' }}</ng-container>&nbsp;
+        </p>
+        <form class="ik-serv-buscador ik-franja-buscador" (ngSubmit)="buscar()">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input name="q" type="search" placeholder="Buscar otra cosa" aria-label="Buscar producto" [(ngModel)]="nuevaBusqueda">
+          <button type="submit" class="ik-btn-lima">Buscar</button>
+        </form>
+      </ng-container>
+    </div>
+  </div>
+</header>
+
+<nav class="ik-pestanas" aria-label="Filtrar por animal">
+  <div class="container">
+    <ul>
+      <li><button type="button" [class.activa]="!animalActivo" [attr.aria-pressed]="!animalActivo"
+          (click)="animalActivoChange.emit(0)">Todo</button></li>
+      <li *ngFor="let a of pestanas"><button type="button" [class.activa]="animalActivo === a.id"
+          [attr.aria-pressed]="animalActivo === a.id" (click)="animalActivoChange.emit(a.id)">{{ a.nombre }}</button></li>
+    </ul>
+  </div>
+</nav>

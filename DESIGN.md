@@ -37,6 +37,14 @@ Titular de portada 32-48px, sección 22-28px, menú 14px, tarjeta 14px (precio 1
 - Tarjeta de producto: foto cuadrada con borde fino, segunda foto al pasar el ratón, sin sombra en reposo.
 - Portada: vídeo en bucle sin sonido, con imagen de respaldo y botón de pausa.
 
+## Franja de animal (`components/banner-animal`)
+Franja de borde a borde bajo la cabecera en las páginas de cada animal: fondo cobalto oscuro con `imagenes/banner/fondo.svg`, el animal en ilustración de cuatro azules (`imagenes/banner/*.webp`, sacada de las fotos de `animales/`), título, marcas disponibles y cupón. Debajo, pestañas por tipo de producto.
+
+`components/banner-listado` usa la misma franja en Ofertas (coral, `banner/*-coral.webp`) y en la búsqueda (cobalto, con buscador), con pestañas para filtrar por animal.
+
+## Servicios
+Portada con plano ilustrado (`banner/plano.svg`) y buscador por código postal; tres bloques de color que filtran (veterinaria rojo, peluquería azul, guardería verde, los mismos de los pines) y lista junto al mapa, ordenada por distancia.
+
 ## Logo
 En `frontend/public/imagenes/logo/`, recortado de la lámina de marca: isotipo y nombre (cabecera),
 completo (acceso), completo claro (pie) y favicons sobre fondo oscuro. El lema solo se usa a partir de

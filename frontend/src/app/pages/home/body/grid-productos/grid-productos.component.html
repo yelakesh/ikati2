@@ -1,10 +1,12 @@
-<div class="row g-4">
-  <div *ngIf="accion && accion!='ofertas' && accion!='buscar'" class="col-12 d-md-none">
-    <button type="button" class="ik-btn-linea w-100" (click)="toggleFiltros()">
-      {{ mostrarFiltros ? 'Ocultar filtros' : 'Mostrar filtros' }}
-    </button>
-  </div>
+<app-banner-animal *ngIf="esPaginaAnimal && idAnimal" [idAnimal]="idAnimal" [idTipo]="idTipo" [productos]="productos"
+  [filtrosAbiertos]="mostrarFiltros" (alternarFiltros)="toggleFiltros()"></app-banner-animal>
 
+<app-banner-listado *ngIf="accion == 'ofertas' || accion == 'buscar'" [modo]="accion == 'ofertas' ? 'ofertas' : 'buscar'"
+  [productos]="productos" [texto]="textoBuscado" [sinResultados]="sinResultados" [animalActivo]="animalActivo"
+  (animalActivoChange)="elegirAnimal($event)"></app-banner-listado>
+
+<div class="container" [class.pt-4]="accion">
+<div class="row g-4">
   <aside class="col-12 col-md-3 col-xl-2"
     *ngIf="accion && accion!='ofertas' && accion!='buscar' && (tamanoEscritorio || mostrarFiltros)">
     <app-filtros [productos]="productos" (productosChange)="filtrar($event)"></app-filtros>
@@ -15,10 +17,10 @@
       <h2>Productos recomendados</h2>
       <a [routerLink]="['/home','ofertas']">Ver ofertas</a>
     </div>
-    <div class="ik-titulo-seccion" *ngIf="accion == 'ofertas'"><h1>Ofertas</h1></div>
     <div id="grid-productos" class="ik-rejilla"
       [class.con-filtros]="accion && accion!='ofertas' && accion!='buscar'">
       <app-card-producto *ngFor="let producto of productosFiltrados" [producto]="producto"></app-card-producto>
     </div>
   </section>
+</div>
 </div>

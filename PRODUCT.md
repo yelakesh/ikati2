@@ -10,13 +10,13 @@ web
 Dueños de mascotas en España (perros, gatos, pájaros, conejos y roedores) que compran comida, accesorios y antiparasitarios online, y buscan servicios cercanos (veterinarios, peluquerías, guarderías). Compran desde móvil y ordenador, a menudo con prisa, y repiten pedidos. Secundario: el personal de la tienda, que gestiona catálogo, marcas, cupones, servicios y usuarios desde un panel de administración. *(Inferido del código; sin confirmar con el usuario.)*
 
 ## Product Purpose
-Ikati es una tienda online de mascotas: catálogo filtrable por animal y tipo de producto, ofertas con descuento, cupones, carrito, pago con PayPal, historial de pedidos, aviso de reposición de stock, perfil de cliente y un mapa de servicios para mascotas en Madrid. Proyecto de fin de grado del ciclo superior de DAW, ahora en mejora personal. El éxito es una tienda que se vea y se sienta como un producto real y cuidado.
+Ikati es una tienda online de mascotas: catálogo filtrable por animal y tipo de producto, ofertas con descuento, cupones, carrito, pedidos de prueba sin cobro, historial de pedidos, aviso de reposición de stock, perfil de cliente y un mapa de servicios para mascotas en Madrid. Proyecto de fin de grado del ciclo superior de DAW, ahora en mejora personal. El éxito es una tienda que se vea y se sienta como un producto real y cuidado.
 
 ## Positioning
 Tienda de mascotas con foco en la experiencia: encontrar el producto adecuado para tu animal rápido, y servicios cercanos en el mismo sitio. *(Inferido; el diferencial real está por confirmar.)*
 
 ## Operating Context
-- Angular 19 (componentes standalone) con Bootstrap 5, Angular Material, CKEditor, Leaflet y PayPal; backend Express y PostgreSQL.
+- Angular 19 (componentes standalone) con Bootstrap 5, Angular Material, CKEditor, Leaflet; backend Express y PostgreSQL.
 - Sin producción: no hay usuarios reales ni datos reales; el contenido de demostración es sintético.
 - Imágenes de producto servidas por el backend en `/imagenesProductos` (en las plantillas apuntan a `https://ikati-back.onrender.com`, probablemente inactivo).
 

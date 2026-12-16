@@ -16,10 +16,12 @@ import { ProductoService } from '../../../../services/producto.service';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FiltrosComponent } from './filtros/filtros.component';
+import { BannerListadoComponent } from '../../../../components/banner-listado/banner-listado.component';
+import { BannerAnimalComponent } from '../../../../components/banner-animal/banner-animal.component';
 
 @Component({
   selector: 'app-grid-productos',
-  imports: [CardProductoComponent, NgFor, CommonModule, FiltrosComponent, RouterLink],
+  imports: [CardProductoComponent, NgFor, CommonModule, FiltrosComponent, RouterLink, BannerAnimalComponent, BannerListadoComponent],
   templateUrl: './grid-productos.component.html',
   styleUrl: './grid-productos.component.css',
 })
@@ -34,6 +36,22 @@ export class GridProductosComponent {
   mostrarFiltros = false;
   tamanoEscritorio = window.innerWidth >= 768;
 
+  idAnimal: string | null = null;
+  idTipo: string | null = null;
+
+  textoBuscado = '';
+  sinResultados = false;
+  animalActivo = 0;
+
+  elegirAnimal(id: number) {
+    this.animalActivo = id;
+    this.productosFiltrados = id ? this.productos.filter((p: any) => p.producto?.id_animal === id) : this.productos;
+  }
+
+  get esPaginaAnimal() {
+    return this.accion == 'animal' || this.accion == 'animal_tipo';
+  }
+
 
 
   ngOnInit(): void {
@@ -43,7 +61,12 @@ export class GridProductosComponent {
     this.route.paramMap.subscribe(() => {
       this.accion = this.route.snapshot.paramMap.get('accion');
       const filtro1 = this.route.snapshot.paramMap.get('filtro1');
+      this.idAnimal = filtro1;
+      this.textoBuscado = this.accion == 'buscar' ? (filtro1 ?? '').replace(/%/g, ' ').trim() : '';
+      this.sinResultados = false;
+      this.animalActivo = 0;
       const filtro2 = this.route.snapshot.paramMap.get('filtro2');
+      this.idTipo = this.accion == 'animal_tipo' ? filtro2 : null;
 
       if (this.accion == 'animal_tipo') {
         this.obtenerProductosPorIdAnimalYTipo({ id: filtro1 }, { id: filtro2 });
@@ -67,31 +90,7 @@ export class GridProductosComponent {
   }
 
   private hacerScroll() {
-    setTimeout(() => {
-      if (this.accion) {
-        const grid = document.getElementById('grid-productos');
-        if (grid) {
-          grid.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start',
-            inline: 'nearest'
-          });
-        }
-
-      }
-      else {
-        const body = document.getElementsByTagName('body')[0];
-        if (body) {
-          body.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start',
-            inline: 'nearest'
-          });
-        }
-
-      }
-
-    }, 10);
+    setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 10);
   }
 
   actualizarModo() {
@@ -173,7 +172,7 @@ export class GridProductosComponent {
             this.productosFiltrados = this.productos;
             this.hacerScroll();
           } else {
-            alert('No se han encontrado productos con ese nombre');
+            this.sinResultados = true;
             this.obtenerProductos();
           }
         },
@@ -184,6 +183,8 @@ export class GridProductosComponent {
     }
   }
   obtenerProductosEnOferta() {
+    this.productos = [];
+    this.productosFiltrados = [];
     this.productoService.obtenerEnOferta().subscribe({
       next: (res) => {
         this.productos = res.productos;

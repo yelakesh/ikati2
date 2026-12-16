@@ -8,8 +8,6 @@ import { CardProductocestaComponent } from './card-productocesta/card-productoce
 import { trigger, transition, style, animate } from '@angular/animations';
 import { CuponService } from '../../../services/cupon.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { IPayPalConfig, ICreateOrderRequest } from 'ngx-paypal';
-import { NgxPayPalModule } from 'ngx-paypal';
 
 @Component({
   selector: 'app-carrito',
@@ -17,7 +15,6 @@ import { NgxPayPalModule } from 'ngx-paypal';
     CommonModule,
     FormsModule,
     CardProductocestaComponent,
-    NgxPayPalModule,
   ],
   templateUrl: './carrito.component.html',
   styleUrls: ['./carrito.component.css'],
@@ -54,11 +51,6 @@ export class CarritoComponent implements OnInit {
     private cuponService: CuponService,
     private snackBar: MatSnackBar
   ) { }
-
-  public payPalConfig?: IPayPalConfig;
-
-  // El invitado no ve PayPal: completa pedidos de prueba sin pagar
-  esInvitado = !!JSON.parse(sessionStorage.getItem('usuario') || 'null')?.invitado;
 
   @Input() visible = false;
   @Output() cerrado = new EventEmitter<void>();
@@ -102,8 +94,6 @@ export class CarritoComponent implements OnInit {
         });
       }
     }
-    setTimeout(() => this.initConfig());
-    
   }
 
   cargarDatosUsuario() {
@@ -169,7 +159,6 @@ export class CarritoComponent implements OnInit {
   actualizarTotal(importe: number) {
     setTimeout(() => {
       this.importeFinal += importe;
-      this.initConfig()
     }, 0);
   }
 
@@ -186,7 +175,6 @@ export class CarritoComponent implements OnInit {
 
           if (this.tipoDescuento == 'fijo' && this.importeFinal >= 50) {
             this.importeFinal -= this.descuento;
-            this.initConfig()
             this.snackBar.open('Descuento aplicado', 'Cerrar', {
               duration: 3000,
               panelClass: [],
@@ -219,89 +207,6 @@ export class CarritoComponent implements OnInit {
     const resultado = this.importeFinal - descuentoCalculado;
 
     return Math.floor(resultado * 100) / 100;
-  }
-
-  pagarPayPal() {
-    this.completarCompra()
-  }
-
-  private initConfig(): void {
-    var precioTotal = this.importeFinal.toFixed(2).toString();
-
-    this.payPalConfig = undefined;
-
-    setTimeout(() => {
-      this.payPalConfig = {
-        currency: 'EUR',
-        clientId:
-          'AXhq0GG27x8QAPRF3ycbJj1UrqZs93a5weaVYNx8J7enmSAheKqQWHURjIKCaxCboHOHKhAV33YkRVXP',
-        createOrderOnClient: (data) =>
-          <ICreateOrderRequest>{
-            intent: 'CAPTURE',
-            purchase_units: [
-              {
-                amount: {
-                  currency_code: 'EUR',
-                  value: precioTotal,
-                  breakdown: {
-                    item_total: {
-                      currency_code: 'EUR',
-                      value: precioTotal,
-                    },
-                  },
-                },
-                items: [
-                  {
-                    name: 'Enterprise Subscription',
-                    quantity: '1',
-                    category: 'DIGITAL_GOODS',
-                    unit_amount: {
-                      currency_code: 'EUR',
-                      value: precioTotal,
-                    },
-                  },
-                ],
-              },
-            ],
-          },
-        advanced: {
-          commit: 'true',
-        },
-        style: {
-          label: 'paypal',
-          layout: 'vertical',
-        },
-        onApprove: (data, actions) => {
-          console.log(
-            'onApprove - transaction was approved, but not authorized',
-            data,
-            actions
-          );
-          actions.order.get().then((details: any) => {
-            console.log(
-              'onApprove - you can get full order details inside onApprove: ',
-              details
-            );
-          });
-        },
-        onClientAuthorization: (data) => {
-          this.completarCompra();
-          //this.showSuccess = true;
-        },
-        onCancel: (data, actions) => {
-          console.log('OnCancel', data, actions);
-          //this.showCancel = true;
-        },
-        onError: (err) => {
-          console.log('OnError', err);
-          alert('Ha ocurrido un error con la compra, disculpe las molestias');
-        },
-        onClick: (data, actions) => {
-          console.log('onClick', data, actions);
-          //this.resetStatus();
-        },
-      };
-    }, 0);
   }
 
   completarCompra() {
