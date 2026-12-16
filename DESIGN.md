@@ -33,7 +33,13 @@ Titular de portada 32-48px, sección 22-28px, menú 14px, tarjeta 14px (precio 1
 ## Componentes (`frontend/src/styles/`)
 - `custom-bootstrap.scss`: tokens y base. `_tienda.scss`: tienda. `_paneles.scss`: cuenta y admin.
 - Botones en pastilla: `ik-btn` (cobalto), `ik-btn-linea`, `ik-btn-lima`.
-- Cabecera blanca de 64px; en pantallas de menos de 1100px, menú en cajón.
+- Cabecera en tres capas, fija arriba:
+  - Cinta en tinta con avisos reales (cupones, servicios, tienda de demostración) que desfilan despacio; se para al pasar el ratón, no se mueve con movimiento reducido y se pliega al bajar por la página.
+  - Barra blanca con el buscador como protagonista (píldora gris; al enfocarlo, borde cobalto y halo lima), «Probar como invitado» en lima o, con sesión, inicial del usuario y cesta en píldora cobalto con el contador en lima.
+  - Fila de animales con iconos de línea propios (perro, gato, pájaro, conejo) en fichas gris, lima al pasar y cobalto en la sección actual, subrayado cobalto en el activo, Ofertas en píldora coral y Servicios cerca.
+- Al pasar por un animal se abre un panel: tarjeta cobalto con la ilustración que asoma desde abajo, tipos de producto en tres columnas con subrayado lima al pasar, y acceso a servicios.
+- Menos de 1100px: los animales pasan a fichas deslizables y el menú completo va en cajón. Menos de 768px: el buscador baja a su propia fila y las fichas se esconden al bajar.
+- `--ik-cabecera` (7rem) es el alto de la cabecera plegada; los elementos fijos se colocan por debajo con ella.
 - Tarjeta de producto: foto cuadrada con borde fino, segunda foto al pasar el ratón, sin sombra en reposo.
 - Portada: vídeo en bucle sin sonido, con imagen de respaldo y botón de pausa.
 
@@ -43,7 +49,7 @@ Franja de borde a borde bajo la cabecera en las páginas de cada animal: fondo c
 `components/banner-listado` usa la misma franja en Ofertas (coral, `banner/*-coral.webp`) y en la búsqueda (cobalto, con buscador), con pestañas para filtrar por animal.
 
 ## Servicios
-Portada con plano ilustrado (`banner/plano.svg`) y buscador por código postal; tres bloques de color que filtran (veterinaria rojo, peluquería azul, guardería verde, los mismos de los pines) y lista junto al mapa, ordenada por distancia.
+Portada con plano ilustrado (`banner/plano.svg`) y buscador por código postal; barra blanca de filtros que monta sobre el borde de la portada (Todos, Veterinarias, Peluquerías, Guarderías, con su recuento; el filtro activo en tinta). Cada tipo lleva una ficha pequeña de su color, el mismo de los pines (veterinaria rojo, peluquería azul, guardería verde); en móvil la ficha pasa a ser un punto y se ocultan los recuentos. Lista junto al mapa, ordenada por distancia.
 
 ## Logo
 En `frontend/public/imagenes/logo/`, recortado de la lámina de marca: isotipo y nombre (cabecera),

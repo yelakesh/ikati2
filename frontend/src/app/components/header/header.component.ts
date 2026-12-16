@@ -1,14 +1,22 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { UsuarioService } from '../../services/usuario.service';
 import { AnimalService } from '../../services/animal.service';
 import { TipoProductoService } from '../../services/tipo_producto.service';
 import { HeaderGridService } from '../../services/header-grid.service';
-import { Observable } from 'rxjs';
+import { Observable, Subscription, filter } from 'rxjs';
 import { CarritoComponent } from "./carrito/carrito.component";
 import { CarroService } from '../../services/carro.service';
+
+// Ilustración de cada animal (imagenes/banner) y cómo se nombra en singular
+const ARTE: Record<number, { arte: string; singular: string }> = {
+  1: { arte: 'perro', singular: 'perro' },
+  2: { arte: 'gato', singular: 'gato' },
+  3: { arte: 'pajaro', singular: 'pájaro' },
+  4: { arte: 'conejo', singular: 'conejo o roedor' },
+};
 
 
 @Component({
@@ -25,6 +33,13 @@ export class HeaderComponent implements OnInit, OnDestroy {
   menuAbierto: boolean = false;
   cantidadEnCarrito = 0
   private sub: any
+  private subRuta?: Subscription;
+  private temporizador?: ReturnType<typeof setTimeout>;
+
+  plegada = false;            // al bajar por la página se esconde la cinta
+  abierto: number | null = null; // animal con el panel desplegado
+  animalActual: number | null = null;
+  seccion: 'ofertas' | 'servicios' | null = null;
 
 
   constructor(
@@ -58,12 +73,67 @@ export class HeaderComponent implements OnInit, OnDestroy {
      });
    
     this.cargarAnimales();
+    this.leerRuta(this.router.url);
+    this.subRuta = this.router.events
+      .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+      .subscribe((e) => {
+        this.leerRuta(e.urlAfterRedirects);
+        this.abierto = null;
+        this.menuAbierto = false;
+      });
+    this.alDesplazar();
+  }
+
+  arte(id: number) {
+    return ARTE[id] ?? ARTE[1];
+  }
+
+  get animalAbierto() {
+    return this.animales.find((a) => a.id === this.abierto) ?? null;
+  }
+
+  private leerRuta(url: string) {
+    const partes = url.split('?')[0].split('/');
+    const i = partes.findIndex((p) => p === 'animal' || p === 'animal_tipo');
+    this.animalActual = i > -1 ? Number(partes[i + 1]) : null;
+    this.seccion = partes.includes('ofertas') ? 'ofertas' : partes.includes('servicios') ? 'servicios' : null;
+  }
+
+  // Margen entre umbrales para que la cabecera no parpadee justo en el límite
+  @HostListener('window:scroll')
+  alDesplazar() {
+    const y = window.scrollY;
+    if (!this.plegada && y > 90) this.plegada = true;
+    else if (this.plegada && y < 10) this.plegada = false;
+  }
+
+  abrirPanel(id: number, espera = 120) {
+    clearTimeout(this.temporizador);
+    this.temporizador = setTimeout(() => (this.abierto = id), this.abierto === null ? espera : 0);
+  }
+
+  cerrarPanel(espera = 180) {
+    clearTimeout(this.temporizador);
+    this.temporizador = setTimeout(() => (this.abierto = null), espera);
+  }
+
+  salirFoco(evento: FocusEvent) {
+    const nav = evento.currentTarget as HTMLElement;
+    if (!nav.contains(evento.relatedTarget as Node)) this.cerrarPanel(0);
+  }
+
+  irABuscar() {
+    if (!this.textoBusqueda.trim()) return;
+    this.formatearTexto();
+    this.router.navigate(['/home', 'buscar', this.textoBusquedaFormateado]);
   }
 
   ngOnDestroy(): void {
     if (this.sub) {
       this.sub.unsubscribe();
     }
+    this.subRuta?.unsubscribe();
+    clearTimeout(this.temporizador);
       
   }
 
@@ -79,12 +149,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.router.navigate(['/logout']);
   }
 
-  buscar(evento: any) {
-    if (evento.key == 'Enter') {
-      this.router.navigate(['/home', 'buscar', this.textoBusquedaFormateado])
-
-    }
-  }
   cargarAnimales() {
     this.animalService.obtenerAnimales().subscribe({
       next: (respuesta) => {

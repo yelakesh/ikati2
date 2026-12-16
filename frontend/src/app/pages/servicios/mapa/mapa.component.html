@@ -15,13 +15,14 @@
 
 <div class="container">
   <div class="ik-serv-tipos" role="group" aria-label="Filtrar por tipo de servicio">
+    <button type="button" class="ik-serv-tipo" [attr.aria-pressed]="tipoSeleccionado === 0" (click)="elegirTipo(0)">
+      Todos <span class="ik-serv-cuantos">{{ servicios.length || '' }}</span>
+    </button>
     <button type="button" *ngFor="let t of tipos" class="ik-serv-tipo ik-tipo-{{ t.id }}"
-      [class.apagado]="tipoSeleccionado && tipoSeleccionado !== t.id" [attr.aria-pressed]="tipoSeleccionado === t.id"
-      (click)="elegirTipo(t.id)">
-      <i class="bi {{ t.icono }}" aria-hidden="true"></i>
+      [attr.aria-pressed]="tipoSeleccionado === t.id" [title]="t.texto" (click)="elegirTipo(t.id)">
+      <span class="ik-serv-tipo-icono"><i class="bi {{ t.icono }}" aria-hidden="true"></i></span>
+      {{ t.plural }}
       <span class="ik-serv-cuantos">{{ contar(t.id) || '' }}</span>
-      <b>{{ t.plural }}</b>
-      <small>{{ t.texto }}</small>
     </button>
   </div>
 

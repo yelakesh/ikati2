@@ -133,7 +133,7 @@ $enable-shadows: false;
   --ik-linea: #e6e8f0;
   --ik-gris: #4a5273;
   --ik-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --ik-cabecera: 4rem;
+  --ik-cabecera: 7rem; // alto de la cabecera fija ya plegada
 }
 html { scroll-behavior: smooth; }
 body { -webkit-font-smoothing: antialiased; }
@@ -211,7 +211,7 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
 // ---------- 9. Utilidades heredadas por las plantillas ----------
 .grow-on-hover { transition: transform 0.35s var(--ik-ease); }
 .grow-on-hover:hover { transform: translateY(-2px); }
-.sticky-below { position: sticky; top: 5rem; z-index: 1030; }
+.sticky-below { position: sticky; top: calc(var(--ik-cabecera) + 1rem); z-index: 1030; }
 .img-crop { width: 170px; height: 170px; position: relative; }
 .img-crop img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 
