@@ -2,7 +2,7 @@ import { urlImagen } from '../../utils/imagen-url';
 import { Component, Input } from '@angular/core';
 import { HeaderComponent } from '../../components/header/header.component';
 import { BreadcrumbComponent } from '../../shared/breadcrumb/breadcrumb.component';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProductoService } from '../../services/producto.service';
 import { CarroService } from '../../services/carro.service';
 import { UsuarioService } from '../../services/usuario.service';
@@ -10,6 +10,7 @@ import { AvisarStockService } from '../../services/avisarStock.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Title } from '@angular/platform-browser';
 import { environment } from '../../../environments/environment';
 
 
@@ -17,7 +18,7 @@ import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-pagina-producto',
-  imports: [HeaderComponent, CommonModule, FormsModule],
+  imports: [HeaderComponent, CommonModule, FormsModule, RouterLink],
   templateUrl: './pagina-producto.component.html',
   styleUrl: './pagina-producto.component.css'
 })
@@ -29,7 +30,8 @@ export class PaginaProductoComponent {
 
   constructor(private route: ActivatedRoute, private ProductoService: ProductoService,
     private carroService: CarroService, private usuarioService: UsuarioService,
-    private AvisarStockService: AvisarStockService, private snackBar: MatSnackBar) { }
+    private AvisarStockService: AvisarStockService, private snackBar: MatSnackBar,
+    private titulo: Title) { }
 
   id_usuario: any
   producto: any
@@ -48,6 +50,7 @@ export class PaginaProductoComponent {
   rolUsuario: any
 
   CantidadTotalProductos: number = 0
+  noEncontrado = false
 
   showVerano = false;
   showVacaciones = false;
@@ -132,12 +135,8 @@ export class PaginaProductoComponent {
         },
         error: (error) => {
           console.error('Error cargando datos:', error);
-          alert('No se pudieron cargar los datos del perfil');
         }
       });
-    } else {
-      alert('Usuario no autenticado');
-
     }
   }
 
@@ -146,55 +145,53 @@ export class PaginaProductoComponent {
       next: (respuesta) => {
         if (respuesta.ok) {
           this.producto = respuesta.producto.producto;
+          this.titulo.setTitle(`${this.producto.nombre} | Ikati`);
           this.imagenes = respuesta.producto.imagenes;
           this.variantes = respuesta.producto.variantes;
-
-          
-          
-          
-
           this.valoracion = 100 - (this.producto.valoracion * 20);
 
-          this.precio = this.variantes[0].precio
-          this.varianteSeleccionada = this.variantes[0].valor_variacion
-          this.stock = this.variantes[0].stock
-          this.precioConDto = this.precioConDescuento(this.variantes[0].precio)
-          this.descuento = this.darFormatoDescuento()
-          this.productoAlCarro.id_variante = this.variantes[0].id
-          this.datosAvisarStock.id_variante = this.variantes[0].id
-
-
-
-
-
+          // Al abrir la ficha se elige la primera opción con stock; al recargar
+          // (por ejemplo, tras añadir a la cesta) se mantiene la que estaba elegida.
+          let indice = this.indiceVariante
+          if (indice === null || indice >= this.variantes.length) {
+            const conStock = this.variantes.findIndex((v: any) => v.stock > 0)
+            indice = conStock >= 0 ? conStock : 0
+          }
+          if (!this.variantes?.length) {
+            this.noEncontrado = true
+            return
+          }
+          this.aplicarVariante(indice ?? 0, false)
+        } else {
+          this.noEncontrado = true
         }
 
       },
       error: (error) => {
-
         console.error('Error al cargar el producto:', error);
+        this.noEncontrado = true
       },
     });
   }
+
+  indiceVariante: number | null = null
+
   cambiarPrecio() {
-    let select: any = document.getElementById("selectOpciones")
+    const select = document.getElementById("selectOpciones") as HTMLSelectElement | null
+    this.aplicarVariante(select ? +select.value : 0)
+  }
 
-    this.precioConDto = this.precioConDescuento(this.variantes[select.value].precio)
-
-    if (this.producto.descuento != 0) {
-
-      this.precio = this.variantes[select.value].precio - this.precioConDto
-    }
-    this.stock = this.variantes[select.value].stock
-    this.precio = this.variantes[select.value].precio
-    this.varianteSeleccionada = this.variantes[select.value].valor_variacion
-    this.stock = this.variantes[select.value].stock
-    this.productoAlCarro.id_variante = this.variantes[select.value].id
-    this.datosAvisarStock.id_variante = this.variantes[select.value].id
-    this.unidades = 1
-
-
-
+  aplicarVariante(i: number, reiniciarUnidades = true) {
+    const variante = this.variantes[i]
+    this.indiceVariante = i
+    this.precio = parseFloat(variante.precio)
+    this.precioConDto = this.precioConDescuento(variante.precio)
+    this.descuento = this.darFormatoDescuento()
+    this.varianteSeleccionada = variante.valor_variacion
+    this.stock = variante.stock
+    this.productoAlCarro.id_variante = variante.id
+    this.datosAvisarStock.id_variante = variante.id
+    if (reiniciarUnidades || this.unidades > this.stock) this.unidades = 1
   }
 
   sumarUno() {
@@ -207,39 +204,43 @@ export class PaginaProductoComponent {
       this.unidades--
     }
   }
-  precioConDescuento(price: string) {
+  // Porcentaje de descuento del producto; vacío o inválido cuenta como 0.
+  get porcentajeDto(): number {
+    const d = parseFloat(this.producto?.descuento)
+    return Number.isFinite(d) && d > 0 ? d : 0
+  }
 
-    const precio = parseFloat(price)
-    const dto = parseFloat(this.producto.descuento)
+  get tieneDescuento(): boolean {
+    return this.porcentajeDto > 0
+  }
 
-
-    const descuentoCalculado = precio * (dto / 100)
-
-
-    const resultado = this.precioConDto = precio - descuentoCalculado
-
+  precioConDescuento(price: string | number) {
+    const precio = parseFloat(String(price))
+    const resultado = precio - precio * (this.porcentajeDto / 100)
     return Math.floor(resultado * 100) / 100
-
   }
 
   darFormatoDescuento() {
-    const d = parseFloat(this.producto.descuento)
-
-    const descuentoFormateado = Math.floor(d) + "%"
-
-
-    return descuentoFormateado
+    return Math.floor(this.porcentajeDto) + "%"
   }
 
   get puedeComprar(): boolean {
     return (this.stock != 0)
   }
 
+  // Sin sesión no hay cesta: se ofrece entrar o probar como invitado.
+  private pedirSesion(): boolean {
+    if (this.productoAlCarro.id_usuario) return false
+    this.snackBar.open('Entra con tu cuenta o pulsa «Probar como invitado» para comprar.', 'Cerrar', { duration: 5000 })
+    return true
+  }
+
   async aLaCesta() {
+    if (this.pedirSesion()) return
 
     this.productoAlCarro.cantidad = this.unidades
     this.stock -= this.unidades;
-    this.unidades = this.unidades > this.stock ? this.stock : this.unidades;
+    this.unidades = 1;
     this.carroService.anadiraCarro(this.productoAlCarro).subscribe({
       next: (respuesta) => {
         if (respuesta.ok) {
@@ -289,19 +290,19 @@ export class PaginaProductoComponent {
   }
 
   async avisarStock() {
+    if (this.pedirSesion()) return
 
     this.AvisarStockService.anadiraAvisar(this.datosAvisarStock).subscribe({
       next: (respuesta) => {
         if (respuesta.ok) {
-          alert(respuesta.mensaje)
-
+          this.snackBar.open(respuesta.mensaje, 'Cerrar', { duration: 4000 })
         }
 
 
       },
       error: (error) => {
 
-        alert(error.error.mensaje);
+        this.snackBar.open(error?.error?.mensaje || 'No se pudo guardar el aviso', 'Cerrar', { duration: 4000 });
       },
     });
   }

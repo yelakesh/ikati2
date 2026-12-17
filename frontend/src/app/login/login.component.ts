@@ -1,5 +1,6 @@
+import { AvisoService } from '../services/aviso.service';
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { UsuarioService } from '../services/usuario.service';
 import { HttpClientModule } from '@angular/common/http';
@@ -18,6 +19,7 @@ import { BreadcrumbComponent } from '../shared/breadcrumb/breadcrumb.component';
   styleUrl: './login.component.css'
 })
 export class LoginComponent {
+  private aviso = inject(AvisoService);
 
   usuario = {
     usuario: '',
@@ -42,12 +44,12 @@ export class LoginComponent {
           
           this.router.navigate(['home']);
         } else {
-          alert(respuesta.mensaje);
+          this.aviso.mostrar(respuesta.mensaje);
         }
       },
       error: (err) => {
         console.error('Error en login:', err);
-        alert('Hubo un error en el servidor');
+        this.aviso.mostrar('Hubo un error en el servidor');
       }
     });
 
@@ -65,12 +67,12 @@ export class LoginComponent {
 
 
         } else {
-          alert(respuesta.mensaje);
+          this.aviso.mostrar(respuesta.mensaje);
         }
       },
       error: (err) => {
         console.error('Error en login:', err);
-        alert('Hubo un error en el servidor');
+        this.aviso.mostrar('Hubo un error en el servidor');
       }
     });
 

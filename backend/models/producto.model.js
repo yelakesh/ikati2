@@ -54,6 +54,12 @@ async function obtenerVariantePorIdVariante(id_variante) {
 //   return resultados.rows;
 // }
 
+// Un descuento vacío se guarda como 0: si llega null, el precio sale NaN en la tienda.
+function descuentoValido(descuento) {
+  const d = parseFloat(descuento);
+  return Number.isFinite(d) && d > 0 ? d : 0;
+}
+
 async function registrarProducto(objProducto) {
   const sql = `INSERT INTO productos 
       (nombre, descripcion, activo, id_animal, id_marca, id_tipo, descuento, valoracion) 
@@ -65,7 +71,7 @@ async function registrarProducto(objProducto) {
     objProducto.id_animal,
     objProducto.id_marca,
     objProducto.id_tipo_producto,
-    objProducto.descuento,
+    descuentoValido(objProducto.descuento),
     objProducto.valoracion,
   ]);
   return resultados.rows;
@@ -108,7 +114,7 @@ async function modificarProducto(objProducto) {
     objProducto.id_animal,
     objProducto.id_marca,
     objProducto.id_tipo_producto,
-    objProducto.descuento,
+    descuentoValido(objProducto.descuento),
     objProducto.valoracion,
     objProducto.nombre,
     objProducto.id_producto,

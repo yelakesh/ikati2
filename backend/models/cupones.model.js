@@ -21,6 +21,12 @@ async function obtenerPorCodigo(codigo) {
    return resultados.rows;
  }
 
+ async function obtenerPorCodigoSinMayusculas(codigo) {
+   const sql = 'SELECT * FROM cupones WHERE lower(codigo) = lower($1)';
+   const resultados = await db.query(sql, [codigo]);
+   return resultados.rows;
+ }
+
  async function eliminarPorCodigo(codigo) {
    const sql = 'DELETE FROM cupones WHERE codigo=$1';
    const resultados = await db.query(sql, [codigo]);
@@ -43,6 +49,7 @@ async function obtenerPorCodigo(codigo) {
    nuevoCupon,
    modificarPorCodigo,
    obtenerPorCodigo,
+   obtenerPorCodigoSinMayusculas,
    obtenerPorId,
    eliminarPorCodigo,
    obtenerTodos,

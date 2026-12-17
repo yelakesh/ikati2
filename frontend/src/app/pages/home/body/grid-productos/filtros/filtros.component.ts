@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { AvisoService } from '../../../../../services/aviso.service';
+import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -21,6 +22,7 @@ import { FiltrosService } from '../../../../../services/filtros.service';
   styleUrl: './filtros.component.css',
 })
 export class FiltrosComponent {
+  private aviso = inject(AvisoService);
   constructor(
     private route: ActivatedRoute,
     private marcaService: MarcaService,
@@ -146,7 +148,7 @@ export class FiltrosComponent {
             resolve();
           },
           error: (err) => {
-            alert('Error en la carga de marcas');
+            this.aviso.mostrar('Error en la carga de marcas');
             reject(err);
           },
         });

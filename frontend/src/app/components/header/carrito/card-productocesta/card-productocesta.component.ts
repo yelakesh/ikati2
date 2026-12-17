@@ -62,9 +62,9 @@ export class CardProductocestaComponent implements OnInit {
   asignarPrecio() {
 
     const precio = parseFloat(this.precio)
-    const dto = parseFloat(this.descuento)
+    const dto = parseFloat(this.descuento) || 0
 
-    if (dto != 0) {
+    if (dto > 0) {
       const descuentoCalculado = precio * (dto / 100)
 
 
@@ -104,7 +104,7 @@ export class CardProductocestaComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error cargando datos:', error);
-        alert('No se pudo eliminar el producto del carrito');
+        this.snackBar.open('No se pudo quitar el producto de la cesta', 'Cerrar', { duration: 4000 });
       }
     })
 

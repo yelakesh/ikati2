@@ -4,6 +4,7 @@ import { ProductoService } from '../../../services/producto.service';
 import { UsuarioService } from '../../../services/usuario.service';
 import { CarroService } from '../../../services/carro.service';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { CardProductocestaComponent } from './card-productocesta/card-productocesta.component';
 import { trigger, transition, style, animate } from '@angular/animations';
 import { CuponService } from '../../../services/cupon.service';
@@ -14,6 +15,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   imports: [
     CommonModule,
     FormsModule,
+    RouterLink,
     CardProductocestaComponent,
   ],
   templateUrl: './carrito.component.html',
@@ -113,11 +115,8 @@ export class CarritoComponent implements OnInit {
         },
         error: (error) => {
           console.error('Error cargando datos:', error);
-          alert('No se pudieron cargar los datos del perfil');
         },
       });
-    } else {
-      alert('Usuario no autenticado');
     }
   }
 
@@ -132,6 +131,7 @@ export class CarritoComponent implements OnInit {
           this.productosTablaCarro = respuesta.productos;
 
           this.cantidadProductos = this.sumarProductos();
+          if (this.cantidadProductos == 0) this.quitarCupon();
           this.cantidadProductosChange.emit(this.cantidadProductos);
 
           
@@ -163,50 +163,65 @@ export class CarritoComponent implements OnInit {
   }
 
 
+  // El subtotal (importeFinal) se rehace cada vez que cambia la cesta; el descuento del cupón
+  // se calcula aparte para que no se pierda ni se aplique dos veces.
+  get descuentoCupon(): number {
+    if (!this.cuponAplicado) return 0;
+    if (this.tipoDescuento === 'porcentaje') {
+      return this.importeFinal - Math.floor(this.importeFinal * (1 - this.descuento / 100) * 100) / 100;
+    }
+    if (this.tipoDescuento === 'fijo' && this.importeFinal >= this.MINIMO_CUPON_FIJO) {
+      return Math.min(this.descuento, this.importeFinal);
+    }
+    return 0;
+  }
+
+  get totalConCupon(): number {
+    return Math.max(0, this.importeFinal - this.descuentoCupon);
+  }
+
+  readonly MINIMO_CUPON_FIJO = 50;
+  errorCupon = '';
+
   aplicarCupon() {
-    const codCupon = this.codigoCupon;
+    this.errorCupon = '';
+    const codCupon = this.codigoCupon.trim();
+    if (!codCupon) {
+      this.errorCupon = 'Escribe un código de cupón.';
+      return;
+    }
 
     this.cuponService.aplicarCupon({ codigo: codCupon }).subscribe({
       next: (respuesta) => {
-        if (respuesta.ok) {
-          this.id_cupon = respuesta.cupon.id;
-          this.descuento = parseInt(respuesta.cupon.descuento);
-          this.tipoDescuento = respuesta.cupon.tipo_descuento;
-
-          if (this.tipoDescuento == 'fijo' && this.importeFinal >= 50) {
-            this.importeFinal -= this.descuento;
-            this.snackBar.open('Descuento aplicado', 'Cerrar', {
-              duration: 3000,
-              panelClass: [],
-            });
-            this.cuponAplicado = true;
-          } else {
-            this.snackBar.open('No cumples los requisitos', 'Cerrar', {
-              duration: 3000,
-              panelClass: [],
-            });
-          }
-
-          if (this.tipoDescuento == 'porcentaje') {
-            this.importeFinal = this.precioConDescuento();
-            this.cuponAplicado = true;
-
-            this.snackBar.open('Descuento aplicado', 'Cerrar', {
-              duration: 3000,
-              panelClass: [],
-            });
-          }
+        if (!respuesta.ok) {
+          this.errorCupon = respuesta.mensaje || 'No se pudo aplicar el cupón.';
+          return;
         }
+        const cupon = respuesta.cupon;
+        if (cupon.tipo_descuento === 'fijo' && this.importeFinal < this.MINIMO_CUPON_FIJO) {
+          this.errorCupon = `Este cupón es para compras desde ${this.MINIMO_CUPON_FIJO} €.`;
+          return;
+        }
+        this.id_cupon = cupon.id;
+        this.descuento = parseFloat(cupon.descuento);
+        this.tipoDescuento = cupon.tipo_descuento;
+        this.codigoCupon = String(cupon.codigo).toUpperCase();
+        this.cuponAplicado = true;
+        this.snackBar.open('Cupón aplicado', 'Cerrar', { duration: 3000 });
+      },
+      error: (err) => {
+        this.errorCupon = err?.error?.mensaje || 'No se pudo comprobar el cupón. Inténtalo de nuevo.';
       },
     });
   }
 
-  precioConDescuento() {
-    const descuentoCalculado = this.importeFinal * (this.descuento / 100);
-
-    const resultado = this.importeFinal - descuentoCalculado;
-
-    return Math.floor(resultado * 100) / 100;
+  quitarCupon() {
+    this.cuponAplicado = false;
+    this.id_cupon = null;
+    this.descuento = 0;
+    this.tipoDescuento = '';
+    this.codigoCupon = '';
+    this.errorCupon = '';
   }
 
   completarCompra() {
@@ -220,7 +235,7 @@ export class CarritoComponent implements OnInit {
     var objCompra = {
       idUsuario: this.id_usuario,
       idCupon: this.id_cupon,
-      importe: this.importeFinal,
+      importe: this.totalConCupon,
       variantes: arrayVariantes,
     };
 
@@ -232,6 +247,8 @@ export class CarritoComponent implements OnInit {
           /************************************************************ */
           this.productosTablaCarro = null;
           this.importeFinal = 0;
+          this.quitarCupon();
+          this.tengoCupon = false;
           this.cantidadProductos = 0
           this.CarroService.notificarActualizacionCarrito();
           this.exitoCompra = true

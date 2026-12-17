@@ -14,8 +14,8 @@
         <ng-container *ngIf="precioMin != precioMax">Desde </ng-container>{{ precioFinal | number:'1.2-2' }} €
         <s *ngIf="descuento">{{ precioMin | number:'1.2-2' }} €</s>
       </span>
-      <span class="ik-nota" [attr.aria-label]="'Valoración ' + producto.producto.valoracion + ' de 5'">
-        <i class="bi bi-star-fill" aria-hidden="true"></i> {{ producto.producto.valoracion }}
+      <span class="ik-nota" *ngIf="valoracion > 0" [attr.aria-label]="'Valoración ' + (valoracion | number:'1.1-1') + ' de 5'">
+        <i class="bi bi-star-fill" aria-hidden="true"></i> {{ valoracion | number:'1.1-1' }}
       </span>
     </div>
   </a>

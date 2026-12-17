@@ -1,11 +1,13 @@
+import { AvisoService } from '../services/aviso.service';
 import { CanActivate, Router } from '@angular/router';
-import { Injectable } from "@angular/core";
+import { Injectable, inject } from "@angular/core";
 
 @Injectable({
   providedIn: 'root'
 })
 
 export class adminGuard implements CanActivate {
+  private aviso = inject(AvisoService);
   constructor(private router: Router){}
 
   canActivate(): boolean {
@@ -16,7 +18,7 @@ export class adminGuard implements CanActivate {
       return true
     }
     
-    alert('No tienes los permisos de admin')
+    this.aviso.mostrar('No tienes los permisos de admin')
     this.router.navigate(['login'])
     return false
   }

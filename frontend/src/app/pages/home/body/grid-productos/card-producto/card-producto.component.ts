@@ -17,12 +17,14 @@ export class CardProductoComponent {
   precioMin = 0;
   precioMax = 0;
   descuento = 0;
+  valoracion = 0;
 
   ngOnInit(): void {
     const precios: number[] = this.producto.variantes.map((v: any) => parseFloat(v.precio) || 0);
     this.precioMin = Math.min(...precios);
     this.precioMax = Math.max(...precios);
     this.descuento = Math.floor(parseFloat(this.producto.producto.descuento) || 0);
+    this.valoracion = parseFloat(this.producto.producto.valoracion) || 0;
   }
 
   // Misma fórmula que la ficha y la cesta

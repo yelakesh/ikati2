@@ -18,7 +18,7 @@ import { PedidosAnterioresCardComponent } from "./pedidos-anteriores-card/pedido
 export class PerfilComponent implements OnInit {
   usuario: any = {}; 
 
-  constructor(private usuarioService: UsuarioService) {}
+  constructor(private usuarioService: UsuarioService, private router: Router) {}
 
   ngOnInit() {
     this.cargarDatosUsuario();
@@ -43,12 +43,12 @@ export class PerfilComponent implements OnInit {
         },
         error: (error) => {
           console.error('Error cargando datos:', error);
-          alert('No se pudieron cargar los datos del perfil');
+          this.router.navigate(['/gestion-cuentas']);
         }
       });
     } else {
-      alert('Usuario no autenticado');
-      
+      // Sin sesión, Mi cuenta lleva a la pantalla de acceso
+      this.router.navigate(['/gestion-cuentas']);
     }
   }
 

@@ -1,5 +1,6 @@
+import { AvisoService } from '../../services/aviso.service';
 import { CommonModule } from '@angular/common';
-import { Component, Input, SimpleChanges } from '@angular/core';
+import { Component, Input, SimpleChanges, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { UsuarioService } from '../../services/usuario.service';
 import { Router } from '@angular/router';
@@ -18,6 +19,7 @@ import { MatInputModule } from '@angular/material/input';
   styleUrl: './usuario-form.component.css',
 })
 export class UsuarioFormComponent {
+  private aviso = inject(AvisoService);
   constructor(private router: Router, private usuarioService: UsuarioService, private emailService:EmailService) {}
   usuario = {
     usuario: '',
@@ -61,7 +63,7 @@ export class UsuarioFormComponent {
         }
       },
       error: () => {
-        alert('Usuario no encontrado');
+        this.aviso.mostrar('Usuario no encontrado');
       },
     });
   }
@@ -79,13 +81,13 @@ export class UsuarioFormComponent {
           if (this.origen === 'registro') {
             this.router.navigate(['/registro-exito']);
           } else {
-            alert(respuesta.mensaje);
+            this.aviso.mostrar(respuesta.mensaje);
             this.cargarUsuarios();
           }
         },
         error: (err) => {
           console.log(err);
-          alert(err.error.mensaje);
+          this.aviso.mostrar(err.error.mensaje);
         },
       });
     }
@@ -94,12 +96,12 @@ export class UsuarioFormComponent {
   eliminar() {
     this.usuarioService.eliminarPorUsuario(this.usuario).subscribe({
       next: (respuesta) => {
-        alert(respuesta.mensaje);
+        this.aviso.mostrar(respuesta.mensaje);
         this.cargarUsuarios();
       },
       error: (err) => {
         console.log(err);
-        alert(err.error.mensaje);
+        this.aviso.mostrar(err.error.mensaje);
       },
     });
   }
@@ -107,11 +109,11 @@ export class UsuarioFormComponent {
     if (this.formularioValido()) {
       this.usuarioService.modificarPorUsuario(this.usuario).subscribe({
         next: (respuesta) => {
-          alert(respuesta.mensaje);
+          this.aviso.mostrar(respuesta.mensaje);
         },
         error: (err) => {
           console.log(err);
-          alert(err.error.mensaje);
+          this.aviso.mostrar(err.error.mensaje);
         },
       });
     }
@@ -121,12 +123,12 @@ export class UsuarioFormComponent {
     const inputs = document.getElementsByTagName('input');
     for (let i = 0; i < inputs.length; i++) {
       if (inputs[i].required && inputs[i].value == '') {
-        alert('Debe rellenar todos los campos obligatorios');
+        this.aviso.mostrar('Debe rellenar todos los campos obligatorios');
         inputs[i].focus();
         return false;
       }
       if (inputs[i].type == 'email' && !inputs[i].validity.valid) {
-        alert('Email incorrecto');
+        this.aviso.mostrar('Email incorrecto');
         inputs[i].focus();
         return false;
       }
@@ -145,7 +147,7 @@ export class UsuarioFormComponent {
       },
       error: (error) => {
         if (error.status != '404') {
-          alert(error.error?.mensaje);
+          this.aviso.mostrar(error.error?.mensaje);
         }
       },
     });

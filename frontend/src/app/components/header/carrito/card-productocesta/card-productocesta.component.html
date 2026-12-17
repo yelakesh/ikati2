@@ -3,10 +3,10 @@
     <div>
         <h5 class="ik-item-nombre">{{ nombreProducto }}</h5>
         <p class="ik-item-meta">{{ nombreVariante }}</p>
-        <p class="ik-item-meta">{{ cantidad }} x {{ tieneDto ? precioConDto : precio }} €</p>
+        <p class="ik-item-meta">{{ cantidad }} × {{ (tieneDto ? precioConDto : precio) | number:'1.2-2' }} €</p>
     </div>
     <div class="ik-item-fin">
-        <span>{{ precioFinal.toFixed(2) }} €</span>
+        <span>{{ precioFinal | number:'1.2-2' }} €</span>
         <button type="button" (click)="borrarProductoCarrito()" aria-label="Eliminar este producto">
             <i class="bi bi-trash3" aria-hidden="true"></i>
         </button>

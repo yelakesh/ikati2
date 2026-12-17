@@ -1,4 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { AvisoService } from '../../../../services/aviso.service';
+import { Component, Input, OnInit, inject } from '@angular/core';
 import { HeaderComponent } from "../../../../components/header/header.component";
 import { UsuarioService } from '../../../../services/usuario.service';
 import { Router } from '@angular/router';
@@ -13,6 +14,7 @@ import { RouterLink } from '@angular/router';
   styleUrl: './editdireccion.component.css'
 })
 export class EditdireccionComponent implements OnInit {
+  private aviso = inject(AvisoService);
 
    usuario: any = {}
   modificado: boolean = false
@@ -59,11 +61,11 @@ export class EditdireccionComponent implements OnInit {
         },
         error: (error) => {
           console.error('Error cargando datos:', error);
-          alert('No se pudieron cargar los datos del perfil');
+          this.aviso.mostrar('No se pudieron cargar los datos del perfil');
         }
       });
     } else {
-      alert('Usuario no autenticado');
+      this.aviso.mostrar('Usuario no autenticado');
 
     }
   }
@@ -77,7 +79,7 @@ export class EditdireccionComponent implements OnInit {
         },
         error: (err) => {
           console.log(err);
-          alert(err.error.mensaje);
+          this.aviso.mostrar(err.error.mensaje);
         },
       });
     }
@@ -87,12 +89,12 @@ export class EditdireccionComponent implements OnInit {
     const inputs = document.getElementsByTagName('input');
     for (let i = 0; i < inputs.length; i++) {
       if (inputs[i].required && inputs[i].value == '') {
-        alert('Debe rellenar todos los campos obligatorios');
+        this.aviso.mostrar('Debe rellenar todos los campos obligatorios');
         inputs[i].focus();
         return false;
       }
       if (inputs[i].type == 'email' && !inputs[i].validity.valid) {
-        alert('Email incorrecto');
+        this.aviso.mostrar('Email incorrecto');
         inputs[i].focus();
         return false;
       }

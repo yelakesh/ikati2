@@ -56,6 +56,13 @@ En `frontend/public/imagenes/logo/`, recortado de la lámina de marca: isotipo y
 completo (acceso), completo claro (pie) y favicons sobre fondo oscuro. El lema solo se usa a partir de
 unos 56px de alto.
 
+## Avisos y estados
+- Los mensajes al usuario salen en avisos emergentes (`services/aviso.service.ts`, MatSnackBar en tinta con el botón en lima), nunca con `alert()`.
+- Precios en formato español (`6,99 €`), con el locale `es` registrado en `app.config.ts`.
+- Página 404 propia y ficha de «producto no disponible», con salida a la tienda y a ofertas.
+- Cesta vacía con acceso a ofertas; resumen con subtotal, cupón (con opción de quitarlo) y total.
+- Foco visible al navegar con teclado (contorno cobalto; lima sobre fondos oscuros).
+
 ## Movimiento
 Entrada del titular, carrusel de marcas, cambio de foto y apertura de cajones. Todo se desactiva con
 `prefers-reduced-motion`.

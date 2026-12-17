@@ -1,4 +1,5 @@
 const CuponModel = require('../models/cupones.model');
+const PreciosUtil = require('../utils/precios');
 
 async function nuevoCuponController(req, res) {
     const objCupon = req.body;
@@ -79,36 +80,31 @@ async function modificarPorCodigoController(req,res){
       }
     }
 
-        async function aplicarCuponController(req, res) {
-      const objCupon = req.body;
-      
+    // Comprueba un cupón para la cesta. El código no distingue mayúsculas (VACACIONES10 = vacaciones10).
+    // El importe final lo vuelve a calcular el servidor al completar la compra (utils/precios.js).
+    async function aplicarCuponController(req, res) {
+      const codigo = String(req.body?.codigo || '').trim();
+      if (!codigo) {
+        return res.status(400).json({ ok: false, mensaje: 'Escribe un código de cupón', cupon: {} });
+      }
 
       try {
-    
-        const resultado = await CuponModel.obtenerPorCodigo(objCupon.codigo);
-        const fechaHoy = new Date()
-        
-
-        const fechaCupon = new Date(resultado[0].fecha_expiracion)
-        const esActivo = resultado[0].activo
-        
-        
-    
+        const resultado = await CuponModel.obtenerPorCodigoSinMayusculas(codigo);
         if (resultado.length === 0) {
-          return res.status(404).json({ ok: false, mensaje: 'Cupón no encontrado', cupon: {} });
+          return res.status(404).json({ ok: false, mensaje: 'Ese cupón no existe', cupon: {} });
         }
-        if (fechaCupon < fechaHoy) {
-          return res.status(404).json({ ok: false, mensaje: 'Este cupón está caducado', cupon: {} });
-          
-        }
-        
-        if (esActivo===0) {
+
+        const cupon = resultado[0];
+        if (Number(cupon.activo) !== 1) {
           return res.status(404).json({ ok: false, mensaje: 'Este cupón no está activo', cupon: {} });
         }
-    
-        res.json({ ok: true, mensaje: "Cupón encontrado", cupon: resultado[0] });
+        if (!cupon.fecha_expiracion || String(cupon.fecha_expiracion) < PreciosUtil.fechaHoyLocal()) {
+          return res.status(404).json({ ok: false, mensaje: 'Este cupón está caducado', cupon: {} });
+        }
+
+        res.json({ ok: true, mensaje: 'Cupón válido', cupon });
       } catch (err) {
-        console.error('Error en la busqueda del cupón:', err);
+        console.error('Error al comprobar el cupón:', err);
         res.status(500).json({ ok: false, mensaje: 'Error del servidor', cupon: {} });
       }
     }

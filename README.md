@@ -22,7 +22,7 @@ Después he seguido mejorándolo con [Claude Code](https://claude.com/claude-cod
 
 **Como cliente**
 - Ver el catálogo por animal y tipo de producto, filtrarlo y buscar.
-- Consultar ofertas y aplicar cupones (`VACACIONES10`, 10 € menos desde 50 €).
+- Consultar ofertas y aplicar cupones en la cesta (`VACACIONES10`, 10 € menos desde 50 €; `VERANO25`, 25 % menos). El código no distingue mayúsculas y el servidor recalcula el importe al cerrar el pedido.
 - Elegir variantes, usar la cesta y completar pedidos de prueba.
 - Consultar el historial de pedidos y editar el perfil (con cuenta propia).
 - Pedir un aviso cuando vuelva a haber stock.
@@ -132,5 +132,4 @@ El catálogo de ejemplo usa las imágenes incluidas en el repositorio. Para subi
 ## Limitaciones
 
 - No tiene pasarela de pago: todos los pedidos son de prueba.
-- La dirección y el teléfono del pie de página son ficticios.
 - No hay tests automáticos.

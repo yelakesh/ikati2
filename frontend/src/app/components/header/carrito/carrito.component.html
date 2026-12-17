@@ -6,7 +6,11 @@
   <div class="px-3 pb-4">
     <h4 class="ik-cesta-titulo">Mi cesta</h4>
 
-    <p *ngIf="cantidadProductos==0 && !exitoCompra" class="alert alert-info text-center">Tu cesta está vacía.</p>
+    <div *ngIf="cantidadProductos==0 && !exitoCompra" class="ik-cesta-vacia">
+      <i class="bi bi-bag" aria-hidden="true"></i>
+      <p>Tu cesta está vacía.</p>
+      <a class="ik-btn-linea" routerLink="/home/ofertas" (click)="toogleCarrito()">Ver ofertas</a>
+    </div>
 
     <ng-container *ngFor="let producto of productosTablaCarro">
       <app-card-productocesta *ngFor="let variante of producto.variantes" [producto]="producto" [variante]="variante"
@@ -16,32 +20,43 @@
     <ng-container *ngIf="cantidadProductos!=0">
       <button *ngIf="!tengoCupon && !cuponAplicado" type="button" class="btn btn-link px-0 mt-2"
         (click)="mostrarInputCupon()">Añadir un cupón</button>
-      <div *ngIf="tengoCupon && !cuponAplicado" class="input-group mt-3">
-        <input class="form-control" id="cupones" type="text" placeholder="Código de cupón" aria-label="Código de cupón"
-          [(ngModel)]="codigoCupon">
-        <button type="button" class="btn btn-outline-primary" (click)="aplicarCupon()">Aplicar</button>
-      </div>
-      <p *ngIf="cuponAplicado" class="text-success fw-semibold mt-3 mb-0"><i class="bi bi-check-circle-fill"></i> Cupón aplicado</p>
+      <form *ngIf="tengoCupon && !cuponAplicado" class="ik-cupon-form mt-3" (ngSubmit)="aplicarCupon()">
+        <div class="input-group">
+          <input class="form-control" id="cupones" name="cupon" type="text" placeholder="Código de cupón"
+            aria-label="Código de cupón" autocomplete="off" autocapitalize="characters" [(ngModel)]="codigoCupon"
+            [attr.aria-invalid]="errorCupon ? true : null" aria-describedby="cupon-error">
+          <button type="submit" class="btn btn-outline-primary">Aplicar</button>
+        </div>
+        <p *ngIf="errorCupon" id="cupon-error" class="ik-cupon-error" role="alert">{{ errorCupon }}</p>
+      </form>
 
-      <div class="ik-total"><span>Total</span><b>{{importeFinal.toFixed(2)}} €</b></div>
+      <div class="ik-resumen">
+        <div class="ik-resumen-fila"><span>Subtotal</span><span>{{ importeFinal | number:'1.2-2' }} €</span></div>
+        <div *ngIf="cuponAplicado" class="ik-resumen-fila ik-resumen-cupon">
+          <span>
+            <i class="bi bi-tag-fill" aria-hidden="true"></i> {{ codigoCupon }}
+            <button type="button" class="ik-quitar-cupon" (click)="quitarCupon()" aria-label="Quitar cupón">Quitar</button>
+          </span>
+          <span>−{{ descuentoCupon | number:'1.2-2' }} €</span>
+        </div>
+        <p *ngIf="cuponAplicado && descuentoCupon === 0" class="ik-cupon-error mb-0">
+          El cupón vuelve a aplicarse cuando la compra llegue a {{ MINIMO_CUPON_FIJO }} €.
+        </p>
+      </div>
+
+      <div class="ik-total"><span>Total</span><b>{{ totalConCupon | number:'1.2-2' }} €</b></div>
 
       <button type="button" class="ik-btn ik-btn-cesta" (click)="completarCompra()">Completar pedido de prueba</button>
       <p class="ik-item-meta text-center mt-2">Tienda de demostración: no se cobra nada.</p>
     </ng-container>
   </div>
 
-<div *ngIf="exitoCompra" class="alert alert-success shadow-lg border-0 rounded-4 px-4 py-3 d-flex align-items-center gap-3 animate__animated animate__fadeInDown" role="alert" style="font-size: 1.1rem;">
-  <div class="d-flex align-items-center justify-content-center rounded-circle me-2" style="width: 48px; height: 48px;">
-    <i class="bi bi-check-circle-fill text-danger" style="font-size: 2rem;"></i>
-  </div>
-  <div class="flex-grow-1">
-    <strong>¡Compra completada con éxito!</strong>
-    <div class="text-success-emphasis" style="font-size: 0.95rem;">
-      Gracias por confiar en Ikati. Entra en tu perfil para ver los detalles de este pedido.
+<div *ngIf="exitoCompra" class="ik-compra-hecha" role="status">
+    <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+    <div>
+      <strong>Pedido de prueba completado</strong>
+      <p>Gracias por probar Ikati. Puedes ver el pedido en <a routerLink="/perfil" (click)="toogleCarrito()">Mi cuenta</a>.</p>
     </div>
+    <button type="button" class="ik-cerrar-aviso" (click)="exitoCompra = false" aria-label="Cerrar aviso"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
   </div>
-  <button type="button" class="btn-close ms-2" data-bs-dismiss="alert" aria-label="Cerrar"></button>
-</div>
-
-
 </div>

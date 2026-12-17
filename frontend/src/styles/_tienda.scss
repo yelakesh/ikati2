@@ -313,7 +313,13 @@ a.ik-bloque-foto:hover { color: #fff; }
 .ik-item-fin { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; font-weight: 700; }
 .ik-item-fin button { border: 0; background: transparent; color: var(--ik-gris); padding: 0; }
 .ik-item-fin button:hover { color: #c8231a; }
-.ik-total { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; margin: 1rem 0; }
+.ik-cupon-error { margin: 0.4rem 0 0; font-size: 0.8rem; color: #c8231a; }
+.ik-resumen { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--ik-linea); display: grid; gap: 0.35rem; }
+.ik-resumen-fila { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--ik-gris); font-variant-numeric: tabular-nums; }
+.ik-resumen-cupon { color: $success; font-weight: 600; }
+.ik-quitar-cupon { border: 0; background: none; padding: 0 0 0 0.35rem; font-size: 0.78rem; color: var(--ik-gris); text-decoration: underline; text-underline-offset: 2px; }
+.ik-quitar-cupon:hover { color: $tinta; }
+.ik-total { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; margin: 0.75rem 0 1rem; padding-top: 0.75rem; border-top: 1px solid var(--ik-linea); font-variant-numeric: tabular-nums; }
 .ik-total b { font-family: $font-family-heading; font-size: 1.35rem; }
 
 // --- Acceso (login y registro) ---
@@ -336,6 +342,7 @@ a.ik-bloque-foto:hover { color: #fff; }
 .ik-pie h6 { color: #fff; font-family: $font-family-base; margin-bottom: 0.75rem; }
 .ik-pie a { color: #b9c0de; text-decoration: none; display: inline-block; padding: 0.15rem 0; }
 .ik-pie a:hover { color: $lima; }
+.ik-pie li a { display: inline-flex; align-items: center; gap: 0.5rem; }
 .ik-logo-pie { width: 10rem; height: auto; margin-bottom: 0.25rem; }
 .ik-logo-acceso { display: block; width: 13rem; height: auto; margin: 0 auto 1.75rem; }
 .ik-pie li { display: flex; gap: 0.5rem; padding: 0.1rem 0; }
@@ -450,3 +457,33 @@ a.ik-bloque-foto:hover { color: #fff; }
 .ik-pestanas button.activa { color: var(--ik-cobalto); border-bottom-color: var(--ik-cobalto); }
 .ik-pestanas button.ik-filtrar { border: 1px solid var(--ik-linea); padding: 0.35rem 0.85rem; color: var(--ik-tinta); }
 @media (max-width: 767.98px) { .ik-manada { inset: 0; opacity: 0.3; } }
+
+// Separación entre la última fila del listado y el pie
+.ik-listado { padding-bottom: clamp(3rem, 6vw, 5rem); }
+
+// --- Cesta: vacía y pedido completado ---
+.ik-cesta-vacia { text-align: center; padding: 2.5rem 1rem; color: var(--ik-gris); }
+.ik-cesta-vacia > i { display: block; font-size: 2rem; color: $tinta; margin-bottom: 0.5rem; }
+.ik-cesta-vacia p { margin-bottom: 1rem; }
+.ik-compra-hecha { display: flex; align-items: flex-start; gap: 0.75rem; margin: 0 1rem 1.5rem; padding: 1rem; border-radius: 1rem; background: #e9f7ef; color: $tinta; }
+.ik-compra-hecha > i { color: $success; font-size: 1.5rem; line-height: 1; }
+.ik-compra-hecha strong { display: block; margin-bottom: 0.2rem; }
+.ik-compra-hecha p { margin: 0; color: var(--ik-gris); }
+.ik-cerrar-aviso { margin-left: auto; border: 0; background: none; color: var(--ik-gris); padding: 0.1rem; }
+
+// --- Página no encontrada ---
+.ik-no-encontrado { text-align: center; padding-block: clamp(3rem, 10vw, 7rem); max-width: 36rem; }
+.ik-no-encontrado .ik-no-encontrado-codigo { font-family: $font-family-heading; font-weight: 700; font-size: clamp(4rem, 12vw, 7rem); line-height: 1; color: $cobalto; margin-bottom: 0.5rem; }
+.ik-no-encontrado h1 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.75rem; }
+.ik-no-encontrado p { color: var(--ik-gris); }
+.ik-no-encontrado-acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; }
+
+// --- Avisos emergentes (MatSnackBar) con la tipografía y colores de la tienda ---
+.mat-mdc-snack-bar-container { --mdc-snackbar-supporting-text-font: #{$font-family-base}; --mat-snack-bar-supporting-text-font: #{$font-family-base}; --mdc-snackbar-container-color: #{$tinta}; --mat-snack-bar-container-color: #{$tinta}; --mat-snack-bar-button-color: #{$lima}; }
+.mat-mdc-snack-bar-container .mdc-snackbar__surface { background: $tinta !important; border-radius: 0.9rem !important; }
+.mat-mdc-snack-bar-container .mat-mdc-snack-bar-label { font-family: $font-family-base; font-size: 0.875rem; color: #fff !important; }
+.mat-mdc-snack-bar-container .mat-mdc-button.mat-mdc-snack-bar-action { color: $lima !important; font-family: $font-family-base; font-weight: 700; }
+
+// --- Foco visible al navegar con teclado ---
+:where(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid $cobalto; outline-offset: 2px; }
+.ik-hero :where(a, button):focus-visible, .ik-pie :where(a, button):focus-visible, .ik-cinta :where(a, button):focus-visible { outline-color: $lima; }

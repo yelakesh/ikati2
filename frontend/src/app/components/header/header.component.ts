@@ -1,4 +1,5 @@
-import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
+import { AvisoService } from '../../services/aviso.service';
+import { Component, HostListener, OnDestroy, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -27,6 +28,7 @@ const ARTE: Record<number, { arte: string; singular: string }> = {
   styleUrl: './header.component.css',
 })
 export class HeaderComponent implements OnInit, OnDestroy {
+  private aviso = inject(AvisoService);
   usuario!: Observable<any>;
   open = false;
   carritoVisible = false;
@@ -140,7 +142,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   entrarComoInvitado() {
     this.usuarioService.entrarComoInvitado().subscribe({
       next: () => this.router.navigate(['/home']),
-      error: () => alert('No se ha podido entrar como invitado'),
+      error: () => this.aviso.mostrar('No se ha podido entrar como invitado'),
     });
   }
 
@@ -164,7 +166,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
         }
       },
       error: () => {
-        alert('Error en la carga de animales');
+        this.aviso.mostrar('Error en la carga de animales');
       },
     });
   }

@@ -1,4 +1,5 @@
-import { Component, Input } from '@angular/core';
+import { AvisoService } from '../../../../services/aviso.service';
+import { Component, Input, inject } from '@angular/core';
 import { UsuarioService } from '../../../../services/usuario.service';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -16,6 +17,7 @@ import { HeaderComponent } from "../../../../components/header/header.component"
 
 
 export class EditpasswordComponent {
+  private aviso = inject(AvisoService);
   constructor(private router:Router, private usuarioService: UsuarioService) { 
     const usuarioGuardado = sessionStorage.getItem('usuario')
 
@@ -55,18 +57,18 @@ export class EditpasswordComponent {
   cambiarPassword() {
 
     if (this.usuario.antigua === this.usuario.nueva || this.usuario.nueva != this.usuario.nueva2) {
-      alert('La nueva contraseña no puede ser igual a la antigua');
+      this.aviso.mostrar('La nueva contraseña no puede ser igual a la antigua');
       return;
     }
 
     this.usuarioService.cambiarPass(this.usuario).subscribe({
       next: (respuesta) => {
-        alert(respuesta.mensaje)
+        this.aviso.mostrar(respuesta.mensaje)
         this.router.navigate(['/perfil']);
       },
       error: (err) => {
         console.log(err)
-        alert(err.error.mensaje)
+        this.aviso.mostrar(err.error.mensaje)
       }
     })
   }
