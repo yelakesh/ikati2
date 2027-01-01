@@ -1,4 +1,4 @@
-<header class="ik-cabecera" [class.ik-plegada]="plegada" [class.ik-con-barra]="conBarra" (keydown.escape)="cerrarPanel(0)">
+<header class="ik-cabecera" [class.ik-plegada]="plegada" (keydown.escape)="cerrarPanel(0)">
 
   <!-- Cinta de avisos: se pliega al bajar por la página -->
   <div class="ik-cinta">
@@ -150,7 +150,7 @@
 </header>
 
 <!-- Barra inferior (solo móvil) -->
-<nav class="ik-abajo" *ngIf="conBarra" aria-label="Accesos rápidos" (keydown.escape)="cuentaAbierta = false">
+<nav class="ik-abajo" aria-label="Accesos rápidos" (keydown.escape)="cuentaAbierta = false">
   <a routerLink="/home" [class.activa]="enInicio" [attr.aria-current]="enInicio ? 'page' : null">
     <i class="bi" [ngClass]="enInicio ? 'bi-house-door-fill' : 'bi-house-door'" aria-hidden="true"></i>Inicio
   </a>

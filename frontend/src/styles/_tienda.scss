@@ -191,7 +191,7 @@ app-header { display: contents; }
   .ik-abajo-hoja a, .ik-abajo-hoja button { padding: 0.7rem 0.75rem; border: 0; background: none; text-align: left; font-weight: 600; color: $tinta; text-decoration: none; }
   .ik-abajo-hoja .ik-abajo-salir { color: #c8231a; }
   // Con la barra puesta, la cabecera se queda con la marca y el buscador
-  .ik-con-barra .ik-abrir-menu, .ik-con-barra .ik-entrar, .ik-con-barra .ik-cesta, .ik-con-barra .ik-herramientas .dropdown { display: none; }
+  .ik-cabecera .ik-abrir-menu, .ik-cabecera .ik-entrar, .ik-cabecera .ik-cesta, .ik-cabecera .ik-herramientas .dropdown { display: none; }
   body:has(.ik-abajo) { padding-bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
   body:has(.ik-abajo) .mat-mdc-snack-bar-container { margin-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
 }
@@ -217,6 +217,9 @@ app-header { display: contents; }
 .ik-pausa:hover { background: $tinta; }
 @media (max-width: 767.98px) {
   .ik-hero { height: clamp(24rem, 49svh, 28rem); padding-bottom: 1.5rem; }
+  // Los dos botones en una fila: si el móvil es estrecho encogen, no se apilan
+  .ik-hero-acciones { flex-wrap: nowrap; }
+  .ik-hero .ik-btn-lima, .ik-hero .ik-btn-linea { padding: 0.95rem clamp(0.6rem, 4vw, 1.7rem); font-size: clamp(0.72rem, 3.5vw, 0.95rem); white-space: nowrap; }
   .ik-hero-marco::after { background: linear-gradient(0deg, rgba(11, 16, 51, 0.92) 12%, rgba(11, 16, 51, 0.1) 78%); }
   .ik-pausa { top: 1rem; right: 1rem; bottom: auto; }
 }
@@ -474,6 +477,10 @@ app-header { display: contents; }
   .ik-barra-compra.fuera { transform: translateY(105%); visibility: hidden; }
   .ik-barra-compra small { display: block; max-width: 9rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ik-gris); font-size: 0.75rem; }
   .ik-barra-compra b { font-family: $font-family-heading; font-size: 1.25rem; line-height: 1.1; }
+  // Encima del menú inferior, que ya deja el margen del gesto
+  body:has(.ik-abajo) .ik-barra-compra { bottom: calc(3.75rem + env(safe-area-inset-bottom)); padding-bottom: 0.7rem; }
+  // Con las dos barras, el final del pie no puede quedar tapado
+  body:has(.ik-abajo):has(.ik-barra-compra) { padding-bottom: calc(7.9rem + env(safe-area-inset-bottom)); }
 }
 .ik-descripcion { border-top: 1px solid var(--ik-linea); margin-top: 2.5rem; padding-top: 1.75rem; max-width: 48rem; }
 

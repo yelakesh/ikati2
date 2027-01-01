@@ -47,7 +47,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
   animalActual: number | null = null;
   cuentaAbierta = false;
   enInicio = false;
-  conBarra = true; // la ficha tiene su propia barra de compra
   seccion: 'ofertas' | 'servicios' | null = null;
 
 
@@ -101,7 +100,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
   private leerRuta(url: string) {
     const partes = url.split('?')[0].split('/');
     this.enInicio = partes.join('/') === '/home';
-    this.conBarra = !partes.includes('pagina-producto');
     const i = partes.findIndex((p) => p === 'animal' || p === 'animal_tipo');
     this.animalActual = i > -1 ? Number(partes[i + 1]) : null;
     this.seccion = partes.includes('ofertas') ? 'ofertas' : partes.includes('servicios') ? 'servicios' : null;
