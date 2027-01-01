@@ -21,7 +21,8 @@ export function cargarMovimiento(): Promise<Movimiento> {
 
 /** La foto del producto viaja hasta el botón de la cesta. */
 export function volarACesta(foto: HTMLElement | null) {
-  const cesta = document.querySelector<HTMLElement>('.ik-cesta');
+  // En móvil la cesta está en la barra inferior: se toma la que se vea
+  const cesta = [...document.querySelectorAll<HTMLElement>('.ik-cesta, .ik-abajo-cesta')].find((e) => e.getBoundingClientRect().width > 0);
   if (!foto || !cesta || sinMovimiento()) return;
   const a = foto.getBoundingClientRect();
   const b = cesta.getBoundingClientRect();

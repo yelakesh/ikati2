@@ -13,6 +13,7 @@ Ikati empezó como proyecto de fin de grado del ciclo superior de Desarrollo de 
 Después he seguido mejorándolo con [Claude Code](https://claude.com/claude-code) y sus *skills*, como forma de aprender a programar con herramientas de IA. En esta segunda etapa:
 
 - Rediseño visual de toda la aplicación, con logo nuevo, animaciones y adaptación a móvil.
+- En móvil, barra de accesos fija abajo: Inicio, Tienda, Ofertas, Cesta y Cuenta.
 - Migración de la base de datos a PostgreSQL en Supabase y de las imágenes a Supabase Storage.
 - Contraseñas cifradas con bcrypt y sesiones con JWT.
 - Modo invitado para probar la tienda sin crear una cuenta.

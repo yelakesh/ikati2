@@ -45,6 +45,9 @@ export class HeaderComponent implements OnInit, OnDestroy {
   plegada = false;            // al bajar por la página se esconde la cinta
   abierto: number | null = null; // animal con el panel desplegado
   animalActual: number | null = null;
+  cuentaAbierta = false;
+  enInicio = false;
+  conBarra = true; // la ficha tiene su propia barra de compra
   seccion: 'ofertas' | 'servicios' | null = null;
 
 
@@ -82,6 +85,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
         this.leerRuta(e.urlAfterRedirects);
         this.abierto = null;
         this.menuAbierto = false;
+        this.cuentaAbierta = false;
       });
     this.alDesplazar();
   }
@@ -96,6 +100,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   private leerRuta(url: string) {
     const partes = url.split('?')[0].split('/');
+    this.enInicio = partes.join('/') === '/home';
+    this.conBarra = !partes.includes('pagina-producto');
     const i = partes.findIndex((p) => p === 'animal' || p === 'animal_tipo');
     this.animalActual = i > -1 ? Number(partes[i + 1]) : null;
     this.seccion = partes.includes('ofertas') ? 'ofertas' : partes.includes('servicios') ? 'servicios' : null;
@@ -144,6 +150,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
       next: () => this.router.navigate(['/home']),
       error: () => this.aviso.mostrar('No se ha podido entrar como invitado'),
     });
+  }
+
+  cestaSinSesion() {
+    this.aviso.mostrar('Entra o prueba como invitado para usar la cesta');
+    this.router.navigate(['/gestion-cuentas']);
   }
 
   logOut() {

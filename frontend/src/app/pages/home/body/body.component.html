@@ -20,12 +20,12 @@
   </button>
 </section>
 
-<div class="container ik-seccion" *ngIf="esPortada">
-  <app-selector-animal />
+<div id="catalogo" [class.ik-primera]="esPortada" [class.ik-listado]="!esPortada">
+  <app-grid-productos></app-grid-productos>
 </div>
 
-<div id="catalogo" [class.ik-seccion]="esPortada" [class.ik-listado]="!esPortada">
-  <app-grid-productos></app-grid-productos>
+<div class="container ik-seccion" *ngIf="esPortada">
+  <app-selector-animal />
 </div>
 
 <ng-container *ngIf="esPortada">

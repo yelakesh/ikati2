@@ -1,4 +1,4 @@
-<header class="ik-cabecera" [class.ik-plegada]="plegada" (keydown.escape)="cerrarPanel(0)">
+<header class="ik-cabecera" [class.ik-plegada]="plegada" [class.ik-con-barra]="conBarra" (keydown.escape)="cerrarPanel(0)">
 
   <!-- Cinta de avisos: se pliega al bajar por la página -->
   <div class="ik-cinta">
@@ -148,6 +148,49 @@
     </svg>
   </ng-template>
 </header>
+
+<!-- Barra inferior (solo móvil) -->
+<nav class="ik-abajo" *ngIf="conBarra" aria-label="Accesos rápidos" (keydown.escape)="cuentaAbierta = false">
+  <a routerLink="/home" [class.activa]="enInicio" [attr.aria-current]="enInicio ? 'page' : null">
+    <i class="bi" [ngClass]="enInicio ? 'bi-house-door-fill' : 'bi-house-door'" aria-hidden="true"></i>Inicio
+  </a>
+  <button type="button" [class.activa]="animalActual !== null" [attr.aria-expanded]="menuAbierto" (click)="cuentaAbierta = false; menuAbierto = true">
+    <i class="bi bi-grid" aria-hidden="true"></i>Tienda
+  </button>
+  <a [routerLink]="['/home','ofertas']" [class.activa]="seccion == 'ofertas'" [attr.aria-current]="seccion == 'ofertas' ? 'page' : null">
+    <i class="bi" [ngClass]="seccion == 'ofertas' ? 'bi-tag-fill' : 'bi-tag'" aria-hidden="true"></i>Ofertas
+  </a>
+
+  <ng-container *ngIf="(usuario | async) as usuario; else barraSinSesion">
+    <button type="button" class="ik-abajo-cesta" *ngIf="usuario.rol != 'admin'" (click)="cuentaAbierta = false; toogleCarrito()"
+      [attr.aria-label]="'Abrir la cesta, ' + cantidadEnCarrito + ' productos'">
+      <i class="bi bi-bag" aria-hidden="true"></i>Cesta
+      @for (n of [cantidadEnCarrito]; track n) {
+        <span class="ik-abajo-cuenta ik-cesta-cuenta" *ngIf="n > 0">{{ n }}</span>
+      }
+    </button>
+    <button type="button" [class.activa]="cuentaAbierta" [attr.aria-expanded]="cuentaAbierta" (click)="cuentaAbierta = !cuentaAbierta">
+      <i class="bi bi-person" aria-hidden="true"></i>Cuenta
+    </button>
+    <div class="ik-abajo-velo" *ngIf="cuentaAbierta" (click)="cuentaAbierta = false"></div>
+    <div class="ik-abajo-hoja" *ngIf="cuentaAbierta">
+      <p>{{ usuario.rol == 'admin' ? 'Administración · ' + usuario.usuario : 'Hola, ' + usuario.nombre }}</p>
+      <a *ngIf="usuario.rol=='admin'" routerLink="/administracion">Panel de administración</a>
+      <a *ngIf="usuario.rol=='admin'" routerLink="/cambiar-pass-admin">Cambiar contraseña</a>
+      <a *ngIf="usuario.rol=='user'" routerLink="/perfil">Mi perfil</a>
+      <button type="button" class="ik-abajo-salir" (click)="logOut()">Cerrar sesión</button>
+    </div>
+  </ng-container>
+
+  <ng-template #barraSinSesion>
+    <button type="button" (click)="cestaSinSesion()">
+      <i class="bi bi-bag" aria-hidden="true"></i>Cesta
+    </button>
+    <a routerLink="/gestion-cuentas">
+      <i class="bi bi-person" aria-hidden="true"></i>Entrar
+    </a>
+  </ng-template>
+</nav>
 
 <div class="ik-velo" *ngIf="menuAbierto" (click)="menuAbierto = false"></div>
 <aside class="ik-cajon" *ngIf="menuAbierto" aria-label="Menú">

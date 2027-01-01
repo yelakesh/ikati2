@@ -169,14 +169,35 @@ app-header { display: contents; }
   .ik-herramientas { margin-left: auto; }
   .ik-cesta { padding-left: 0.85rem; height: 2.5rem; }
   .ik-entrar { padding: 0 0.6rem; }
-  .ik-plegada .ik-secciones-fila { max-height: 0; opacity: 0; border-bottom-width: 0; }
-  .ik-plegada .ik-secciones { border-top-width: 0; }
+  /* En móvil la fila de animales repetía el menú: queda solo el cajón */
+  .ik-secciones { display: none; }
+  .ik-barra-principal { border-bottom: 1px solid var(--ik-linea); }
 }
 @media (max-width: 479.98px) { .ik-invitado-largo { display: none; } }
 @media (max-width: 379.98px) { .ik-marca-web .ik-nombre-marca { display: none; } }
 
+// --- Barra inferior en móvil ---
+.ik-abajo { display: none; }
+@media (max-width: 767.98px) {
+  .ik-abajo { --alto: 3.75rem; position: fixed; inset: auto 0 0; z-index: 1030; display: flex; height: calc(var(--alto) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: #fff; border-top: 1px solid var(--ik-linea); }
+  .ik-abajo > a, .ik-abajo > button { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; padding: 0; border: 0; background: none; color: var(--ik-gris); font-size: 0.7rem; font-weight: 600; text-decoration: none; }
+  .ik-abajo > * > i { font-size: 1.3rem; line-height: 1.2; }
+  .ik-abajo > .activa { color: $cobalto; }
+  .ik-abajo > :active i { transform: scale(0.9); }
+  .ik-abajo .ik-abajo-cuenta { position: absolute; top: 0.3rem; left: calc(50% + 0.35rem); min-width: 1.15rem; height: 1.15rem; padding: 0 0.3rem; font-size: 0.65rem; }
+  .ik-abajo-velo { position: fixed; inset: 0 0 calc(var(--alto) + env(safe-area-inset-bottom)); background: rgba(11, 16, 51, 0.45); }
+  .ik-abajo-hoja { position: absolute; right: 0.5rem; bottom: calc(100% + 0.5rem); min-width: 14rem; display: flex; flex-direction: column; padding: 0.5rem; border-radius: 1rem; background: #fff; box-shadow: 0 18px 40px -18px rgba(11, 16, 51, 0.5); }
+  .ik-abajo-hoja p { margin: 0; padding: 0.4rem 0.75rem 0.5rem; color: var(--ik-gris); font-size: 0.75rem; border-bottom: 1px solid var(--ik-linea); }
+  .ik-abajo-hoja a, .ik-abajo-hoja button { padding: 0.7rem 0.75rem; border: 0; background: none; text-align: left; font-weight: 600; color: $tinta; text-decoration: none; }
+  .ik-abajo-hoja .ik-abajo-salir { color: #c8231a; }
+  // Con la barra puesta, la cabecera se queda con la marca y el buscador
+  .ik-con-barra .ik-abrir-menu, .ik-con-barra .ik-entrar, .ik-con-barra .ik-cesta, .ik-con-barra .ik-herramientas .dropdown { display: none; }
+  body:has(.ik-abajo) { padding-bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
+  body:has(.ik-abajo) .mat-mdc-snack-bar-container { margin-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+}
+
 // --- Portada en vídeo, de borde a borde ---
-.ik-hero { position: relative; isolation: isolate; color: #fff; height: clamp(27rem, 70svh, 38rem); display: flex; align-items: flex-end; padding-bottom: clamp(2.5rem, 7vh, 4.5rem); }
+.ik-hero { position: relative; isolation: isolate; color: #fff; height: clamp(22rem, 52svh, 30rem); display: flex; align-items: flex-end; padding-bottom: clamp(1.75rem, 5vh, 3rem); }
 .ik-hero-marco { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: $tinta; }
 .ik-hero-marco video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 .ik-hero-marco::after { content: ''; position: absolute; inset: 0; background: linear-gradient(75deg, rgba(11, 16, 51, 0.86) 0%, rgba(11, 16, 51, 0.5) 42%, rgba(11, 16, 51, 0) 72%); }
@@ -195,13 +216,15 @@ app-header { display: contents; }
 .ik-pausa { position: absolute; right: max(1.5rem, 5.5vw); bottom: max(1.5rem, 9%); width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.5); background: rgba(11, 16, 51, 0.45); color: #fff; }
 .ik-pausa:hover { background: $tinta; }
 @media (max-width: 767.98px) {
-  .ik-hero { height: clamp(28rem, calc(100svh - 12rem), 40rem); padding-bottom: 2.5rem; }
+  .ik-hero { height: clamp(24rem, 49svh, 28rem); padding-bottom: 1.5rem; }
   .ik-hero-marco::after { background: linear-gradient(0deg, rgba(11, 16, 51, 0.92) 12%, rgba(11, 16, 51, 0.1) 78%); }
   .ik-pausa { top: 1rem; right: 1rem; bottom: auto; }
 }
 
 // --- Secciones ---
 .ik-seccion { padding-block: clamp(3rem, 6vw, 5.5rem) 0; }
+/* Lo primero tras el vídeo va pegado a él, para que se vean productos sin bajar */
+.ik-primera { padding-top: clamp(1.75rem, 3vw, 2.5rem); scroll-margin-top: calc(var(--ik-cabecera) + 2.5rem); }
 .ik-titulo-seccion { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
 .ik-titulo-seccion h2, .ik-marcas-titulo { font-size: clamp(1.5rem, 2.8vw, 2.25rem); letter-spacing: -0.025em; }
 .ik-titulo-seccion h2 { margin: 0; }
@@ -227,7 +250,9 @@ app-header { display: contents; }
 @media (max-width: 767.98px) {
   .ik-quien-rejilla { grid-template-columns: minmax(0, 1fr); }
   .ik-quien-retrato { order: -1; height: 15rem; }
-  .ik-quien-texto { align-self: auto; padding: 1.25rem 1.25rem 1rem; background: #1632bd; border-top: 1px solid rgba(255, 255, 255, 0.18); position: relative; }
+  // El busto se desvanece en el panel: sin esto acaba en un corte recto
+  .ik-quien .ik-pelaje { -webkit-mask-image: linear-gradient(#000 58%, transparent 98%); mask-image: linear-gradient(#000 58%, transparent 98%); }
+  .ik-quien-texto { align-self: auto; padding: 1.25rem 1.25rem 1rem; position: relative; margin-top: -1.25rem; padding-top: 0.25rem; background: linear-gradient(rgba(22, 50, 189, 0), #1632bd 1.25rem); }
   .ik-quien h2 { margin-bottom: 0.4rem; }
   .ik-quien li + li { border-top: 1px solid rgba(255, 255, 255, 0.18); }
   .ik-quien li a { justify-content: space-between; font-size: 1.4rem; padding: 0.5em 0; }
@@ -270,7 +295,7 @@ app-header { display: contents; }
 .ik-producto.ik-producto-fila .ik-precio { white-space: normal; }
 @media (hover: hover) { .ik-producto.ik-producto-grande a:hover, .ik-producto.ik-producto-fila a:hover { border-color: $tinta; } }
 @media (max-width: 991.98px) {
-  .ik-escaparate-pagina { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: 10rem; }
+  .ik-escaparate-pagina { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: 10rem; overflow-x: clip; }
   .ik-escaparate-pagina > :first-child { grid-row: span 4; }
 }
 @media (max-width: 767.98px) {
@@ -300,17 +325,27 @@ app-header { display: contents; }
 .ik-vale { --corte: 9.25rem; display: flex; flex-direction: column; min-height: 25rem; background: $lima; color: $tinta; border-radius: 1rem;
   -webkit-mask: radial-gradient(circle 0.8rem at 0 calc(100% - var(--corte)), transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 0.8rem at 100% calc(100% - var(--corte)), transparent 98%, #000) right / 51% 100% no-repeat;
   mask: radial-gradient(circle 0.8rem at 0 calc(100% - var(--corte)), transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 0.8rem at 100% calc(100% - var(--corte)), transparent 98%, #000) right / 51% 100% no-repeat; }
-.ik-vale-importe { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.75rem; }
+.ik-vale-importe { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.9rem; padding: 1.75rem; }
 .ik-vale h2 { margin: 0; font-size: 1.15rem; line-height: 1.25; }
 .ik-vale h2 b { display: block; font-size: clamp(3.4rem, 6.2vw, 5.4rem); line-height: 0.95; letter-spacing: -0.04em; white-space: nowrap; margin-bottom: 0.35rem; }
 .ik-vale p { margin: 0; max-width: 30ch; font-size: 0.9rem; }
-.ik-vale-codigo { height: var(--corte); flex: none; margin: 0 1.5rem; padding: 0; border: 0; border-top: 2px dashed rgba(11, 16, 51, 0.45); background: none; color: $tinta; text-align: left; transition: transform 0.16s var(--ik-ease); }
+.ik-vale-codigo { height: var(--corte); flex: none; margin: 0 1.5rem; padding: 0; border: 0; border-top: 2px dashed rgba(11, 16, 51, 0.45); background: none; color: $tinta; display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; text-align: center; transition: transform 0.16s var(--ik-ease); }
 .ik-vale-codigo:active { transform: scale(0.98); }
 .ik-vale-codigo span { display: block; font-family: $font-family-heading; font-weight: 800; font-size: clamp(1.5rem, 2.2vw, 1.9rem); letter-spacing: 0.02em; }
-.ik-vale-codigo small { font-size: 0.875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.ik-vale-codigo small { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 100px; background: $tinta; color: #fff; font-size: 0.875rem; font-weight: 700; transition: background-color 0.2s; }
+.ik-vale-codigo:hover small { background: $cobalto; }
 .ik-vale.por-ver .ik-vale-codigo { transform: translateY(1.5rem) rotate(2deg); opacity: 0; }
 .ik-vale.visto .ik-vale-codigo { transition: transform 0.6s 0.1s var(--ik-ease), opacity 0.3s 0.1s; }
-@media (max-width: 991.98px) { .ik-promos { grid-template-columns: minmax(0, 1fr); } .ik-vale { min-height: 20rem; } }
+@media (max-width: 991.98px) {
+  .ik-promos { grid-template-columns: minmax(0, 1fr); }
+  // A todo lo ancho el cupón no necesita tanta altura
+  .ik-vale { --corte: 8.5rem; min-height: 0; text-align: center; }
+  .ik-vale-importe { align-items: center; padding-block: 1.75rem 1.5rem; }
+}
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .ik-vale { --corte: 5.75rem; }
+  .ik-vale-codigo { flex-direction: row; align-items: center; justify-content: space-between; }
+}
 @media (max-width: 575.98px) { .ik-promo-ofertas { min-height: 23rem; padding: 1.5rem; } .ik-promo-animales { inset: 0; } .ik-promo-animales::after { content: ''; position: absolute; inset: 35% 0 0; z-index: 1; background: linear-gradient(0deg, #b51f27 30%, rgba(181, 31, 39, 0)); } .ik-promo-animales img { height: 80%; margin: 2.5rem -0.5rem 0 -5rem; } .ik-promo-texto { max-width: none; } .ik-promo-texto strong { max-width: 12ch; } }
 
 // --- Servicios cerca: plano y foto a sangre ---
@@ -328,7 +363,7 @@ app-header { display: contents; }
 @media (max-width: 767.98px) { .ik-cerca { display: flex; flex-direction: column; } .ik-cerca-foto { height: 15rem; } .ik-cerca-mapa { inset: 15rem 0 auto; height: 12rem; } .ik-cerca-texto { position: relative; inset: auto; padding-block: 12.5rem 2.25rem; } .ik-cerca-texto strong { max-width: none; } }
 
 // --- Marcas en carrusel ---
-.ik-marcas { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ik-marcas { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
 .ik-marcas-cinta { display: flex; width: max-content; animation: ik-cinta 45s linear infinite; }
 .ik-marcas:hover .ik-marcas-cinta { animation-play-state: paused; }
 .ik-marcas-titulo { margin-bottom: 1.5rem; }
@@ -538,7 +573,9 @@ app-footer { display: block; margin-top: 11rem; position: relative; }
 .ik-serv-portada h1 { color: #fff; font-size: clamp(1.75rem, 3.6vw, 2.6rem); line-height: 1.05; max-width: 20ch; margin-bottom: 0.6rem; }
 .ik-serv-portada p { color: #dbe3ff; max-width: 46ch; margin-bottom: 1.1rem; }
 .ik-serv-portada .ik-serv-aviso { min-height: 1.5rem; margin: 0.6rem 0 0; color: var(--ik-lima); font-weight: 600; font-size: 0.85rem; }
-.ik-serv-perro { position: absolute; right: 0; top: 1.5rem; height: 23rem; width: auto; z-index: 1; pointer-events: none; }
+.ik-serv-perro { position: absolute; right: 0; bottom: 0; height: 15rem; width: auto; z-index: 1; pointer-events: none; }
+// En pantallas medianas el plano se aparta del texto y el perro no cabe sin tapar pines
+@media (max-width: 1299.98px) { .ik-serv-plano { left: 46%; } .ik-serv-perro { display: none; } }
 .ik-serv-buscador { display: flex; align-items: center; gap: 0.5rem; background: #fff; border-radius: 3rem; padding: 0.4rem 0.4rem 0.4rem 1.1rem; max-width: 27rem; }
 .ik-serv-buscador i { color: var(--ik-cobalto); }
 .ik-serv-buscador input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ik-tinta); }
