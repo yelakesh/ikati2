@@ -1,10 +1,10 @@
+import { AvisoService } from '../../../../services/aviso.service';
 import {
   Component,
   EventEmitter,
   Input,
   Output,
-  SimpleChanges,
-} from '@angular/core';
+  SimpleChanges, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
@@ -32,6 +32,7 @@ import { CKEditorModule } from '@ckeditor/ckeditor5-angular';
   styleUrl: './animal-input.component.css',
 })
 export class AnimalInputComponent {
+  private aviso = inject(AvisoService);
   constructor(private animalService: AnimalService) {}
 
   @Input() modo!: string;
@@ -77,7 +78,7 @@ export class AnimalInputComponent {
         this.animalesFiltrados = this.animalesSelect;
       },
       error: () => {
-        alert('Error en la carga de animales');
+        this.aviso.mostrar('Error en la carga de animales');
       },
     });
   }

@@ -1,10 +1,12 @@
+import { AvisoService } from '../../services/aviso.service';
+import { ConfirmarService } from '../../services/confirmar.service';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { servicioService } from '../../services/servicio.service';
 import { TipoServicioService } from '../../services/tipo_servicio.service';
-import { Component, Input, SimpleChanges } from '@angular/core';
+import { Component, Input, SimpleChanges, inject } from '@angular/core';
 
 @Component({
   selector: 'app-servicio-form',
@@ -14,6 +16,8 @@ import { Component, Input, SimpleChanges } from '@angular/core';
   styleUrl: './servicio-form.component.css'
 })
 export class ServicioFormComponent {
+  private aviso = inject(AvisoService);
+  private confirmar = inject(ConfirmarService);
 
   constructor(private router: Router, private servicioService: servicioService, private tipoServicioService: TipoServicioService) { }
 
@@ -60,11 +64,11 @@ export class ServicioFormComponent {
   nuevoServicio() {
     this.servicioService.crearServicio(this.servicio).subscribe({
       next: (respuesta) => {
-        alert(respuesta.mensaje)
+        this.aviso.mostrar(respuesta.mensaje)
       },
       error: (err) => {
         console.log(err)
-        alert(err.error.mensaje)
+        this.aviso.mostrar(err.error?.mensaje)
       }
     })
   }
@@ -72,11 +76,11 @@ export class ServicioFormComponent {
   modificarServicio() {
     this.servicioService.modificarPorNombre(this.servicio).subscribe({
       next: (respuesta) => {
-        alert(respuesta.mensaje)
+        this.aviso.mostrar(respuesta.mensaje)
       },
       error: (err) => {
         console.log(err)
-        alert(err.error.mensaje)
+        this.aviso.mostrar(err.error?.mensaje)
       }
     })
   }
@@ -111,14 +115,16 @@ export class ServicioFormComponent {
 
   }
 
-  eliminarPorNombre() {
+  async eliminarPorNombre() {
+    if (!this.servicio.nombre) return this.aviso.mostrar('Escribe el servicio que quieres eliminar');
+    if (!(await this.confirmar.eliminar('este servicio', this.servicio.nombre))) return;
     this.servicioService.eliminarPorNombre(this.servicio).subscribe({
       next: (respuesta) => {
-        alert(respuesta.mensaje);
+        this.aviso.mostrar(respuesta.mensaje);
       },
       error: (err) => {
         console.log(err)
-        alert(err.error.mensaje)
+        this.aviso.mostrar(err.error?.mensaje)
       }
     })
 

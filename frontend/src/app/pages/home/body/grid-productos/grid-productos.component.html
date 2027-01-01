@@ -7,19 +7,48 @@
 
 <div class="container" [class.pt-4]="accion">
 <div class="row g-4">
-  <aside class="col-12 col-md-3 col-xl-2"
-    *ngIf="accion && accion!='ofertas' && accion!='buscar' && (tamanoEscritorio || mostrarFiltros)">
+  <div class="ik-filtros-velo" *ngIf="conFiltros && mostrarFiltros && !tamanoEscritorio" (click)="toggleFiltros()"></div>
+  <!-- En móvil es un cajón: se esconde sin destruirse para no perder lo que se ha marcado -->
+  <aside class="col-12 col-md-3 col-xl-2 ik-filtros-zona" *ngIf="conFiltros" aria-label="Filtros"
+    [class.abierta]="mostrarFiltros" (keydown.escape)="!tamanoEscritorio && mostrarFiltros && toggleFiltros()">
+    <div class="ik-filtros-cabeza">
+      <b>Filtrar</b>
+      <button type="button" class="ik-icono" (click)="toggleFiltros()" aria-label="Cerrar filtros"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
     <app-filtros [productos]="productos" (productosChange)="filtrar($event)"></app-filtros>
+    <div class="ik-filtros-pie">
+      <button type="button" class="ik-btn w-100" (click)="toggleFiltros()">
+        Ver {{ productosFiltrados.length }} {{ productosFiltrados.length === 1 ? 'producto' : 'productos' }}
+      </button>
+    </div>
   </aside>
 
-  <section class="col">
-    <div class="ik-titulo-seccion" *ngIf="accion == null">
-      <h2>Productos recomendados</h2>
-      <a [routerLink]="['/home','ofertas']">Ver ofertas</a>
+  <section class="col ik-columna-productos" [attr.aria-busy]="cargando">
+    <app-escaparate *ngIf="!accion && !error" [productos]="productos" [cargando]="cargando"></app-escaparate>
+
+    <div *ngIf="error" class="ik-estado" role="alert">
+      <h2>No hemos podido cargar los productos</h2>
+      <p>Puede ser un fallo de conexión. Vuelve a intentarlo.</p>
+      <button type="button" class="ik-btn" (click)="cargar()">Reintentar</button>
     </div>
-    <div id="grid-productos" class="ik-rejilla"
-      [class.con-filtros]="accion && accion!='ofertas' && accion!='buscar'">
-      <app-card-producto *ngFor="let producto of productosFiltrados" [producto]="producto"></app-card-producto>
+
+    <div *ngIf="!error && !cargando && accion && !productosFiltrados.length" class="ik-estado">
+      <img src="imagenes/arte/conejo.webp" alt="" width="220" height="220">
+      <h2>{{ productos.length ? 'Ningún producto cumple todos los filtros' : 'Aquí todavía no hay productos' }}</h2>
+      <p>{{ productos.length ? 'Quita alguno y vuelve a mirar.' : 'Echa un vistazo a las ofertas mientras tanto.' }}</p>
+      <button *ngIf="productos.length; else verOfertas" type="button" class="ik-btn" (click)="quitarFiltros()">Quitar filtros</button>
+      <ng-template #verOfertas><a class="ik-btn" routerLink="/home/ofertas">Ver ofertas</a></ng-template>
+    </div>
+
+    <div id="grid-productos" #rejilla *ngIf="!error && accion" class="ik-rejilla" [class.con-filtros]="conFiltros">
+      <ng-container *ngIf="cargando; else lista">
+        <div *ngFor="let hueco of huecos" class="ik-producto ik-hueco" aria-hidden="true">
+          <span class="ik-foto"></span><span></span><span></span><span></span>
+        </div>
+      </ng-container>
+      <ng-template #lista>
+        <app-card-producto *ngFor="let producto of productosFiltrados; trackBy: porId" [producto]="producto"></app-card-producto>
+      </ng-template>
     </div>
   </section>
 </div>

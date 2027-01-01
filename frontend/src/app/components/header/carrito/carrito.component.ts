@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnInit, SimpleChanges } from '@angular/core';
+import { Component, DestroyRef, ElementRef, Input, Output, EventEmitter, OnInit, ViewChild, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ProductoService } from '../../../services/producto.service';
 import { UsuarioService } from '../../../services/usuario.service';
@@ -8,6 +8,9 @@ import { RouterLink } from '@angular/router';
 import { CardProductocestaComponent } from './card-productocesta/card-productocesta.component';
 import { trigger, transition, style, animate } from '@angular/animations';
 import { CuponService } from '../../../services/cupon.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { celebrar } from '../../../utils/movimiento';
+import { A11yModule } from '@angular/cdk/a11y';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
@@ -17,22 +20,23 @@ import { MatSnackBar } from '@angular/material/snack-bar';
     FormsModule,
     RouterLink,
     CardProductocestaComponent,
+    A11yModule,
   ],
   templateUrl: './carrito.component.html',
   styleUrls: ['./carrito.component.css'],
   animations: [
     trigger('slideInOut', [
       transition(':enter', [
-        style({ transform: 'translateX(100%)', opacity: 0 }),
+        style({ transform: 'translateX(100%)' }),
         animate(
-          '300ms ease-out',
-          style({ transform: 'translateX(0)', opacity: 1 })
+          '380ms cubic-bezier(0.32, 0.72, 0, 1)',
+          style({ transform: 'translateX(0)' })
         ),
       ]),
       transition(':leave', [
         animate(
-          '300ms ease-in',
-          style({ transform: 'translateX(100%)', opacity: 0 })
+          '240ms cubic-bezier(0.32, 0.72, 0, 1)',
+          style({ transform: 'translateX(100%)' })
         ),
       ]),
     ]),
@@ -74,9 +78,17 @@ export class CarritoComponent implements OnInit {
   cuponAplicado: boolean = false;
   id_cupon: number | null = null;
   exitoCompra = false
+  enviando = false
+  private destruir = inject(DestroyRef);
+
+  // Al aparecer el aviso de pedido hecho, se celebra desde él
+  @ViewChild('hecho') set hecho(el: ElementRef<HTMLElement> | undefined) {
+    if (el) celebrar(el.nativeElement);
+  }
 
   toogleCarrito() {
     this.importeFinal = 0;
+    this.exitoCompra = false;
     this.cerrado.emit();
   }
 
@@ -90,7 +102,7 @@ export class CarritoComponent implements OnInit {
         this.cargarDatosUsuario();
 
         
-        this.CarroService.carritoActualizado$.subscribe(() => {
+        this.CarroService.carritoActualizado$.pipe(takeUntilDestroyed(this.destruir)).subscribe(() => {
           this.cargarDatosUsuario();
           
         });
@@ -176,6 +188,17 @@ export class CarritoComponent implements OnInit {
     return 0;
   }
 
+  // Avance hasta el mínimo de VACACIONES10
+  get avanceCupon(): number {
+    return Math.min(1, this.importeFinal / this.MINIMO_CUPON_FIJO);
+  }
+
+  usarCuponFijo() {
+    this.codigoCupon = 'VACACIONES10';
+    this.tengoCupon = true;
+    this.aplicarCupon();
+  }
+
   get totalConCupon(): number {
     return Math.max(0, this.importeFinal - this.descuentoCupon);
   }
@@ -225,6 +248,8 @@ export class CarritoComponent implements OnInit {
   }
 
   completarCompra() {
+    if (this.enviando) return;
+    this.enviando = true;
     var arrayVariantes: any[] = []
     this.productosTablaCarro.forEach((producto: { variantes: any[]; }) => {
       producto.variantes.forEach((variante: any) => {
@@ -240,7 +265,12 @@ export class CarritoComponent implements OnInit {
     };
 
     this.CarroService.completarCompra(objCompra).subscribe({
+      error: () => {
+        this.enviando = false;
+        this.snackBar.open('No se ha podido completar el pedido. Inténtalo de nuevo.', 'Cerrar', { duration: 5000 });
+      },
       next: (respuesta) => {
+        this.enviando = false;
         if (respuesta.ok) {
 
 

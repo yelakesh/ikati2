@@ -5,25 +5,31 @@ import { SelectorAnimalComponent } from "../../../components/selector-animal/sel
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MarcaService } from '../../../services/marca.service';
 import { environment } from '../../../../environments/environment';
+import { AparecerDirective } from '../../../shared/aparecer.directive';
+import { PlanoComponent } from '../../../components/plano/plano.component';
+import { sinMovimiento } from '../../../utils/movimiento';
+import { AvisoService } from '../../../services/aviso.service';
 import { urlImagen } from '../../../utils/imagen-url';
 
 @Component({
   selector: 'app-body',
-  imports: [GridProductosComponent, SelectorAnimalComponent, RouterLink, NgIf, NgFor],
+  imports: [GridProductosComponent, SelectorAnimalComponent, RouterLink, NgIf, NgFor, AparecerDirective, PlanoComponent],
   templateUrl: './body.component.html',
   styleUrl: './body.component.css'
 })
 export class BodyComponent {
+  private aviso = inject(AvisoService);
   private route = inject(ActivatedRoute);
   private marcaService = inject(MarcaService);
   imagenesBase = environment.imagenesBase;
   urlImagen = urlImagen;
   @ViewChild('video') video?: ElementRef<HTMLVideoElement>;
+  copiado = false;
 
   // La portada grande solo se muestra en /home; el resto de rutas van directas al catálogo
   esPortada = true;
   marcas: { nombre: string; imagen: string }[] = [];
-  sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sinMovimiento = sinMovimiento();
   enPausa = this.sinMovimiento;
 
   ngOnInit(): void {
@@ -36,6 +42,16 @@ export class BodyComponent {
     });
   }
 
+  copiarCupon(codigo: string) {
+    navigator.clipboard.writeText(codigo).then(
+      () => {
+        this.copiado = true;
+        setTimeout(() => (this.copiado = false), 2500);
+      },
+      () => this.aviso.mostrar(`No se ha podido copiar. El código es ${codigo}.`)
+    );
+  }
+
   alternarVideo() {
     const v = this.video?.nativeElement;
     if (!v) return;
@@ -43,6 +59,6 @@ export class BodyComponent {
   }
 
   irAlCatalogo() {
-    document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('catalogo')?.scrollIntoView({ behavior: this.sinMovimiento ? 'auto' : 'smooth' });
   }
 }

@@ -1,3 +1,4 @@
+import { ConfirmarService } from '../../services/confirmar.service';
 import { AvisoService } from '../../services/aviso.service';
 import { CommonModule } from '@angular/common';
 import { Component, Input, SimpleChanges, inject } from '@angular/core';
@@ -19,6 +20,7 @@ import { MatInputModule } from '@angular/material/input';
   styleUrl: './usuario-form.component.css',
 })
 export class UsuarioFormComponent {
+  private confirmar = inject(ConfirmarService);
   private aviso = inject(AvisoService);
   constructor(private router: Router, private usuarioService: UsuarioService, private emailService:EmailService) {}
   usuario = {
@@ -87,13 +89,15 @@ export class UsuarioFormComponent {
         },
         error: (err) => {
           console.log(err);
-          this.aviso.mostrar(err.error.mensaje);
+          this.aviso.mostrar(err.error?.mensaje);
         },
       });
     }
   }
 
-  eliminar() {
+  async eliminar() {
+    if (!this.usuario.usuario) return this.aviso.mostrar('Escribe el usuario que quieres eliminar');
+    if (!(await this.confirmar.eliminar('este usuario', this.usuario.usuario))) return;
     this.usuarioService.eliminarPorUsuario(this.usuario).subscribe({
       next: (respuesta) => {
         this.aviso.mostrar(respuesta.mensaje);
@@ -101,7 +105,7 @@ export class UsuarioFormComponent {
       },
       error: (err) => {
         console.log(err);
-        this.aviso.mostrar(err.error.mensaje);
+        this.aviso.mostrar(err.error?.mensaje);
       },
     });
   }
@@ -113,7 +117,7 @@ export class UsuarioFormComponent {
         },
         error: (err) => {
           console.log(err);
-          this.aviso.mostrar(err.error.mensaje);
+          this.aviso.mostrar(err.error?.mensaje);
         },
       });
     }

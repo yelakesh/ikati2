@@ -1,11 +1,13 @@
 <!-- PORTADA -->
 <section class="ik-hero" *ngIf="esPortada" aria-labelledby="ik-titular">
-  <video #video poster="imagenes/fotos/portada.webp" [autoplay]="!sinMovimiento" [muted]="true" loop playsinline
-    preload="metadata" aria-hidden="true" (play)="enPausa = false" (pause)="enPausa = true">
-    <source src="video/portada.mp4" type="video/mp4">
-  </video>
+  <div class="ik-hero-marco">
+    <video #video poster="imagenes/fotos/portada.webp" [autoplay]="!sinMovimiento" [muted]="true" loop playsinline
+      preload="metadata" aria-hidden="true" (play)="enPausa = false" (pause)="enPausa = true">
+      <source src="video/portada.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="container">
-    <h1 id="ik-titular">Todo para quien te espera en casa</h1>
+    <h1 id="ik-titular"><span class="ik-linea"><span>Todo para quien</span></span> <span class="ik-linea"><span>te espera en casa</span></span></h1>
     <p>Comida, juguetes y cuidados para perros, gatos, pájaros, conejos y roedores.</p>
     <div class="ik-hero-acciones">
       <button type="button" class="ik-btn-lima" (click)="irAlCatalogo()">Ver productos</button>
@@ -27,31 +29,43 @@
 </div>
 
 <ng-container *ngIf="esPortada">
-  <div class="container ik-seccion ik-franja">
-    <a class="ik-bloque ik-bloque-foto" [routerLink]="['/home','ofertas']">
-      <img src="imagenes/fotos/ofertas.webp" alt="" loading="lazy" style="object-position: 50% 30%">
-      <h3>Ofertas de la tienda</h3>
-      <p>Productos con descuento para perros, gatos y pequeños animales.</p>
-      <span class="ik-btn-lima">Ver ofertas</span>
+  <div class="container ik-seccion ik-promos">
+    <a class="ik-promo-ofertas" [routerLink]="['/home','ofertas']">
+      <span class="ik-promo-animales" aria-hidden="true">
+        <img src="imagenes/banner/perro-coral.webp" alt="" loading="lazy">
+        <img src="imagenes/banner/gato-coral.webp" alt="" loading="lazy">
+      </span>
+      <span class="ik-promo-texto">
+        <strong>Ofertas para toda la manada</strong>
+        <span class="ik-btn-lima">Ver ofertas <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+      </span>
     </a>
-    <div class="ik-bloque ik-cupon">
-      <h3>10 € menos en compras de más de 50 €</h3>
-      <p>Escribe el código en la cesta antes de pagar.</p>
-      <span class="ik-codigo">VACACIONES10</span>
-    </div>
+
+    <section class="ik-vale" ikAparecer aria-labelledby="ik-vale-titulo">
+      <div class="ik-vale-importe">
+        <h2 id="ik-vale-titulo"><b>−10 €</b> en compras desde 50 €</h2>
+        <p>Escribe el código en la cesta antes de completar el pedido.</p>
+      </div>
+      <button type="button" class="ik-vale-codigo" (click)="copiarCupon('VACACIONES10')">
+        <span>VACACIONES10</span>
+        <small aria-live="polite"><i class="bi" [class.bi-copy]="!copiado" [class.bi-check-lg]="copiado" aria-hidden="true"></i>
+          {{ copiado ? 'Código copiado' : 'Copiar código' }}</small>
+      </button>
+    </section>
   </div>
 
-  <div class="container ik-seccion">
-    <a class="ik-bloque ik-bloque-foto" routerLink="/servicios">
-      <img src="imagenes/fotos/servicios.webp" alt="" loading="lazy" style="object-position: 50% 28%">
-      <h3>Veterinarios y peluquerías en Madrid</h3>
-      <p>Encuentra en el mapa los servicios asociados más cerca de ti.</p>
-      <span class="ik-btn-lima">Ver el mapa</span>
-    </a>
-  </div>
+  <a class="ik-cerca" routerLink="/servicios">
+    <span class="ik-cerca-mapa"><app-plano /></span>
+    <span class="ik-cerca-foto"><img src="imagenes/fotos/servicios.webp" alt="" loading="lazy"></span>
+    <span class="container ik-cerca-texto">
+      <strong>Veterinarios y peluquerías en Madrid</strong>
+      <span>Encuentra en el mapa los servicios que tienes más cerca.</span>
+      <span class="ik-btn-lima">Ver el mapa <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </span>
+  </a>
 
-  <section class="container ik-seccion" *ngIf="marcas.length" aria-labelledby="ik-marcas-titulo">
-    <div class="ik-titulo-seccion"><h2 id="ik-marcas-titulo">Marcas</h2></div>
+  <section class="ik-seccion" *ngIf="marcas.length" aria-labelledby="ik-marcas-titulo">
+    <h2 id="ik-marcas-titulo" class="container ik-marcas-titulo">Marcas de la tienda</h2>
     <div class="ik-marcas">
       <div class="ik-marcas-cinta">
         <img *ngFor="let marca of marcas" [src]="urlImagen(imagenesBase, 'imagenesMarcas', marca.imagen)"
@@ -61,13 +75,4 @@
       </div>
     </div>
   </section>
-
-  <div class="container ik-seccion">
-    <div class="ik-ventajas">
-      <div><i class="bi bi-bag-check" aria-hidden="true"></i><div><b>Pedidos de prueba</b><span>Compra sin que se cobre nada</span></div></div>
-      <div><i class="bi bi-bell" aria-hidden="true"></i><div><b>Aviso de stock</b><span>Te escribimos cuando vuelva</span></div></div>
-      <div><i class="bi bi-ticket-perforated" aria-hidden="true"></i><div><b>Cupones</b><span>VERANO25 y VACACIONES10</span></div></div>
-      <div><i class="bi bi-geo-alt" aria-hidden="true"></i><div><b>Mapa de servicios</b><span>Veterinarios y peluquerías</span></div></div>
-    </div>
-  </div>
 </ng-container>

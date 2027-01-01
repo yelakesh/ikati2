@@ -27,11 +27,11 @@ Tienda de mascotas con foco en la experiencia: encontrar el producto adecuado pa
 - Se permite sustituir Bootstrap por estilos propios.
 
 ## Brand Commitments
-Se mantienen el nombre **Ikati** y el logo actual (`frontend/public/imagenes/logo/ikatilogo3.png`). La paleta, la tipografía y el estilo visual actuales (azul petróleo, mostaza, huellas) no son vinculantes.
+Se mantienen el nombre **Ikati** y el logo actual (`frontend/public/imagenes/logo/ikati-completo.png`). La paleta, la tipografía y el estilo visual están en `DESIGN.md`.
 
 ## Evidence on Hand
 - 22 productos de ejemplo con imágenes reales en `backend/imagenesProductos/`, marcas con logo en `backend/imagenesMarcas/`, animales (Perros, Gatos, Pájaros, Conejos y Roedores), tipos de producto, servicios con coordenadas en Madrid.
-- Banners PNG en `frontend/public/imagenes/` (ofertas, cupón de vacaciones, selector de animal, cabecera).
+- Ilustraciones propias de los cuatro animales en `frontend/public/imagenes/banner/` y `arte/`, y fotos y vídeo con licencia (`CREDITOS.txt`) y fotos propias en `fotos/`..
 - No hay testimonios, cifras de venta ni datos de clientes reales: no inventarlos.
 
 ## Product Principles

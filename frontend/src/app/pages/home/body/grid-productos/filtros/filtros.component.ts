@@ -459,6 +459,24 @@ export class FiltrosComponent {
     
   }
 
+  get hayFiltros(): boolean {
+    return (
+      this.valoracion > 0 ||
+      this.marcas.some((m: any) => m.check) ||
+      // En la página de un tipo, ese tipo va marcado siempre y no cuenta como filtro
+      (!this.tipo && this.tipos.some((t: any) => t.check)) ||
+      !!this.filtrosTotales?.some((g: any) => g.filtros.some((f: any) => f.check))
+    );
+  }
+
+  limpiar() {
+    this.valoracion = 0;
+    this.marcas.forEach((m: any) => (m.check = false));
+    if (!this.tipo) this.tipos.forEach((t: any) => (t.check = false));
+    this.filtrosTotales?.forEach((g: any) => g.filtros.forEach((f: any) => (f.check = false)));
+    this.filtrar('');
+  }
+
   mostrarTodos() {
     this.marcas.forEach(
       (marca: { visible: boolean; productos: string | any[] }) => {

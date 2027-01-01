@@ -1,11 +1,11 @@
+import { AvisoService } from '../../../../services/aviso.service';
 import { urlImagen } from '../../../../utils/imagen-url';
 import {
   Component,
   EventEmitter,
   Input,
   Output,
-  SimpleChanges,
-} from '@angular/core';
+  SimpleChanges, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
@@ -32,6 +32,7 @@ import { environment } from '../../../../../environments/environment';
   styleUrl: './marca-input.component.css',
 })
 export class MarcaInputComponent {
+  private aviso = inject(AvisoService);
     imagenesBase = environment.imagenesBase;
     urlImagen = urlImagen;
 
@@ -87,7 +88,7 @@ export class MarcaInputComponent {
         this.marcasFiltrados = this.marcasSelect;
       },
       error: () => {
-        alert('Error en la carga de marcas');
+        this.aviso.mostrar('Error en la carga de marcas');
       },
     });
   }

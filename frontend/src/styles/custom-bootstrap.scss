@@ -135,8 +135,7 @@ $enable-shadows: false;
   --ik-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ik-cabecera: 7rem; // alto de la cabecera fija ya plegada
 }
-html { scroll-behavior: smooth; }
-body { -webkit-font-smoothing: antialiased; }
+body { -webkit-font-smoothing: antialiased; overflow-x: clip; }
 ::selection { background: $lima; color: $tinta; }
 :focus-visible { outline: 2px solid $cobalto; outline-offset: 2px; }
 a { text-underline-offset: 4px; }
@@ -148,6 +147,7 @@ h4, .h4 { font-size: 1.1rem; }
 h5, .h5 { font-size: 1rem; }
 h6, .h6 { font-size: 0.875rem; }
 p { text-wrap: pretty; max-width: 72ch; }
+@media (max-width: 767.98px) { .container { --bs-gutter-x: 2.25rem; } }
 .bg-body-secondary { background-color: var(--ik-niebla) !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
@@ -217,3 +217,4 @@ mat-slider { --mdc-slider-active-track-color: #{$cobalto}; --mdc-slider-handle-c
 
 @import 'tienda';
 @import 'paneles';
+@import 'movimiento';

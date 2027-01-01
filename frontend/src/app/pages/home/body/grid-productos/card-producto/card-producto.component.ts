@@ -1,7 +1,8 @@
 import { urlImagen } from '../../../../../utils/imagen-url';
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { FotoPuenteService } from '../../../../../services/foto-puente.service';
 import { environment } from '../../../../../../environments/environment';
 
 @Component({
@@ -14,6 +15,8 @@ export class CardProductoComponent {
   imagenesBase = environment.imagenesBase;
   urlImagen = urlImagen;
   @Input() producto: any;
+  /** «grande» y «fila» se usan en los recomendados de la portada. */
+  @Input() forma: 'tarjeta' | 'grande' | 'fila' = 'tarjeta';
   precioMin = 0;
   precioMax = 0;
   descuento = 0;
@@ -25,6 +28,14 @@ export class CardProductoComponent {
     this.precioMax = Math.max(...precios);
     this.descuento = Math.floor(parseFloat(this.producto.producto.descuento) || 0);
     this.valoracion = parseFloat(this.producto.producto.valoracion) || 0;
+  }
+
+  private puente = inject(FotoPuenteService);
+
+  // La foto de la tarjeta se convierte en la de la ficha al cambiar de página
+  llevarFoto(foto: HTMLImageElement) {
+    foto.style.setProperty('view-transition-name', 'ik-foto-producto');
+    this.puente.dejar(this.producto.producto.id_producto, foto.src);
   }
 
   // Misma fórmula que la ficha y la cesta

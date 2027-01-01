@@ -1,7 +1,9 @@
+import { AvisoService } from '../../services/aviso.service';
+import { ConfirmarService } from '../../services/confirmar.service';
 import { redimensionarImagen } from '../../utils/redimensionar-imagen';
 import { urlImagen } from '../../utils/imagen-url';
 import { CommonModule } from '@angular/common';
-import { Component, Input, SimpleChanges } from '@angular/core';
+import { Component, Input, SimpleChanges, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { ProductoService } from '../../services/producto.service';
@@ -40,6 +42,8 @@ import { environment } from '../../../environments/environment';
   styleUrl: './producto-form.component.css',
 })
 export class ProductoFormComponent {
+  private aviso = inject(AvisoService);
+  private confirmar = inject(ConfirmarService);
   constructor(
     private productoService: ProductoService,
     private tipoProductoService: TipoProductoService,
@@ -232,7 +236,7 @@ export class ProductoFormComponent {
           }
         },
         error: () => {
-          alert('Producto no encontrado');
+          this.aviso.mostrar('Producto no encontrado');
         },
       });
     }
@@ -295,12 +299,12 @@ export class ProductoFormComponent {
 
       this.productoService.registrarProductoCompleto(formData).subscribe({
         next: (respuesta) => {
-          alert(respuesta.mensaje);
+          this.aviso.mostrar(respuesta.mensaje);
           this.cargarNombres();
         },
         error: (err) => {
           console.log(err);
-          alert(err.error.mensaje);
+          this.aviso.mostrar(err.error?.mensaje);
         },
       });
     }
@@ -310,8 +314,10 @@ export class ProductoFormComponent {
     const inputs = document.getElementsByTagName('input');
     for (let i = 0; i < inputs.length; i++) {
       if (inputs[i].required && inputs[i].value == '') {
-        alert('Debe rellenar todos los campos obligatorios');
+        this.aviso.mostrar('Debe rellenar todos los campos obligatorios');
         inputs[i].focus();
+        inputs[i].classList.add('ik-falta');
+        inputs[i].addEventListener('input', () => inputs[i].classList.remove('ik-falta'), { once: true });
         return false;
       }
     }
@@ -402,12 +408,12 @@ export class ProductoFormComponent {
 
       this.productoService.modificarProducto(formData).subscribe({
         next: (respuesta) => {
-          alert(respuesta.mensaje);
+          this.aviso.mostrar(respuesta.mensaje);
           this.enviarEmailStock()
         },
         error: (err) => {
           console.log(err);
-          alert(err.error.mensaje);
+          this.aviso.mostrar(err.error?.mensaje);
         },
       });
 
@@ -434,16 +440,18 @@ export class ProductoFormComponent {
 
   }
 
-  eliminar() {
+  async eliminar() {
+    if (!this.producto.id_producto) return this.aviso.mostrar('Elige el producto que quieres eliminar');
+    if (!(await this.confirmar.eliminar('este producto', this.producto.nombre))) return;
     this.productoService.eliminarProducto(this.producto).subscribe({
       next: (respuesta) => {
-        alert(respuesta.mensaje);
+        this.aviso.mostrar(respuesta.mensaje);
         this.vaciarInputs();
         this.cargarNombres();
       },
       error: (err) => {
         console.log(err);
-        alert(err.error.mensaje);
+        this.aviso.mostrar(err.error?.mensaje);
       },
     });
   }
@@ -464,7 +472,7 @@ export class ProductoFormComponent {
         }
       },
       error: () => {
-        alert('Error al cargar nombres');
+        this.aviso.mostrar('Error al cargar nombres');
       },
     });
     this.productosFiltrados = this.productosSelect;
@@ -516,7 +524,7 @@ export class ProductoFormComponent {
         this.tipos_productoFiltrados = this.tipos_productoSelect;
       },
       error: () => {
-        alert('Error en la carga de los tipos');
+        this.aviso.mostrar('Error en la carga de los tipos');
       },
     });
   }
@@ -555,7 +563,7 @@ export class ProductoFormComponent {
         this.tipos_variantesFiltrados = this.tipos_variantesSelect;
       },
       error: () => {
-        alert('Error en la carga de los tipos de variante');
+        this.aviso.mostrar('Error en la carga de los tipos de variante');
       },
     });
   }
@@ -595,7 +603,7 @@ export class ProductoFormComponent {
         this.filtrosFiltrados = this.filtrosSelect;
       },
       error: () => {
-        alert('Error en la carga de los tipos de variante');
+        this.aviso.mostrar('Error en la carga de los tipos de variante');
       },
     });
   }

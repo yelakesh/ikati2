@@ -2,11 +2,12 @@ import { urlImagen } from '../../../utils/imagen-url';
 import { Component, Input, SimpleChanges } from '@angular/core';
 import { UsuarioService } from '../../../services/usuario.service';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-pedidos-anteriores-card',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './pedidos-anteriores-card.component.html',
   styleUrl: './pedidos-anteriores-card.component.css',
 })
@@ -35,8 +36,10 @@ export class PedidosAnterioresCardComponent {
       .subscribe({
         next: (res: any) => {
           if (res.ok) {
-            this.compras = res.resultado;
-            
+            // Los más recientes primero
+            this.compras = [...res.resultado].sort(
+              (a, b) => +new Date(b.compra.fecha) - +new Date(a.compra.fecha) || b.compra.id - a.compra.id
+            );
           }
         },
         error: (err) => {},

@@ -12,7 +12,7 @@ Ikati empezó como proyecto de fin de grado del ciclo superior de Desarrollo de 
 
 Después he seguido mejorándolo con [Claude Code](https://claude.com/claude-code) y sus *skills*, como forma de aprender a programar con herramientas de IA. En esta segunda etapa:
 
-- Rediseño visual de la tienda, con logo nuevo y adaptación a móvil.
+- Rediseño visual de toda la aplicación, con logo nuevo, animaciones y adaptación a móvil.
 - Migración de la base de datos a PostgreSQL en Supabase y de las imágenes a Supabase Storage.
 - Contraseñas cifradas con bcrypt y sesiones con JWT.
 - Modo invitado para probar la tienda sin crear una cuenta.
@@ -21,17 +21,20 @@ Después he seguido mejorándolo con [Claude Code](https://claude.com/claude-cod
 ## Qué se puede hacer
 
 **Como cliente**
+- Elegir animal en un retrato interactivo de pelo que se peina con el ratón o el dedo.
 - Ver el catálogo por animal y tipo de producto, filtrarlo y buscar.
 - Consultar ofertas y aplicar cupones en la cesta (`VACACIONES10`, 10 € menos desde 50 €; `VERANO25`, 25 % menos). El código no distingue mayúsculas y el servidor recalcula el importe al cerrar el pedido.
-- Elegir variantes, usar la cesta y completar pedidos de prueba.
+- Elegir variantes, usar la cesta (avisa de cuánto falta para el cupón de 10 €) y completar pedidos de prueba.
 - Consultar el historial de pedidos y editar el perfil (con cuenta propia).
 - Pedir un aviso cuando vuelva a haber stock.
 - Buscar servicios en el mapa y ordenarlos por cercanía a un código postal.
 
 **Como administrador**
-- Gestionar productos, marcas, animales, tipos, servicios, cupones y usuarios.
+- Gestionar productos, marcas, animales, tipos, servicios, cupones y usuarios, con confirmación antes de eliminar.
 
 La cuenta de invitado es compartida: no permite cambiar sus datos, y el stock que gasta se repone solo a las 2 horas.
+
+![Retrato de pelo interactivo para elegir animal](docs/pelaje.jpg)
 
 | Catálogo | Servicios |
 | --- | --- |
@@ -41,7 +44,7 @@ La cuenta de invitado es compartida: no permite cambiar sus datos, y el stock qu
 
 | Parte | Con qué está hecha |
 | --- | --- |
-| Frontend | Angular 19 (componentes standalone), TypeScript, Bootstrap 5, SCSS, Leaflet |
+| Frontend | Angular 19 (componentes standalone), TypeScript, Bootstrap 5, SCSS, GSAP, Canvas 2D, Leaflet |
 | Backend | Node.js, Express 5, API REST, JWT, bcrypt, Multer |
 | Datos | PostgreSQL y Storage (Supabase) |
 | Despliegue | Hostinger, conectado a GitHub |

@@ -5,8 +5,9 @@
   </div>
 
   <div class="ik-pedidos-vacio" *ngIf="!compras?.length">
-    <i class="bi bi-bag-heart" aria-hidden="true"></i>
+    <img src="imagenes/arte/pajaro.webp" alt="" width="200" height="200">
     <p>Todavía no has hecho ningún pedido.</p>
+    <a class="ik-btn" routerLink="/home">Ir a la tienda</a>
   </div>
 
   <ol class="ik-pedidos-lista" *ngIf="compras?.length">

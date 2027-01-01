@@ -20,6 +20,10 @@ const ARTE: Record<number, { arte: string; singular: string }> = {
 };
 
 
+type AnimalMenu = { id: number; nombre: string; tipos: { id: number; tipo: string }[] };
+// Cada página monta su propia cabecera: se guarda el último menú para que no se vacíe al navegar
+let menuGuardado: AnimalMenu[] = [];
+
 @Component({
   selector: 'app-header',
   standalone: true,
@@ -55,11 +59,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   ) { }
 
   showBanner = true;
-  animales: {
-    id: number;
-    nombre: string;
-    tipos: { id: number; tipo: string }[];
-  }[] = [];
+  animales: AnimalMenu[] = menuGuardado;
   textoBusqueda = ''
   textoBusquedaFormateado = ''
 
@@ -162,7 +162,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
               nombre: a.nombre,
               tipos: await this.cargarTipos({ idAnimal: a.id, tipo: a.nombre }),
             }))
-          ).then((animales) => (this.animales = animales.sort((x, y) => x.id - y.id)));
+          ).then((animales) => (this.animales = menuGuardado = animales.sort((x, y) => x.id - y.id)));
         }
       },
       error: () => {

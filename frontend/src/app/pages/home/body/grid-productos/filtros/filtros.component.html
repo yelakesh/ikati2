@@ -1,5 +1,8 @@
 <div class="card ik-filtros mb-4">
-  <div class="card-header">Personaliza tu búsqueda</div>
+  <div class="card-header ik-filtros-titulo">
+    <span>Filtros</span>
+    <button type="button" class="ik-filtros-limpiar" *ngIf="hayFiltros" (click)="limpiar()">Quitar</button>
+  </div>
   <div class="card-body">
     <div>
       <h5 class="mb-3">Marcas</h5>

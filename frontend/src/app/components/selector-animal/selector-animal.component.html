@@ -1,18 +1,24 @@
-<nav class="ik-animales" aria-label="Elige tu animal">
-  <a class="ik-animal" [routerLink]="['/home','animal',1]">
-    <span class="ik-animal-foto"><img src="imagenes/animales/perro.webp" alt="" loading="lazy" style="object-position: 50% 14%"></span>
-    Perros
-  </a>
-  <a class="ik-animal" [routerLink]="['/home','animal',2]">
-    <span class="ik-animal-foto"><img src="imagenes/animales/gato.webp" alt="" loading="lazy" style="object-position: 50% 25%"></span>
-    Gatos
-  </a>
-  <a class="ik-animal" [routerLink]="['/home','animal',4]">
-    <span class="ik-animal-foto"><img src="imagenes/animales/conejo.webp" alt="" loading="lazy" style="object-position: 50% 62%"></span>
-    Conejos y roedores
-  </a>
-  <a class="ik-animal" [routerLink]="['/home','animal',3]">
-    <span class="ik-animal-foto"><img src="imagenes/animales/loro.webp" alt="" loading="lazy" style="object-position: 75% 45%"></span>
-    Pájaros
-  </a>
-</nav>
+<section class="ik-quien" aria-labelledby="ik-quien-titulo">
+  <div class="ik-quien-rejilla">
+    <div class="ik-quien-texto">
+      <h2 id="ik-quien-titulo">¿Quién te espera en casa?</h2>
+      <ul>
+        @for (animal of animales; track animal.id) {
+          <li>
+            <a [routerLink]="['/home', 'animal', animal.id]" [class.elegido]="animal === elegido"
+              (pointerenter)="$event.pointerType === 'mouse' && elegir(animal)" (focus)="elegir(animal, 0)">
+              <span>{{ animal.nombre }}</span>
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+    <div class="ik-quien-retrato">
+      <app-pelaje [animal]="elegido.arte" />
+      <button type="button" class="ik-quien-otro" (click)="siguiente()" aria-label="Ver otro animal">
+        <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</section>

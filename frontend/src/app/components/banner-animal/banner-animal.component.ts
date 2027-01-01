@@ -6,8 +6,8 @@ import { marcasDe } from './marcas';
 
 // escala: alto de la ilustración respecto a la franja; ojos: altura de los ojos dentro de la imagen
 const ANIMALES: Record<string, { nombre: string; para: string; arte: string; escala: number; ojos: number }> = {
-  '1': { nombre: 'Perros', para: 'perros', arte: 'perro', escala: 2.1, ojos: 0.23 },
-  '2': { nombre: 'Gatos', para: 'gatos', arte: 'gato', escala: 2.1, ojos: 0.39 },
+  '1': { nombre: 'Perros', para: 'perros', arte: 'perro', escala: 1.75, ojos: 0.32 },
+  '2': { nombre: 'Gatos', para: 'gatos', arte: 'gato', escala: 1.95, ojos: 0.31 },
   '3': { nombre: 'Pájaros', para: 'pájaros', arte: 'pajaro', escala: 1.55, ojos: 0.27 },
   '4': { nombre: 'Conejos y roedores', para: 'conejos y roedores', arte: 'conejo', escala: 1.9, ojos: 0.38 },
 };

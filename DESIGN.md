@@ -23,12 +23,12 @@ El protagonismo es de las fotos y el vídeo de mascotas. La interfaz es blanca, 
 ## Color
 - **Cobalto**: botones principales, enlaces, selección y el bloque de cupón.
 - **Lima**: solo sobre fotos, vídeo o el código de cupón. No se usa sobre blanco.
-- **Coral**: descuentos y avisos.
+- **Coral**: descuentos y avisos. Con texto blanco encima se usa un rojo más oscuro (`#d3281d` en sellos, `#c8231a` en borrados) para llegar a un contraste de 4,5.
 - **Tinta**: texto y pie. **Niebla** y **línea**: fondos suaves y bordes.
 
 ## Tipografía y tamaños
 Bricolage Grotesque para titulares; Plus Jakarta Sans para el resto. Sin mayúsculas en menús ni botones.
-Titular de portada 32-48px, sección 22-28px, menú 14px, tarjeta 14px (precio 17px).
+Titular de portada y de página grande y apretado (interlineado 1, espaciado hasta -0.035em), sección 22-28px, menú 14px, tarjeta 14px (precio 17px).
 
 ## Componentes (`frontend/src/styles/`)
 - `custom-bootstrap.scss`: tokens y base. `_tienda.scss`: tienda. `_paneles.scss`: cuenta y admin.
@@ -44,7 +44,7 @@ Titular de portada 32-48px, sección 22-28px, menú 14px, tarjeta 14px (precio 1
 - Portada: vídeo en bucle sin sonido, con imagen de respaldo y botón de pausa.
 
 ## Franja de animal (`components/banner-animal`)
-Franja de borde a borde bajo la cabecera en las páginas de cada animal: fondo cobalto oscuro con `imagenes/banner/fondo.svg`, el animal en ilustración de cuatro azules (`imagenes/banner/*.webp`, sacada de las fotos de `animales/`), título, marcas disponibles y cupón. Debajo, pestañas por tipo de producto.
+Franja de borde a borde bajo la cabecera en las páginas de cada animal: fondo cobalto oscuro con `imagenes/banner/fondo.svg`, el animal en ilustración de cuatro azules (`imagenes/banner/*.webp`; perro y gato salen de `fotos/originales/perro4.jpg` y `gato1.jpg`, conejo y pájaro de las fotos de `animales/`), título y marcas disponibles. Debajo, pestañas por tipo de producto.
 
 `components/banner-listado` usa la misma franja en Ofertas (coral, `banner/*-coral.webp`) y en la búsqueda (cobalto, con buscador), con pestañas para filtrar por animal.
 
@@ -63,12 +63,26 @@ unos 56px de alto.
 - Cesta vacía con acceso a ofertas; resumen con subtotal, cupón (con opción de quitarlo) y total.
 - Foco visible al navegar con teclado (contorno cobalto; lima sobre fondos oscuros).
 
-## Movimiento
-Entrada del titular, carrusel de marcas, cambio de foto y apertura de cajones. Todo se desactiva con
-`prefers-reduced-motion`.
+- Carga con esqueletos, error con botón de reintento y «sin resultados» con salida.
+- Antes de eliminar algo, `services/confirmar.service.ts` abre un diálogo propio con el foco en «Cancelar».
 
-## Pendiente (fase 2)
-Rediseñar cuenta y administración: hoy heredan color y tipografía, pero conservan su maquetación.
+## Recomendados (`components/escaparate`)
+Páginas completas de cinco productos, uno destacado y cuatro en fila, sin ninguno cortado. Botones redondos en cobalto junto al título; en móvil también se desliza con el dedo. Las tres formas de la tarjeta (`tarjeta`, `grande`, `fila`) salen de `card-producto`.
+
+## Pelaje (`components/pelaje`)
+Canvas 2D que dibuja al animal con miles de pelos cortos a partir de `imagenes/banner/*.webp`. Se peina con el puntero y, al cambiar de animal, los pelos se reordenan. Solo usa los cuatro azules de la marca. Se dibuja en la portada, dentro de una tarjeta de unos 23rem de alto, y en la página 404.
+- 15.000 pelos en escritorio y 8.000 en móvil; se detiene en reposo y fuera de pantalla.
+- Con movimiento reducido o sin canvas se ve la ilustración fija.
+- `imagenes/arte/*.webp` son retratos con el mismo trazo para estados vacíos.
+
+## Movimiento
+- Un momento fuerte por pantalla; el resto, respuestas de 150 a 300 ms con `--ik-ease`.
+- Portada: entrada del titular y de la página de recomendados. Catálogo: las tarjetas se recolocan al filtrar (GSAP Flip). Ficha: la foto de la tarjeta pasa a ser la de la ficha (View Transitions). Cesta: el producto vuela a la cesta y hay huellas al completar el pedido. Servicios: el recorrido del plano se dibuja al entrar.
+- GSAP se carga en diferido desde `utils/movimiento.ts`; `[ikAparecer]` da entrada a los bloques al bajar.
+- Los efectos al pasar el ratón van dentro de `@media (hover: hover)`. Todo se desactiva con `prefers-reduced-motion`.
+
+## Cuenta y administración
+Mismos bordes finos, radio de 1rem y titulares que la tienda, sin ilustraciones ni animaciones de entrada.
 
 ## Fotos y vídeo
 Créditos en `frontend/public/imagenes/CREDITOS.txt`.

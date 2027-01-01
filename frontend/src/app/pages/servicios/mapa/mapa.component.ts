@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { servicioService } from '../../../services/servicio.service';
 import { ICONOS_SERVICIO, TIPOS_SERVICIO } from './mapa-constants/mapa.constant';
+import { PlanoComponent } from '../../../components/plano/plano.component';
 import * as L from 'leaflet';
 
 interface Servicio {
@@ -19,7 +20,7 @@ interface Servicio {
 
 @Component({
   selector: 'app-mapa',
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, PlanoComponent],
   templateUrl: './mapa.component.html',
 })
 export class MapaComponent implements AfterViewInit, OnDestroy {
@@ -98,6 +99,22 @@ export class MapaComponent implements AfterViewInit, OnDestroy {
     marcador.openPopup();
   }
 
+  // Al recorrer la lista, el pin de ese sitio se levanta en el mapa
+  resaltar(id: number, activo: boolean): void {
+    const marcador = this.marcadores.get(id);
+    marcador?.getElement()?.classList.toggle('resaltado', activo);
+    marcador?.setZIndexOffset(activo ? 1000 : 0);
+  }
+
+  // Se mueve solo la lista, no la página
+  private verEnLista(id: number): void {
+    const fila = document.getElementById(`servicio-${id}`);
+    const lista = fila?.parentElement;
+    if (!fila || !lista) return;
+    const arriba = fila.offsetTop - lista.offsetTop - (lista.clientHeight - fila.clientHeight) / 2;
+    lista.scrollTo({ top: arriba, behavior: this.sinMovimiento ? 'auto' : 'smooth' });
+  }
+
   buscarPorCodPostal(): void {
     const cp = this.codPostal.trim();
     if (!/^\d{5}$/.test(cp)) {
@@ -153,7 +170,10 @@ export class MapaComponent implements AfterViewInit, OnDestroy {
     for (const s of this.visibles) {
       const marcador = L.marker([+s.latitud, +s.longitud], { icon: ICONOS_SERVICIO[s.id_tipo], title: s.nombre })
         .bindPopup(this.globo(s))
-        .on('click', () => (this.elegido = s.id));
+        .on('click', () => {
+          this.elegido = s.id;
+          this.verEnLista(s.id);
+        });
       this.marcadores.set(s.id, marcador);
       this.grupo.addLayer(marcador);
     }

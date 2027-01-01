@@ -7,5 +7,8 @@ Fotos de Pexels (licencia Pexels, uso libre). https://www.pexels.com/es-es/foto/
 - fotos/servicios.webp: 6821106
 - fotos/acceso.webp: 10117517
 
+Fotos propias del autor: fotos/perro1.webp, perro2.webp, perro3.webp, perro4.webp y gato1.webp (originales en fotos/originales/). De perro4 y gato1 salen las
+ilustraciones de perro y gato (banner/ y arte/).
+
 Vídeo de portada (Mixkit Stock Video Free License):
 - ../video/portada.mp4 y fotos/portada.webp: https://mixkit.co/free-stock-video/dog-sitting-on-log-1550/

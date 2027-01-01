@@ -1,6 +1,7 @@
 <app-header />
 
-<section *ngIf="noEncontrado" class="container ik-no-encontrado">
+<section *ngIf="noEncontrado" class="container ik-estado ik-estado-pagina">
+    <img src="imagenes/arte/gato.webp" alt="" width="260" height="260">
     <h1>Este producto ya no está disponible</h1>
     <p>Puede que se haya retirado de la tienda. Echa un vistazo a las ofertas o vuelve al catálogo.</p>
     <div class="ik-no-encontrado-acciones">
@@ -15,10 +16,9 @@
         <div class="col-lg-7">
 
             <!-- Galería de fotos -->
-            <div class="ik-visor">
-                <img *ngIf="imagenes?.length"
-                    [src]="urlImagen(imagenesBase, 'imagenesProductos', imagenes[imagenActiva]?.nombre)"
-                    [alt]="producto?.nombre">
+            <div class="ik-visor" (pointermove)="ampliar($event)" (pointerleave)="ampliada = false" [class.ampliada]="ampliada">
+                <img #fotoGrande *ngIf="fotoActual as foto" [src]="foto" [alt]="producto?.nombre || ''"
+                    [style.transform-origin]="foco">
             </div>
             <div class="ik-miniaturas" *ngIf="imagenes?.length > 1">
                 <button type="button" *ngFor="let imagen of imagenes; let i = index" (click)="imagenActiva = i"
@@ -41,12 +41,14 @@
                 <div class="ik-panel-compra">
 
                     <div *ngIf="variantes?.length > 1" class="mb-4">
-                        <label for="selectOpciones" class="form-label">Formato</label>
-                        <select class="form-select" id="selectOpciones" (change)="cambiarPrecio()">
-                            <option *ngFor="let item of variantes; let i = index" value="{{i}}" [selected]="i === indiceVariante">
-                                {{item?.valor_variacion}}{{ item?.stock == 0 ? ' · agotado' : '' }}
-                            </option>
-                        </select>
+                        <fieldset class="ik-formatos">
+                            <legend class="form-label">Formato</legend>
+                            <label *ngFor="let item of variantes; let i = index" [class.agotado]="item?.stock == 0">
+                                <input type="radio" name="formato" [value]="i" [checked]="i === indiceVariante"
+                                    (change)="aplicarVariante(i)">
+                                <span>{{ item?.valor_variacion }}<small *ngIf="item?.stock == 0">Agotado</small></span>
+                            </label>
+                        </fieldset>
                     </div>
                     <div *ngIf="variantes?.length == 1" class="d-flex align-items-baseline gap-3 mb-4">
                         <span class="form-label mb-0">Formato</span>
@@ -73,17 +75,17 @@
                         </ng-template>
 
                         <div class="ik-cantidad">
-                            <button type="button" class="ik-paso" (click)="restarUno()" aria-label="Quitar una unidad">
+                            <button type="button" class="ik-paso" (click)="restarUno()" [disabled]="unidades <= 1" aria-label="Quitar una unidad">
                                 <i class="bi bi-dash-lg" aria-hidden="true"></i>
                             </button>
                             <input type="number" class="form-control input-cantidad text-center" id="cantidad"
                                 name="cantidad" [(ngModel)]="unidades" readonly aria-label="Cantidad">
                             <button type="button" class="ik-paso" (click)="sumarUno()" aria-label="Añadir una unidad"
-                                [style.visibility]="unidades == stock ? 'hidden' : 'visible'">
+                                [disabled]="unidades >= stock">
                                 <i class="bi bi-plus-lg" aria-hidden="true"></i>
                             </button>
                         </div>
-                        <button type="submit" class="ik-btn ik-btn-cesta mt-3" (click)="aLaCesta()"
+                        <button type="submit" #botonComprar class="ik-btn ik-btn-cesta mt-3" (click)="aLaCesta()"
                             [disabled]="rolUsuario=='admin'" id="liveToastBtn">Añadir a la cesta</button>
                     </div>
 
@@ -96,30 +98,11 @@
                 </div>
 
                 <div class="ik-cupones">
-                    <h5>Cupones disponibles</h5>
-                    <div class="d-flex flex-wrap gap-2">
-                        <button class="ik-btn-linea" type="button" (click)="toggleVerano()">-25 % VERANO25</button>
-                        <button class="ik-btn-linea" type="button" (click)="toggleVacaciones()">-10 € VACACIONES10</button>
-                    </div>
-
-                    <div *ngIf="showVerano" class="ik-cupon-detalle">
-                        25% de descuento en todas tus compras.
-                        La promoción se aplicará en el carrito introduciendo el código de cupón:
-                        <strong>VERANO25</strong>
-                        <button class="btn btn-sm btn-primary ms-2 py-0" type="button"
-                            (click)="copiarAlPortapapeles('VERANO25')" title="Copiar código" aria-label="Copiar código VERANO25">
-                            <i class="bi bi-clipboard"></i>
-                        </button>
-                    </div>
-                    <div *ngIf="showVacaciones" class="ik-cupon-detalle">
-                        10 € de descuento en compras desde 50 €.
-                        La promoción se aplicará en el carrito introduciendo el código de cupón:
-                        <strong>VACACIONES10</strong>
-                        <button class="btn btn-sm btn-primary ms-2 py-0" type="button"
-                            (click)="copiarAlPortapapeles('VACACIONES10')" title="Copiar código" aria-label="Copiar código VACACIONES10">
-                            <i class="bi bi-clipboard"></i>
-                        </button>
-                    </div>
+                    <h2 class="h6">Cupones para tu cesta</h2>
+                    <button type="button" *ngFor="let c of cupones" (click)="copiarAlPortapapeles(c.codigo)"
+                        [attr.aria-label]="'Copiar código ' + c.codigo + ': ' + c.texto">
+                        <b>{{ c.codigo }}</b><span>{{ c.texto }}</span><i class="bi bi-copy" aria-hidden="true"></i>
+                    </button>
                 </div>
             </form>
         </div>
@@ -130,4 +113,14 @@
         <h2 class="h4">Descripción</h2>
         <div [innerHTML]="producto?.descripcion"></div>
     </div>
+</div>
+
+<!-- Móvil: la compra sigue a mano cuando el botón principal sale de la pantalla -->
+<div class="ik-barra-compra" *ngIf="producto && puedeComprar && !noEncontrado && rolUsuario != 'admin'" [class.fuera]="!barraVisible"
+    [attr.inert]="barraVisible ? null : ''">
+    <div>
+        <small>{{ varianteSeleccionada }}</small>
+        <b>{{ (tieneDescuento ? precioConDto : precio) | number:'1.2-2' }} €</b>
+    </div>
+    <button type="button" class="ik-btn" (click)="aLaCesta()">Añadir a la cesta</button>
 </div>

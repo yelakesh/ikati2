@@ -1,4 +1,5 @@
 <header class="ik-serv-portada">
+  <app-plano class="ik-serv-plano" />
   <img class="ik-serv-perro" src="imagenes/banner/perro.webp" alt="">
   <div class="container">
     <h1>Cuida de tu mascota sin salir del barrio</h1>
@@ -35,7 +36,9 @@
         </button>
       </div>
       <ul>
-        <li *ngFor="let s of visibles" class="ik-tipo-{{ s.id_tipo }}" [class.elegido]="elegido === s.id">
+        <li *ngFor="let s of visibles" class="ik-tipo-{{ s.id_tipo }}" [class.elegido]="elegido === s.id"
+          [id]="'servicio-' + s.id" (mouseenter)="resaltar(s.id, true)" (mouseleave)="resaltar(s.id, false)"
+          (focusin)="resaltar(s.id, true)" (focusout)="resaltar(s.id, false)">
           <button type="button" (click)="verEnMapa(s)">
             <span class="ik-serv-icono"><i class="bi {{ tipoDe(s)?.icono }}" aria-hidden="true"></i></span>
             <span>

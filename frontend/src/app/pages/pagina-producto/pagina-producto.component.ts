@@ -1,7 +1,9 @@
 import { urlImagen } from '../../utils/imagen-url';
-import { Component, Input } from '@angular/core';
+import { Component, DestroyRef, ElementRef, NgZone, ViewChild, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FotoPuenteService } from '../../services/foto-puente.service';
+import { volarACesta } from '../../utils/movimiento';
 import { HeaderComponent } from '../../components/header/header.component';
-import { BreadcrumbComponent } from '../../shared/breadcrumb/breadcrumb.component';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ProductoService } from '../../services/producto.service';
 import { CarroService } from '../../services/carro.service';
@@ -52,12 +54,43 @@ export class PaginaProductoComponent {
   CantidadTotalProductos: number = 0
   noEncontrado = false
 
-  showVerano = false;
-  showVacaciones = false;
+  cupones = [
+    { codigo: 'VERANO25', texto: '25 % en toda la cesta' },
+    { codigo: 'VACACIONES10', texto: '10 € menos desde 50 €' },
+  ];
 
- 
+  private puente = inject(FotoPuenteService);
+  private destruir = inject(DestroyRef);
+  private zona = inject(NgZone);
+  private fotoPrevia = '';
+  ampliada = false;
+  foco = '50% 50%';
+  barraVisible = false;
+  @ViewChild('fotoGrande') fotoGrande?: ElementRef<HTMLImageElement>;
 
+  // La barra fija aparece cuando el botón de la ficha queda por encima de la pantalla
+  private vigia?: IntersectionObserver;
+  @ViewChild('botonComprar') set botonComprar(boton: ElementRef<HTMLElement> | undefined) {
+    this.vigia?.disconnect();
+    if (!boton) return;
+    this.vigia = new IntersectionObserver(([e]) => {
+      this.zona.run(() => (this.barraVisible = !e.isIntersecting));
+    }, { rootMargin: '-120px 0px 0px 0px' }); // lo que tapa la cabecera fija
+    this.vigia.observe(boton.nativeElement);
+  }
 
+  // Mientras llegan los datos se ve la foto de la tarjeta que se ha pulsado
+  get fotoActual(): string {
+    const nombre = this.imagenes?.[this.imagenActiva]?.nombre;
+    return nombre ? urlImagen(this.imagenesBase, 'imagenesProductos', nombre) : this.fotoPrevia;
+  }
+
+  ampliar(e: PointerEvent) {
+    if (e.pointerType !== 'mouse') return;
+    const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    this.foco = `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}% ${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`;
+    this.ampliada = true;
+  }
 
   productoAlCarro = {
     id_usuario: "",
@@ -71,20 +104,15 @@ export class PaginaProductoComponent {
   }
 
 
-  pageLoad() {
-    document.addEventListener("load", this.cambiarPrecio)
-
-  }
-
   ngOnInit() {
-
-    window.scrollTo(0, 0);
+    this.destruir.onDestroy(() => this.vigia?.disconnect());
     const id = this.route.snapshot.paramMap.get('id');
+    if (id) this.fotoPrevia = this.puente.recoger(id);
 
     if (id) {    this.cargarProducto(id);
 
     
-    this.carroService.carritoActualizado$.subscribe(() => {
+    this.carroService.carritoActualizado$.pipe(takeUntilDestroyed(this.destruir)).subscribe(() => {
       
       this.cargarProducto(id);
     });
@@ -176,11 +204,6 @@ export class PaginaProductoComponent {
 
   indiceVariante: number | null = null
 
-  cambiarPrecio() {
-    const select = document.getElementById("selectOpciones") as HTMLSelectElement | null
-    this.aplicarVariante(select ? +select.value : 0)
-  }
-
   aplicarVariante(i: number, reiniciarUnidades = true) {
     const variante = this.variantes[i]
     this.indiceVariante = i
@@ -244,14 +267,14 @@ export class PaginaProductoComponent {
     this.carroService.anadiraCarro(this.productoAlCarro).subscribe({
       next: (respuesta) => {
         if (respuesta.ok) {
-
+          volarACesta(this.fotoGrande?.nativeElement ?? null)
 
           this.carroService.obtenerProductosCarritoPorIdUsuario({ id_usuario: this.productoAlCarro.id_usuario }).subscribe({
 
             next: (res) => {
               if (res.ok) {
                 this.carroService.notificarActualizacionCarrito()
-                this.snackBar.open('Producto añadido al carrito', 'Cerrar', {
+                this.snackBar.open('Añadido a la cesta', 'Cerrar', {
                   duration: 3000,
                   panelClass: ['custom-snackbar'] 
                 });
@@ -284,7 +307,9 @@ export class PaginaProductoComponent {
       },
       error: (error) => {
 
-        console.error('Error al cargar el producto:', error);
+        console.error('Error al añadir a la cesta:', error);
+        this.snackBar.open('No se ha podido añadir a la cesta. Inténtalo de nuevo.', 'Cerrar', { duration: 5000 })
+        this.carroService.notificarActualizacionCarrito() // recupera el stock real
       },
     });
   }
@@ -305,14 +330,6 @@ export class PaginaProductoComponent {
         this.snackBar.open(error?.error?.mensaje || 'No se pudo guardar el aviso', 'Cerrar', { duration: 4000 });
       },
     });
-  }
-
-   toggleVerano() {
-    this.showVerano = !this.showVerano;
-  }
-
-  toggleVacaciones() {
-    this.showVacaciones = !this.showVacaciones;
   }
 
   copiarAlPortapapeles(codigo: string) {

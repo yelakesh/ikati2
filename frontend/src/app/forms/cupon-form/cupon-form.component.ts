@@ -1,9 +1,11 @@
+import { AvisoService } from '../../services/aviso.service';
+import { ConfirmarService } from '../../services/confirmar.service';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CuponService } from '../../services/cupon.service';
 import { HttpClientModule } from '@angular/common/http';
-import { Component, Input, SimpleChanges, ViewChild } from '@angular/core';
+import { Component, Input, SimpleChanges, ViewChild, inject } from '@angular/core';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -23,6 +25,8 @@ import { MatInputModule } from '@angular/material/input';
   styleUrl: './cupon-form.component.css',
 })
 export class CuponFormComponent {
+  private aviso = inject(AvisoService);
+  private confirmar = inject(ConfirmarService);
   constructor(private router: Router, private CuponService: CuponService) {}
 
   tiposDescuento = [
@@ -56,7 +60,7 @@ export class CuponFormComponent {
         }
       },
       error: () => {
-        alert('Cupón no encontrado');
+        this.aviso.mostrar('Cupón no encontrado');
       },
     });
   }
@@ -80,12 +84,12 @@ export class CuponFormComponent {
     if (this.formularioValido()) {
       this.CuponService.crearCupon(this.cupon).subscribe({
         next: (respuesta) => {
-          alert(respuesta.mensaje);
+          this.aviso.mostrar(respuesta.mensaje);
           this.cargarCupones();
         },
         error: (err) => {
           console.log(err);
-          alert(err.error.mensaje);
+          this.aviso.mostrar(err.error?.mensaje);
         },
       });
     }
@@ -95,24 +99,26 @@ export class CuponFormComponent {
     if (this.formularioValido()) {
       this.CuponService.modificarPorCodigo(this.cupon).subscribe({
         next: (respuesta) => {
-          alert(respuesta.mensaje);
+          this.aviso.mostrar(respuesta.mensaje);
         },
         error: (err) => {
           console.log(err);
-          alert(err.error.mensaje);
+          this.aviso.mostrar(err.error?.mensaje);
         },
       });
     }
   }
 
   async eliminar() {
+    if (!this.cupon.codigo) return this.aviso.mostrar('Elige el cupón que quieres eliminar');
+    if (!(await this.confirmar.eliminar('este cupón', this.cupon.codigo))) return;
     this.CuponService.eliminarPorCodigo(this.cupon).subscribe({
       next: (respuesta) => {
-        alert(respuesta.mensaje);
+        this.aviso.mostrar(respuesta.mensaje);
       },
       error: (err) => {
         console.log(err);
-        alert(err.error.mensaje);
+        this.aviso.mostrar(err.error?.mensaje);
       },
     });
     this.cargarCupones();
@@ -152,19 +158,21 @@ export class CuponFormComponent {
     const inputs = document.getElementsByTagName('input');
     for (let i = 0; i < inputs.length; i++) {
       if (inputs[i].required && inputs[i].value == '') {
-        alert('Debe rellenar todos los campos obligatorios');
+        this.aviso.mostrar('Debe rellenar todos los campos obligatorios');
         inputs[i].focus();
+        inputs[i].classList.add('ik-falta');
+        inputs[i].addEventListener('input', () => inputs[i].classList.remove('ik-falta'), { once: true });
         return false;
       }
     }
     if (this.cupon.tipo_descuento == '') {
       document.getElementById('selectDTO')?.focus();
-      alert('Seleccione el tipo de descuento');
+      this.aviso.mostrar('Seleccione el tipo de descuento');
       return false;
     }
     if (this.cupon.fecha_expiracion == '') {
       document.getElementById('fechaFin')?.focus();
-      alert('Seleccione una fecha válida');
+      this.aviso.mostrar('Seleccione una fecha válida');
       return false;
     }
     return true;

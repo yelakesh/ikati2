@@ -1,6 +1,5 @@
 <header class="ik-franja-animal" [style.--escala]="animal.escala" [style.--ojos]="animal.ojos"
   [class.es-pajaro]="animal.arte === 'pajaro'">
-  <img class="ik-arte ik-arte-centro" [src]="'imagenes/banner/' + animal.arte + '.webp'" alt="">
   <img class="ik-arte ik-arte-borde" [src]="'imagenes/banner/' + animal.arte + '.webp'" alt="">
 
   <div class="container ik-franja-texto">
@@ -13,7 +12,6 @@
         <li *ngFor="let marca of marcas"><img [src]="marca.imagen" [alt]="marca.nombre"></li>
       </ul>
     </div>
-    <p class="ik-franja-cupon"><i class="bi bi-ticket-perforated" aria-hidden="true"></i> 10 € menos desde 50 € con VACACIONES10</p>
   </div>
 </header>
 

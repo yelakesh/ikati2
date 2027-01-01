@@ -55,7 +55,9 @@
               [attr.aria-label]="'Abrir la cesta, ' + cantidadEnCarrito + ' productos'">
               <i class="bi bi-bag" aria-hidden="true"></i>
               <span class="ik-cesta-texto">Cesta</span>
-              <span class="ik-cesta-cuenta" [class.ik-vacia]="cantidadEnCarrito == 0">{{ cantidadEnCarrito }}</span>
+              @for (n of [cantidadEnCarrito]; track n) {
+                <span class="ik-cesta-cuenta" [class.ik-vacia]="n == 0">{{ n }}</span>
+              }
             </button>
             <app-carrito [visible]="carritoVisible" (cerrado)="carritoVisible = false"
               (cantidadProductosChange)="actualizarCantidadCarrito($event)"></app-carrito>
